@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "사주모아 (Saju — Four Pillars)",
+    "slug": "saju-moa-app",
+    "scheme": "sajumoa",
+    "version": "1.0.0",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.foreston.saju",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.foreston.saju"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-notifications",
+      [
+        "expo-media-library",
+        {
+          "granularPermissions": []
+        }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}
