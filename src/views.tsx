@@ -1,3 +1,4 @@
+import { appName } from "./words";
 import { useRef, useState } from "react";
 import { View, Text } from "react-native";
 import { chart, icons, stem, daily, yearStem, type Birth } from "./chart";
@@ -123,6 +124,7 @@ export function Today({ p, w, r, now, lang }: Props) {
   );
 }
 export function Mine({
+  lang,
   p,
   w,
   r,
@@ -162,7 +164,7 @@ export function Mine({
           }}
         >
           <Label color={blue} bold>
-            ✦ SAJU / FOUR PILLARS
+            ✦ {appName(lang)}
           </Label>
           <Label size={tall ? 74 : 48}>{icons[c.id]}</Label>
           <Text

@@ -1,0 +1,9 @@
+{
+  "android": {
+    "app_name": "K-Saju"
+  },
+  "ios": {
+    "CFBundleDisplayName": "K-Saju",
+    "CFBundleName": "K-Saju"
+  }
+}

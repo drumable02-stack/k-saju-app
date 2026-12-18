@@ -1,0 +1,9 @@
+{
+  "android": {
+    "app_name": "케이사주"
+  },
+  "ios": {
+    "CFBundleDisplayName": "케이사주",
+    "CFBundleName": "케이사주"
+  }
+}

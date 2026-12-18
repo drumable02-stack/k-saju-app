@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "사주모아 (Saju — Four Pillars)",
-    "slug": "saju-moa-app",
+    "name": "K-Saju",
+    "slug": "k-saju-app",
     "scheme": "sajumoa",
     "version": "1.0.0",
     "userInterfaceStyle": "light",
@@ -30,6 +30,10 @@
         }
       ],
       "expo-font"
-    ]
+    ],
+    "locales": {
+      "ko": "./locales/ko.json",
+      "en": "./locales/en.json"
+    }
   }
 }

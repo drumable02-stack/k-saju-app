@@ -1,4 +1,4 @@
-# 사주모아 (Saju — Four Pillars) 1.0.0
+# 케이사주 (K-Saju) 1.0.0
 
 Expo SDK 54, TypeScript, Expo Router. Android com.foreston.saju (1). Node 24와 npm을 사용합니다.
 

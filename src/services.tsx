@@ -61,17 +61,17 @@ export function reward() {
     ad.load();
   });
 }
-export async function remind(time: string, body: string) {
+export async function remind(time: string, title: string, body: string) {
   if (!time) return Notifications.cancelAllScheduledNotificationsAsync();
   await Notifications.setNotificationChannelAsync("daily", {
-    name: "Saju",
+    name: title,
     importance: Notifications.AndroidImportance.DEFAULT,
   });
   if (!(await Notifications.requestPermissionsAsync()).granted) throw Error();
   const [hour, minute] = time.split(":").map(Number);
   await Notifications.scheduleNotificationAsync({
     identifier: "daily",
-    content: { title: "Saju — Four Pillars", body },
+    content: { title, body },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
       hour,

@@ -56,3 +56,20 @@ test("9개 언어의 화면 및 해석 문구", () => {
     }
   }
 });
+import { appName, languages } from "../src/words.ts";
+import { readFileSync } from "node:fs";
+test("앱과 홈 화면 표시명", () => {
+  const { expo } = JSON.parse(readFileSync("app.json", "utf8"));
+  for (const lang of languages) {
+    const expected = lang === "ko" ? "케이사주" : "K-Saju";
+    assert.equal(appName(lang), expected);
+    if (!expo.locales[lang]) assert.equal(expo.name, expected);
+    else {
+      const { ios, android } = JSON.parse(
+        readFileSync(expo.locales[lang], "utf8"),
+      );
+      assert.equal(ios.CFBundleDisplayName, expected);
+      assert.equal(android.app_name, expected);
+    }
+  }
+});

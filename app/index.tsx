@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getLocales } from "expo-localization";
-import { languages, names, words, readings } from "../src/words";
+import { appName, languages, names, words, readings } from "../src/words";
 import { Banner, remind, reward } from "../src/services";
 import { validTime } from "../src/chart";
 import {
@@ -67,6 +67,9 @@ export default function App() {
   const l = index < 0 ? 1 : index,
     w = words[l],
     lang = languages[l];
+  useEffect(() => {
+    if (typeof document !== "undefined") document.title = appName(lang);
+  }, [lang]);
   function save(changes: Partial<typeof defaults>) {
     const next = { ...data, ...changes };
     set(next);
@@ -93,7 +96,7 @@ export default function App() {
     if (alarm && !validTime(alarm)) return notice(w[32]);
     wait(true);
     try {
-      await remind(alarm, w[0] + " · " + w[1]);
+      await remind(alarm, appName(lang), w[0] + " · " + w[1]);
       save({ alarm });
       notice(w[34]);
     } catch {
@@ -134,7 +137,7 @@ export default function App() {
           }}
         >
           <Label color={blue} bold size={14}>
-            ✦ {lang === "ko" ? "사주모아" : "SAJU"} / FOUR PILLARS
+            ✦ {appName(lang)}
           </Label>
           <Label bold size={31}>
             {!p || adding ? w[14] : w[tab]}
