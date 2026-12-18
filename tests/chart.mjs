@@ -73,3 +73,74 @@ test("앱과 홈 화면 표시명", () => {
     }
   }
 });
+import { balance, compare, report } from "../src/insight.ts";
+import policy from "../src/privacy.json" with { type: "json" };
+test("강약 동률과 시간 미상", () => {
+  assert.deepEqual(balance([2, 0, 2, 0, 2]), [
+    [0, 2, 4],
+    [1, 3],
+  ]);
+  const a = read("1990-05-15", "", { unknown: true }),
+    b = read("1989-10-01");
+  const match = compare(a, b);
+  assert.deepEqual(match, compare(b, a));
+  assert.deepEqual(match, compare(a, { ...b, rows: b.rows.slice(0, 3) }));
+  assert.equal(match.scores.length, 4);
+  assert.equal(
+    match.total,
+    Math.round(match.scores.reduce((x, y) => x + y) / 4),
+  );
+  assert.ok(match.scores.every((x) => x >= 0 && x <= 100));
+});
+test("9개 언어, 60가지 일주, 네 주제별 네 단락과 궁합", async () => {
+  for (const [i, lang] of languages.entries()) {
+    const copy = (await import("../src/copy/" + lang + ".ts")).default;
+    assert.deepEqual(
+      copy.map((x) => x.length),
+      [18, 12, 5, 5, 4, 4, 4, 4, 6, 20, 20],
+    );
+    assert.ok(copy.flat().every((x) => x.trim()));
+    const results = new Set();
+    for (let d = 1; d <= 60; d++) {
+      const a = read(new Date(Date.UTC(2000, 0, d)).toISOString().slice(0, 10));
+      for (let k = 0; k < 4; k++) {
+        const sections = report(a, k, copy, readings[i], 3);
+        assert.equal(sections.length, 4);
+        assert.ok(
+          sections.every((x) => x.lead && x.body && x.focus && x.title),
+        );
+        assert.equal(sections[1].lead, copy[1][a.rows[2].branch]);
+        if (k === 3) assert.equal(sections[0].theme, readings[i][3]);
+        results.add(JSON.stringify(sections));
+      }
+    }
+    assert.equal(results.size, 240);
+  }
+});
+test("개인정보처리방침 웹 문서와 앱 본문 일치", () => {
+  const html = readFileSync("docs/index.html", "utf8");
+  for (const value of Object.values(policy).flat(2))
+    assert.ok(html.includes(value));
+});
+test("오행 분포에 따라 주제별 함정과 실천이 바뀐다", async () => {
+  const copy = (await import("../src/copy/ko.ts")).default;
+  const c = read("2001-03-14");
+  for (let topic = 0; topic < 4; topic++) {
+    const versions = Array.from({ length: 5 }, (_, i) =>
+      report(
+        {
+          ...c,
+          counts: Array.from({ length: 5 }, (_, j) =>
+            i === j ? 4 : j === (i + 1) % 5 ? 0 : 1,
+          ),
+        },
+        topic,
+        copy,
+        readings[0],
+        2,
+      ),
+    );
+    for (const k of [2, 3])
+      assert.equal(new Set(versions.map((v) => v[k].lead)).size, 5);
+  }
+});

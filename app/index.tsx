@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   AppState,
@@ -231,7 +232,9 @@ export default function App() {
                   {language}
                   <Card>
                     <Label>{w[20]}</Label>
-                    <Label color={blue}>{w[21]}</Label>
+                    <Link href="/privacy" style={{ color: blue, fontSize: 17 }}>
+                      {w[21]}
+                    </Link>
                     <Label size={13}>v1.0.0</Label>
                   </Card>
                 </>

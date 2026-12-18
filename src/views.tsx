@@ -1,3 +1,5 @@
+import { balance, compare, report } from "./insight";
+import { library } from "./library";
 import { appName } from "./words";
 import { useRef, useState } from "react";
 import { View, Text } from "react-native";
@@ -138,6 +140,10 @@ export function Mine({
   const c = chart(p),
     y = now.getFullYear(),
     annual = yearStem(now);
+  const copy = library[lang],
+    titles = copy[0];
+  const age = y - c.birthYear;
+  const next = c.cycles.find((x) => x.age > age);
   const exportCard = async (share: boolean) => {
     try {
       await png(ref, share, tall);
@@ -235,6 +241,28 @@ export function Mine({
           </>
         )}
       </Card>
+      <Card>
+        {balance(c.counts).map((ids, i) => (
+          <View key={i} style={{ gap: 8 }}>
+            <Label bold>{titles[i]}</Label>
+            <Row>
+              {ids.map((n) => (
+                <View
+                  key={n}
+                  style={{
+                    backgroundColor: colors[n],
+                    paddingHorizontal: 14,
+                    paddingVertical: 6,
+                    borderRadius: 18,
+                  }}
+                >
+                  <Label color="white">{w[36 + n]}</Label>
+                </View>
+              ))}
+            </Row>
+          </View>
+        ))}
+      </Card>
       {[0, 1, 2, 3].map((i) => (
         <Card key={i}>
           <Label bold size={20}>
@@ -242,25 +270,53 @@ export function Mine({
           </Label>
           {!p.open.includes(i) ? (
             <Btn title={"▷  " + w[26]} on={() => unlock(i)} />
-          ) : i < 3 ? (
-            <>
-              <Label>{r[15 + i * 2 + (c.rows[i].id % 2)]}</Label>
-              <Label color={blue}>
-                {r[10 + ((c.rows[i].branch + c.id) % 5)]}
-              </Label>
-            </>
           ) : (
             <>
-              <Label bold>
-                {y} {icons[annual]} {r[annual]}
-              </Label>
-              <Label>{r[10 + (((annual >> 1) - (c.id >> 1) + 5) % 5)]}</Label>
-              {c.cycles.map((x) => (
-                <Label key={x.age}>
-                  {x.age}–{x.age + 9} {w[48]} {icons[stem(x.korean)]}{" "}
-                  {r[stem(x.korean)]}
-                </Label>
+              {report(c, i, copy, r, annual).map((section, k) => (
+                <View
+                  key={k}
+                  style={{
+                    gap: 9,
+                    paddingTop: 10,
+                    borderTopWidth: 1,
+                    borderColor: "#EAF0F6",
+                  }}
+                >
+                  <Label bold color={blue} size={18}>
+                    {k + 1} · {section.title}
+                  </Label>
+                  {section.phase && <Label bold>{section.phase}</Label>}
+                  {k === 0 && i === 3 && (
+                    <Label bold>
+                      {y} · {section.focus} {icons[annual]} {section.theme}
+                    </Label>
+                  )}
+                  {k === 3 && i !== 3 && <Label bold>{section.focus}</Label>}
+                  <Label bold>
+                    {k === 0
+                      ? icons[c.id]
+                      : k === 1
+                        ? animals[c.rows[2].branch]
+                        : ""}{" "}
+                    {section.lead}
+                  </Label>
+                  <Label size={17}>{section.body}</Label>
+                  {k === 3 && i === 3 && next && (
+                    <Label color={blue}>
+                      → {next.age} {w[48]} ·{" "}
+                      {copy[9][15 + (stem(next.korean) >> 1)]} ·{" "}
+                      {r[stem(next.korean)]}
+                    </Label>
+                  )}
+                </View>
               ))}
+              {i === 3 &&
+                c.cycles.map((x) => (
+                  <Label key={x.age} bold={age >= x.age && age < x.age + 10}>
+                    {x.age}–{x.age + 9} {w[48]} {icons[stem(x.korean)]}{" "}
+                    {copy[9][15 + (stem(x.korean) >> 1)]}
+                  </Label>
+                ))}
             </>
           )}
         </Card>
@@ -269,6 +325,7 @@ export function Mine({
   );
 }
 export function Match({
+  lang,
   p,
   w,
   r,
@@ -286,27 +343,88 @@ export function Match({
     );
   const a = chart(p),
     b = chart(other);
-  const values = b.rows.slice(0, a.rows.length).map(({ id, branch }, i) => {
-    const x = a.rows[i],
-      gap = Math.abs((id >> 1) - (x.id >> 1));
-    return (
-      (gap === 0 ? 85 : gap === 1 || gap === 4 ? 95 : 65) +
-      (Math.abs(branch - x.branch) === 6 ? -15 : 5)
-    );
-  });
+  const { total, scores, lines, best, risk } = compare(a, b);
+  const copy = library[lang],
+    t = copy[0];
   return (
-    <Card>
-      <Label bold size={36} color={blue}>
-        {Math.round(values.reduce((x, y) => x + y) / values.length)} / 100
-      </Label>
-      <Label>
-        {p.name} · {r[a.id]}
-      </Label>
-      <Label>
-        {other.name} · {r[b.id]}
-      </Label>
-      <Label bold>{r[a.id % 2 === b.id % 2 ? 21 : 22]}</Label>
+    <>
+      <Card>
+        <Label bold>{t[10]}</Label>
+        <Label bold size={36} color={blue}>
+          {total} / 100
+        </Label>
+        <Label>
+          {p.name} · {r[a.id]}
+        </Label>
+        <Label>
+          {other.name} · {r[b.id]}
+        </Label>
+      </Card>
+      <Card>
+        {scores.map((score, i) => (
+          <View key={i} style={{ gap: 7 }}>
+            <Label bold>
+              {t[11 + i]} · {score}/100
+            </Label>
+            <View
+              style={{ height: 9, backgroundColor: "#EAF0F6", borderRadius: 9 }}
+            >
+              <View
+                style={{
+                  width: `${score}%`,
+                  height: 9,
+                  borderRadius: 9,
+                  backgroundColor: colors[i],
+                }}
+              />
+            </View>
+          </View>
+        ))}
+      </Card>
+      {lines.map((idx, i) => (
+        <Card key={i}>
+          <Label bold size={20}>
+            {t[15 + i]}
+          </Label>
+          {i < 2 && (
+            <Label color={blue} bold>
+              {t[11 + (i ? risk : best)]}
+            </Label>
+          )}
+          <Label size={17}>{copy[8][idx]}</Label>
+          {i === 0 && (
+            <>
+              <Label>
+                {p.name} · {copy[1][a.rows[2].branch]}
+              </Label>
+              <Label>
+                {other.name} · {copy[1][b.rows[2].branch]}
+              </Label>
+            </>
+          )}
+          {i === 1 && (
+            <>
+              <Label>
+                {p.name} · {copy[2][balance(a.counts)[0][0]]}
+              </Label>
+              <Label>
+                {other.name} · {copy[2][balance(b.counts)[0][0]]}
+              </Label>
+            </>
+          )}
+          {i === 2 && (
+            <>
+              <Label>
+                {p.name} · {copy[3][balance(a.counts)[1][0]]}
+              </Label>
+              <Label>
+                {other.name} · {copy[3][balance(b.counts)[1][0]]}
+              </Label>
+            </>
+          )}
+        </Card>
+      ))}
       <Btn title={w[49]} on={() => set(undefined)} />
-    </Card>
+    </>
   );
 }

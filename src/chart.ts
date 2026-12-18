@@ -130,7 +130,13 @@ export function chart(b: Birth) {
           TEN_GOD_HANJA[g.branch],
       };
     });
-  return { rows, counts, id: rows[2].id, cycles: season.luckPillars!.pillars };
+  return {
+    birthYear: year,
+    rows,
+    counts,
+    id: rows[2].id,
+    cycles: season.luckPillars!.pillars,
+  };
 }
 export function yearStem(date: Date) {
   return stem(calc(fields(date.getTime() + 9 * 3600000)).toObject().year);

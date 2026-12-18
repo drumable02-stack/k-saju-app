@@ -1,0 +1,50 @@
+{
+  "ko": [
+    [
+      "케이사주 개인정보처리방침",
+      "이 방침은 케이사주(K-Saju) 앱에 적용됩니다. 사주와 궁합은 기기에서 계산하며 운영자의 별도 서버나 외부 AI로 출생 정보를 보내지 않습니다."
+    ],
+    [
+      "기기 내 저장과 삭제",
+      "이름, 생년월일과 시간, 달력 구분, 성별, 출생 지역·시간대·경도, 해금 내역과 설정은 앱의 로컬 저장소에 별도 암호화 없이 보관됩니다. 궁합 상대 입력은 결과 화면을 떠날 때 폐기합니다. 설정에서 프로필을 삭제할 수 있으며 앱 데이터 또는 브라우저 사이트 데이터를 지우면 저장된 설정도 삭제됩니다. 기기 백업은 운영체제 설정을 따릅니다."
+    ],
+    [
+      "Google AdMob 광고",
+      "모바일 앱은 배너와 선택형 보상 광고에 Google Mobile Ads SDK를 사용합니다. 현재 Google 테스트 광고 ID를 사용합니다. SDK는 광고 제공, 측정 및 부정 사용 방지를 위해 IP 주소, 기기·광고 식별자, 광고 상호작용 및 진단 정보를 처리할 수 있습니다. 출생 정보를 광고 요청에 첨부하지 않습니다. 광고 ID와 개인정보 옵션은 기기 설정에서 관리할 수 있습니다."
+    ],
+    [
+      "알림 및 공유",
+      "일일 알림은 기기에 예약되며 앱 또는 기기 설정에서 끌 수 있습니다. 직접 저장한 PNG는 프로필 삭제 후에도 남으므로 사진 앱에서 별도로 삭제하세요. 공유한 파일에는 선택한 서비스의 정책이 적용됩니다."
+    ],
+    [
+      "문의",
+      "앱 저장소의 Issues로 문의할 수 있습니다. 공개 게시물에 출생 정보 등 개인정보를 올리지 마세요."
+    ]
+  ],
+  "en": [
+    [
+      "K-Saju Privacy Policy",
+      "This policy applies to K-Saju. Charts and compatibility are calculated on your device. Birth details are not sent to a developer server or an external AI service."
+    ],
+    [
+      "Local storage and deletion",
+      "Names, birth dates and times, calendar choices, gender, birthplace, time zone, longitude, unlocks and preferences are stored locally without additional app encryption. Partner entries are discarded when you leave the match screen. Delete profiles in Settings or clear app or browser site data to remove preferences as well. Device backups depend on your operating system settings."
+    ],
+    [
+      "Google AdMob ads",
+      "The mobile app uses the Google Mobile Ads SDK for banners and optional rewarded ads with Google test IDs. The SDK may process IP addresses, device and advertising identifiers, ad interactions and diagnostics for ad delivery, measurement and fraud prevention. Birth details are not attached to ad requests. Manage your advertising ID and privacy controls in device settings."
+    ],
+    [
+      "Notifications and sharing",
+      "Daily reminders are scheduled locally and can be disabled in app or device settings. Saved PNGs remain after profile deletion. Remove them separately in your photo library. Files you share are subject to the recipient service’s policies."
+    ],
+    [
+      "Contact",
+      "Use the app repository’s Issues page for questions. Please keep birth details and other personal data out of public posts."
+    ]
+  ],
+  "links": [
+    ["Google Privacy Policy", "https://policies.google.com/privacy"],
+    ["K-Saju Issues", "https://github.com/drumable02-stack/k-saju-app/issues"]
+  ]
+}
