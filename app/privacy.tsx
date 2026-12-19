@@ -6,7 +6,7 @@ export default function Privacy() {
   return (
     <ScrollView
       contentContainerStyle={{
-        backgroundColor: "#F2F4F6",
+        backgroundColor: "#0B1020",
         padding: 18,
         gap: 16,
         paddingBottom: 60,

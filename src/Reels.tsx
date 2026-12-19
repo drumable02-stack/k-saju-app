@@ -9,7 +9,7 @@ import {
   View,
 } from "react-native";
 import { Asset } from "expo-asset";
-import { Card, Btn, Label, Row, blue, notice } from "./ui";
+import { Card, Btn, Label, Row, gold, notice } from "./ui";
 import { reward } from "./services";
 import { sage } from "./portraits";
 import { visual, type Context } from "./experience";
@@ -145,7 +145,7 @@ export function Reels({
         <Label>{ui[20]}</Label>
       ) : busy ? (
         <>
-          <ActivityIndicator color={blue} />
+          <ActivityIndicator color={gold} />
           <Label>{ui[35]}</Label>
         </>
       ) : (
@@ -189,6 +189,8 @@ export function Reels({
           <Row>
             <Label>BGM · {bgm ? "ON" : "OFF"}</Label>
             <Switch
+              trackColor={{ false: "#364564", true: gold }}
+              thumbColor={bgm ? "#FFF3CD" : "#9AA8C7"}
               accessibilityLabel="BGM"
               value={bgm}
               onValueChange={(enabled) => {

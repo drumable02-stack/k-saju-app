@@ -4,6 +4,7 @@ import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   AppState,
+  Platform,
   View,
   ScrollView,
   Pressable,
@@ -13,7 +14,15 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getLocales } from "expo-localization";
-import { appName, languages, names, words, readings } from "../src/words";
+import { updateProfile } from "../src/profile";
+import {
+  detectLanguage,
+  appName,
+  languages,
+  names,
+  words,
+  readings,
+} from "../src/words";
 import { Banner, remind, reward } from "../src/services";
 import { validTime } from "../src/chart";
 import {
@@ -21,10 +30,12 @@ import {
   Label,
   Row,
   Btn,
-  Field,
+  Advanced,
+  Gender,
+  Picker,
   Toggle,
   Form,
-  blue,
+  gold,
   notice,
 } from "../src/ui";
 import { Today, Mine, Match, type Profile } from "../src/views";
@@ -42,6 +53,7 @@ export default function App() {
   const [data, set] = useState(defaults);
   const [ready, load] = useState(false);
   const [tab, go] = useState(0);
+  const [editing, change] = useState<Profile>();
   const [adding, add] = useState(false);
   const [now, date] = useState(new Date());
   const [time, edit] = useState("08:00");
@@ -66,10 +78,13 @@ export default function App() {
       sub.remove();
     };
   }, []);
-  const index = languages.indexOf(
-    data.language || getLocales()[0]?.languageCode || "en",
-  );
-  const l = index < 0 ? 1 : index,
+  const tags =
+    Platform.OS === "web" && typeof navigator !== "undefined"
+      ? [...(navigator.languages || []), navigator.language].filter(Boolean)
+      : getLocales().map((locale) => locale.languageTag);
+  const l = languages.indexOf(
+      detectLanguage(data.language ? [data.language] : tags),
+    ),
     w = words[l],
     lang = languages[l];
   useEffect(() => {
@@ -131,16 +146,33 @@ export default function App() {
       wait(false);
     }
   }
+  const [chooseLanguage, showLanguages] = useState(false);
   const language = (
     <Card>
-      <Label bold>{w[18]}</Label>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => showLanguages(!chooseLanguage)}
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Label bold>{w[18]}</Label>
+        <Label color={gold}>
+          {names[l]} {chooseLanguage ? "⌃" : "⌄"}
+        </Label>
+      </Pressable>
       <Row>
-        {["", ...languages].map((code, i) => (
+        {(chooseLanguage ? ["", ...languages] : [""]).map((code, i) => (
           <Btn
             key={code}
             active={code === data.language}
             title={i ? names[i - 1] : w[19]}
-            on={() => save({ language: code })}
+            on={() => {
+              save({ language: code });
+              showLanguages(false);
+            }}
           />
         ))}
       </Row>
@@ -148,11 +180,16 @@ export default function App() {
   );
   if (!ready) return <ActivityIndicator />;
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#F2F4F6" }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#0B1020" }}>
       <View style={{ flex: 1 }} pointerEvents={busy ? "none" : "auto"}>
         <ScrollView
           key={
-            String(adding) + tab + p?.key + (friend?.name ?? "") + friend?.id
+            String(adding) +
+            editing?.key +
+            tab +
+            p?.key +
+            (friend?.name ?? "") +
+            friend?.id
           }
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
@@ -161,24 +198,37 @@ export default function App() {
             alignSelf: "center",
             padding: 18,
             paddingBottom: 40,
-            gap: 16,
+            gap: 12,
           }}
         >
-          <Label color={blue} bold size={14}>
+          <Label color={gold} bold size={14}>
             ✦ {appName(lang)}
           </Label>
           <Label bold size={31}>
-            {!p || adding
-              ? w[14]
-              : (tab === 3 ? "" : [1, 2, 11][tab] + " · ") + w[tab]}
+            {!p || adding || editing ? (editing ? w[51] : w[14]) : w[tab]}
           </Label>
-          {!p || adding ? (
+          {!p || adding || editing ? (
             <>
-              {p && <Btn title={w[50]} on={() => add(false)} />}
               <Form
+                initialValue={editing}
+                onCancel={
+                  p
+                    ? () => {
+                        add(false);
+                        change(undefined);
+                      }
+                    : undefined
+                }
                 w={w}
                 title={w[13]}
                 submit={(b) => {
+                  if (editing) {
+                    save({
+                      profiles: updateProfile(data.profiles, editing.key, b),
+                    });
+                    change(undefined);
+                    return;
+                  }
                   const key = String(Date.now());
                   save({
                     profiles: [...data.profiles, { ...b, key, open: [] }],
@@ -188,7 +238,7 @@ export default function App() {
                   go(0);
                 }}
               />
-              {language}
+              {!editing && language}
             </>
           ) : (
             <>
@@ -200,15 +250,20 @@ export default function App() {
                 />
               )}
               {tab !== 3 && (
-                <Pressable onPress={() => go(3)}>
-                  <Label color="#4D637C">
-                    {p.name} · {p.date} ›
-                  </Label>
-                </Pressable>
+                <View
+                  style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+                >
+                  <Pressable style={{ flex: 1 }} onPress={() => go(3)}>
+                    <Label color="#9AA8C7">
+                      {p.name} · {p.date} ›
+                    </Label>
+                  </Pressable>
+                  {tab === 1 && <Btn title={w[51]} on={() => change(p)} />}
+                </View>
               )}
               {tab === 0 ? (
                 <>
-                  <Label color={blue} bold>
+                  <Label color={gold} bold>
                     ✦ {ui[23]} · {visit.streak} {ui[24]}
                   </Label>
                   <Today {...props} />
@@ -244,6 +299,7 @@ export default function App() {
                           title={x.name + " · " + x.date}
                           on={() => save({ current: x.key })}
                         />
+                        <Btn title={w[51]} on={() => change(x)} />
                         <Btn
                           title={(deleting === x.key ? "✓ " : "") + w[15]}
                           on={() => {
@@ -264,7 +320,6 @@ export default function App() {
                       </Row>
                     ))}
                     <Btn title={"+ " + w[14]} on={() => add(true)} />
-                    <Toggle value={data.details} on={toggle} title={w[16]} />
                   </Card>
                   <Card>
                     <Toggle
@@ -272,13 +327,34 @@ export default function App() {
                       value={!!data.alarm}
                       on={(on) => schedule(on ? time : "")}
                     />
-                    <Field title="HH:MM" value={time} on={edit} />
-                    <Btn title={w[13]} on={() => schedule(time)} />
+                    {data.alarm && (
+                      <Picker w={w} title={w[17]} value={time} on={edit} />
+                    )}
+                    {data.alarm && (
+                      <Btn title={w[13]} on={() => schedule(time)} />
+                    )}
+                    <Toggle value={data.details} on={toggle} title={w[16]} />
+                    <Label size={14} color="#9AA8C7">
+                      {w[59]}
+                    </Label>
+                    <Gender
+                      w={w}
+                      value={data.pairMale}
+                      on={(pairMale) => save({ pairMale })}
+                    />
                   </Card>
                   {language}
+                  <Advanced
+                    key={p.key + p.zone + p.longitude}
+                    w={w}
+                    p={p}
+                    save={(b) =>
+                      save({ profiles: updateProfile(data.profiles, p.key, b) })
+                    }
+                  />
                   <Card>
                     <Label>{w[20]}</Label>
-                    <Link href="/privacy" style={{ color: blue, fontSize: 17 }}>
+                    <Link href="/privacy" style={{ color: gold, fontSize: 17 }}>
                       {w[21]}
                     </Link>
                     <Label size={13}>v1.0.0</Label>
@@ -288,17 +364,19 @@ export default function App() {
             </>
           )}
         </ScrollView>
-        {busy && <ActivityIndicator size="large" color={blue} />}
-        {p && !adding && (
+        {busy && <ActivityIndicator size="large" color={gold} />}
+        {p && !adding && !editing && (
           <>
             <View
               style={{
-                backgroundColor: "white",
+                backgroundColor: "#11182C",
+                borderTopColor: "#24304D",
+                borderTopWidth: 1,
                 flexDirection: "row",
-                paddingVertical: 11,
+                paddingVertical: 9,
               }}
             >
-              {["☀", "✦", "♡", "⚙"].map((icon, i) => (
+              {[0, 1, 2, 3].map((i) => (
                 <Pressable
                   key={i}
                   accessibilityRole="tab"
@@ -306,15 +384,13 @@ export default function App() {
                   style={{ flex: 1, alignItems: "center" }}
                   onPress={() => go(i)}
                 >
-                  <Label size={22} color={tab === i ? blue : "#68788C"}>
-                    {icon}
-                  </Label>
+                  <TabIcon index={i} color={tab === i ? gold : "#9AA8C7"} />
                   <Text
                     style={{
                       fontSize: 13,
                       fontWeight: "600",
                       textAlign: "center",
-                      color: tab === i ? blue : "#68788C",
+                      color: tab === i ? gold : "#9AA8C7",
                     }}
                   >
                     {w[i]}
@@ -327,5 +403,55 @@ export default function App() {
         )}
       </View>
     </SafeAreaView>
+  );
+}
+
+// Draw the sun and gear with the active tint even on devices that render emoji.
+function TabIcon({ index, color }: { index: number; color: string }) {
+  if (index === 1 || index === 2)
+    return (
+      <Label size={22} color={color}>
+        {index === 1 ? "✦" : "♡"}
+      </Label>
+    );
+  const gear = index === 3;
+  return (
+    <View
+      style={{
+        height: 32,
+        width: 32,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      {Array.from({ length: 8 }, (_, i) => (
+        <View
+          key={i}
+          style={{
+            position: "absolute",
+            height: 21,
+            transform: [{ rotate: i * 45 + "deg" }],
+          }}
+        >
+          <View
+            style={{
+              height: gear ? 5 : 3,
+              width: gear ? 4 : 2,
+              borderRadius: 1,
+              backgroundColor: color,
+            }}
+          />
+        </View>
+      ))}
+      <View
+        style={{
+          width: gear ? 16 : 12,
+          height: gear ? 16 : 12,
+          borderRadius: 10,
+          borderColor: color,
+          borderWidth: gear ? 4 : 2,
+        }}
+      />
+    </View>
   );
 }

@@ -4,7 +4,7 @@
     "slug": "k-saju-app",
     "scheme": "sajumoa",
     "version": "1.0.0",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "android": {
       "package": "com.foreston.saju",
       "versionCode": 1

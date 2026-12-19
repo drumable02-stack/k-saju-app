@@ -14,11 +14,10 @@ export const initial = {
   unknown: false,
   lunar: false,
   leap: false,
-  male: false,
   zone: "Asia/Seoul",
   longitude: "126.978",
 };
-export type Birth = typeof initial;
+export type Birth = typeof initial & { male: boolean };
 export const stem = (s: string) => "갑을병정무기경신임계".indexOf(s[0]);
 export const icons = [
   "🌲",

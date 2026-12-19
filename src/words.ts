@@ -21,7 +21,6 @@ const rows = [
   "今日|命式|相性|設定|名前|生年月日|時刻不明・正午で計算|新暦|旧暦|閏月|女性|男性|出生地|保存|プロフィール追加|削除|命式を漢字で表示|毎日の通知|言語|端末の言語|伝統的な解釈を自己理解と娯楽にお役立てください。|プライバシー|金運|恋愛と縁|仕事と適性|今年と10年の流れ|広告を1本見て開く|相手|共有|画像保存|正方形|縦長|入力を確認してください|現在利用できません|保存しました|吉日|木|火|土|金|水|年|月|日|時|経度|時間帯|出生時刻|歳|別の相手|取消",
   "今天|我的命盘|合拍度|设置|名字|出生日期|时间未知 · 按正午估算|公历|农历|闰月|女|男|出生地|保存|添加档案|删除|显示汉字命盘|每日提醒|语言|系统语言|传统解读仅供自我探索和娱乐。|隐私政策|财运|爱情与人缘|职业与天赋|今年与十年走势|观看一条广告解锁|对方|分享|保存图片|方形|竖版|请检查输入|暂不可用|已保存|吉日|木|火|土|金|水|年|月|日|时|经度|时区|出生时间|岁|更换对象|取消",
 ];
-export const words = rows.map((r) => r.split("|"));
 export const readings = [
   "큰 소나무 · 한번 꽂히면 끝까지 가요|담쟁이 · 막힌 길도 유연하게 돌아가요|햇살 · 모임에 활기를 불어넣어요|촛불 · 작은 표정 변화도 알아채요|산 · 위기에도 중심을 잡아요|들판 · 주변 사람의 성장을 도와요|강철 · 결정을 미루지 않아요|보석 · 작은 차이를 살려요|바다 · 멀리 내다봐요|이슬 · 조용히 마음을 읽어요|미뤄 둔 계획을 한 줄로 써 보세요.|먼저 안부를 건네 보세요.|익숙한 일을 천천히 마무리하세요.|할 일 하나를 덜어 보세요.|조용히 들으며 새 단서를 찾아보세요.",
   "Pine · You follow through|Ivy · You find another way|Sun · You light up a room|Candle · You notice subtle moods|Mountain · You stay grounded|Field · You help others grow|Steel · You decide quickly|Gem · You refine details|Ocean · You see far ahead|Dew · You listen closely|Write down one goal.|Reach out to a friend.|Finish something familiar.|Drop one task from your list.|Listen for a new clue.",
@@ -35,3 +34,23 @@ export const readings = [
 ].map((r) => r.split("|"));
 export const appName = (lang: string) =>
   lang === "ko" ? "케이사주" : "K-Saju";
+
+export function detectLanguage(tags: readonly string[]) {
+  for (const tag of tags) {
+    const code = tag.toLowerCase().split(/[-_]/)[0];
+    if (languages.includes(code)) return code;
+  }
+  return "en";
+}
+const controls = [
+  "수정|성별을 선택해 주세요|고급 설정 · 출생 지역|나|어울리는 인연|확인|닫기|성별|인연 사진",
+  "Edit|Choose a gender|Advanced · Birthplace|Me|My match|Confirm|Close|Gender|Match portrait",
+  "Editar|Elige tu género|Avanzado · Lugar de nacimiento|Yo|Mi pareja ideal|Aceptar|Cerrar|Género|Foto de tu pareja",
+  "Editar|Escolha o gênero|Avançado · Local de nascimento|Eu|Meu par|Confirmar|Fechar|Gênero|Foto do par",
+  "Modifier|Choisis ton genre|Options avancées · Lieu de naissance|Moi|Mon âme sœur|Confirmer|Fermer|Genre|Portrait du partenaire",
+  "Bearbeiten|Wähle dein Geschlecht|Erweitert · Geburtsort|Ich|Mein Match|Bestätigen|Schließen|Geschlecht|Partnerbild",
+  "Изменить|Выберите пол|Дополнительно · Место рождения|Я|Моя пара|Готово|Закрыть|Пол|Фото пары",
+  "編集|性別を選んでください|詳細設定・出生地|私|相性のいい人|決定|閉じる|性別|相手の写真",
+  "编辑|请选择性别|高级设置 · 出生地|我|合拍的对象|确定|关闭|性别|对方照片",
+];
+export const words = rows.map((row, i) => (row + "|" + controls[i]).split("|"));

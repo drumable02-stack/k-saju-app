@@ -1,4 +1,5 @@
 import {
+  colors,
   PortraitCard,
   Reading,
   Bars,
@@ -13,7 +14,7 @@ import { appName } from "./words";
 import { useRef, useState } from "react";
 import { View, Text } from "react-native";
 import { chart, icons, daily, yearStem, type Birth } from "./chart";
-import { Card, Row, Btn, Label, Form, Toggle, blue, notice } from "./ui";
+import { Card, Row, Btn, Label, Form, Toggle, gold, notice } from "./ui";
 import { png } from "./services";
 export type Profile = Birth & { open: number[]; key: string };
 type Props = Context & {
@@ -38,7 +39,6 @@ const animals = [
   "🐕",
   "🐖",
 ];
-const colors = ["#147456", "#C54435", "#946319", "#53647B", "#2367D9"];
 export function Today({ p, w, r, now, lang }: Props) {
   const [offset, set] = useState(0);
   const month = new Date(now.getFullYear(), now.getMonth() + offset, 1);
@@ -51,13 +51,13 @@ export function Today({ p, w, r, now, lang }: Props) {
     <>
       <View
         style={{
-          backgroundColor: "#183F78",
+          backgroundColor: "#161F38",
           borderRadius: 26,
           padding: 26,
           gap: 12,
         }}
       >
-        <Label color="#C1DAFF">
+        <Label color="#E6BC63">
           {fmt(now, { month: "long", day: "numeric", weekday: "long" })}
         </Label>
         <Label size={46}>{icons[day]}</Label>
@@ -80,7 +80,7 @@ export function Today({ p, w, r, now, lang }: Props) {
           {Array.from({ length: 7 }, (_, i) => (
             <Text
               key={i}
-              style={{ width: "14.28%", textAlign: "center", color: "#68768A" }}
+              style={{ width: "14.28%", textAlign: "center", color: "#9AA8C7" }}
             >
               {fmt(new Date(2024, 0, 7 + i), { weekday: "narrow" })}
             </Text>
@@ -108,7 +108,7 @@ export function Today({ p, w, r, now, lang }: Props) {
                     borderRadius: 12,
                     paddingVertical: 7,
                     backgroundColor:
-                      n > 0 && energy(x) === 4 ? "#DEF7EF" : "transparent",
+                      n > 0 && energy(x) === 4 ? "#234743" : "transparent",
                   }}
                 >
                   {n > 0 && (
@@ -127,7 +127,7 @@ export function Today({ p, w, r, now, lang }: Props) {
             },
           )}
         </View>
-        <Label color="#147456">
+        <Label color="#67DBB1">
           ▣ {w[35]} · {w[36 + (((id >> 1) + 4) % 5)]}
         </Label>
       </Card>
@@ -136,7 +136,7 @@ export function Today({ p, w, r, now, lang }: Props) {
 }
 function Paragraph({ text }: { text: string }) {
   return (
-    <Text style={{ fontSize: 17, lineHeight: 28, color: "#35465B" }}>
+    <Text style={{ fontSize: 17, lineHeight: 28, color: "#E2E8F6" }}>
       {text}
     </Text>
   );
@@ -183,20 +183,22 @@ export function Mine({
       <Card>
         <Toggle title={w[16]} value={details} on={toggle} />
         <PortraitCard ctx={ctx} mode="self" badge={animals[c.rows[2].branch]} />
+      </Card>
+      <Card>
         <View
           ref={ref}
           collapsable={false}
           style={{
             aspectRatio: tall ? 9 / 16 : 1,
             width: "100%",
-            backgroundColor: "#E5F1FF",
+            backgroundColor: "#11182C",
             padding: 18,
             justifyContent: "space-evenly",
             alignItems: "center",
             borderRadius: 18,
           }}
         >
-          <Label color={blue} bold>
+          <Label color={gold} bold>
             ✦ {appName(lang)}
           </Label>
           <Label size={tall ? 74 : 48}>{icons[c.id]}</Label>
@@ -207,7 +209,7 @@ export function Mine({
               fontSize: 21,
               textAlign: "center",
               fontWeight: "700",
-              color: "#153F74",
+              color: "#F5F7FA",
             }}
           >
             {r[c.id]}
@@ -275,7 +277,7 @@ export function Mine({
                     borderRadius: 18,
                   }}
                 >
-                  <Label color="white">{labels[n]}</Label>
+                  <Label color="#0B1020">{labels[n]}</Label>
                 </View>
               ))}
             </Row>
@@ -320,10 +322,10 @@ export function Mine({
                             gap: 9,
                             paddingTop: 10,
                             borderTopWidth: 1,
-                            borderColor: "#EAF0F6",
+                            borderColor: "#24304D",
                           }}
                         >
-                          <Label bold color={blue} size={18}>
+                          <Label bold color={gold} size={18}>
                             {k + 1} · {section.title}
                           </Label>
                           {section.phase && <Label bold>{section.phase}</Label>}
@@ -412,7 +414,7 @@ export function Match({
           {ui[11 + mode]} · {t[10]}
         </Label>
         <Label>{ui[43 + mode]}</Label>
-        <Label bold size={36} color={blue}>
+        <Label bold size={36} color={gold}>
           {total} / 100
         </Label>
         <Label>
@@ -430,7 +432,7 @@ export function Match({
               {t[11 + i]} · {score}/100
             </Label>
             <View
-              style={{ height: 9, backgroundColor: "#EAF0F6", borderRadius: 9 }}
+              style={{ height: 9, backgroundColor: "#24304D", borderRadius: 9 }}
             >
               <View
                 style={{
@@ -455,7 +457,7 @@ export function Match({
             {t[15 + i]}
           </Label>
           {i < 2 && (
-            <Label color={blue} bold>
+            <Label color={gold} bold>
               {t[11 + (i ? risk : best)]}
             </Label>
           )}

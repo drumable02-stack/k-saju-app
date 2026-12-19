@@ -1,6 +1,15 @@
 import { useState, useEffect, useRef } from "react";
-import { View, Image, Share, Platform } from "react-native";
-import { Btn, Card, Label, Row, blue, notice } from "./ui";
+import { portraitIndex } from "./profile";
+import {
+  useWindowDimensions,
+  Modal,
+  Pressable,
+  View,
+  Image,
+  Share,
+  Platform,
+} from "react-native";
+import { Btn, Card, Label, Row, gold, notice } from "./ui";
 import { portraits } from "./portraits";
 import type { Profile } from "./views";
 import { chart, months, daily, stem, icons } from "./chart";
@@ -28,7 +37,7 @@ export type Context = {
   pairMale: boolean;
   visit: Visit;
 };
-export const colors = ["#187758", "#BE4435", "#956113", "#435878", "#255FC7"];
+export const colors = ["#67DBB1", "#FF897D", "#E6BC63", "#C0CBE6", "#77BBFF"];
 export function vocabulary(lang: string) {
   const d = extra[lang as keyof typeof extra],
     names = library[lang].elements;
@@ -42,6 +51,8 @@ export function visual(props: Context) {
     c = chart(p),
     group = portraits[portraitAge(Number(p.date.slice(0, 4)))],
     mate = partnerStem(c.id, c.counts);
+  const [selfAxis, sex] = portraitIndex(c.id, p.male),
+    [otherAxis, partnerSex] = portraitIndex(mate, pairMale);
   const [strong, weak] = balance(c.counts);
   return {
     ...vocabulary(lang),
@@ -49,8 +60,8 @@ export function visual(props: Context) {
     mate,
     strong: strong[0],
     weak: weak[0],
-    portrait: group[c.id >> 1][+p.male],
-    partner: group[mate >> 1][+pairMale],
+    portrait: group[selfAxis][sex],
+    partner: group[otherAxis][partnerSex],
   };
 }
 export function Bars({
@@ -68,7 +79,7 @@ export function Bars({
             {labels[i]} · {v}%
           </Label>
           <View
-            style={{ height: 9, borderRadius: 8, backgroundColor: "#EDF1F6" }}
+            style={{ height: 9, borderRadius: 8, backgroundColor: "#24304D" }}
           >
             <View
               style={{
@@ -100,6 +111,8 @@ export function PortraitCard({
   badge: string;
 }) {
   const ref = useRef<View>(null);
+  const [zoom, preview] = useState<number>();
+  const { width } = useWindowDimensions();
   const { c, ui, mate, labels, settings, keywords, roles, portrait, partner } =
     visual(ctx);
   const { r, p, w } = ctx;
@@ -114,9 +127,11 @@ export function PortraitCard({
         ref={ref}
         collapsable={false}
         style={{
-          backgroundColor: colors[axis],
+          backgroundColor: "#11182C",
+          borderColor: colors[axis] + "77",
+          borderWidth: 1,
           shadowColor: colors[axis],
-          shadowOpacity: 0.44,
+          shadowOpacity: 0.15,
           shadowRadius: 14,
           shadowOffset: { width: 0, height: 6 },
           elevation: 7,
@@ -125,24 +140,61 @@ export function PortraitCard({
           gap: 8,
         }}
       >
-        <Label color="white" size={14} bold>
-          ✦ K-Saju · {title}
+        <Label color={gold} size={15} bold>
+          ✦ {title}
         </Label>
-        <View style={{ flexDirection: "row", gap: 6 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            gap: 6,
+            alignSelf: "center",
+            width: duo ? "100%" : Math.min(width * 0.56, 230),
+            maxWidth: duo ? 320 : 230,
+          }}
+        >
           {assets.map((src, i) => (
-            <View key={i} style={{ flex: 1 }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={duo ? w[54 + i] : title}
+              onPress={() => preview(i)}
+              key={i}
+              style={{ flex: 1, aspectRatio: 3 / 4 }}
+            >
               <Image
                 source={src}
-                style={{ width: "100%", aspectRatio: 3 / 4, borderRadius: 16 }}
+                style={{
+                  position: "absolute",
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: 16,
+                }}
                 resizeMode="cover"
               />
+              {duo && (
+                <View
+                  style={{
+                    position: "absolute",
+                    top: 7,
+                    left: 6,
+                    right: 6,
+                    alignItems: "center",
+                    backgroundColor: "#0B1020DD",
+                    padding: 4,
+                    borderRadius: 9,
+                  }}
+                >
+                  <Label size={13} bold color={gold}>
+                    {w[54 + i]}
+                  </Label>
+                </View>
+              )}
               {!work && !duo && (
                 <View
                   style={{
                     position: "absolute",
                     top: 12,
                     right: 12,
-                    backgroundColor: "white",
+                    backgroundColor: "#11182C",
                     borderColor: colors[axis],
                     borderWidth: 3,
                     padding: 6,
@@ -176,19 +228,50 @@ export function PortraitCard({
                   </Label>
                 )}
               </View>
-            </View>
+            </Pressable>
           ))}
         </View>
-        <Label color="white" size={15}>
+        <Label color={colors[axis]} size={15}>
           {duo
             ? labels[axis] + " × " + labels[mate >> 1]
             : work
               ? labels[axis]
-              : r[c.id]}
+              : labels[axis] + " · " + r[c.id]}
         </Label>
       </View>
+      <Modal
+        animationType="fade"
+        visible={zoom !== undefined}
+        onRequestClose={() => preview(undefined)}
+      >
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "#0B1020",
+            padding: 20,
+            paddingVertical: 54,
+            gap: 12,
+          }}
+        >
+          <Image
+            style={{ flex: 1, width: "100%" }}
+            resizeMode="contain"
+            source={assets[zoom ?? 0]}
+          />
+          <Btn active title={w[57]} on={() => preview(undefined)} />
+        </View>
+      </Modal>
       <Row>
         <Btn
+          title={w[29]}
+          on={() =>
+            png(ref, false, false, true)
+              .then(() => notice(w[34]))
+              .catch(() => notice(w[33]))
+          }
+        />
+        <Btn
+          active
           title={w[28]}
           on={() => png(ref, true, false, true).catch(() => notice(w[33]))}
         />
@@ -224,7 +307,7 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
           <View
             key={i}
             style={{
-              backgroundColor: now.getMonth() === i ? "#EAF3FF" : "#F6F8FA",
+              backgroundColor: now.getMonth() === i ? "#263356" : "#11182C",
               borderRadius: 15,
               padding: 14,
               gap: 6,
@@ -238,7 +321,7 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
               {icons[s]} {labels[s >> 1]}
             </Label>
             <Label>{flow[s >> 1]}</Label>
-            <Label color={blue}>{missions[((s >> 1) + weak) % 5]}</Label>
+            <Label color={gold}>{missions[((s >> 1) + weak) % 5]}</Label>
           </View>
         ))}
       </>
@@ -284,10 +367,10 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
                 borderColor: colors[s >> 1],
                 padding: 12,
                 gap: 6,
-                backgroundColor: current ? "#EAF3FF" : "#F7F9FC",
+                backgroundColor: current ? "#263356" : "#11182C",
               }}
             >
-              <Label bold color={current ? blue : "#21334B"}>
+              <Label bold color={current ? gold : "#F5F7FA"}>
                 {current ? "● " : ""}
                 {x.age}–{x.age + 9} {w[48]} · {icons[s]} {copy.themes[s >> 1]}
               </Label>
@@ -390,7 +473,7 @@ export function Friend({
       <Label bold>
         {displayName(ctx.p)} × {friend.name}
       </Label>
-      <Label color={blue}>
+      <Label color={gold}>
         {labels[c.id >> 1]} + {labels[friend.id >> 1]}
       </Label>
       {row.map((s, i) => (
