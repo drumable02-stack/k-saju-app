@@ -7,7 +7,7 @@ import de from "./copy/de";
 import ru from "./copy/ru";
 import ja from "./copy/ja";
 import zh from "./copy/zh";
-export const library: Record<string, string[][]> = {
+export const library: Record<string, typeof ko> = {
   ko,
   en,
   es,

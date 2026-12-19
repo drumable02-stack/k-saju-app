@@ -13,97 +13,76 @@ export function balance(counts: number[]) {
 }
 // Branches in calendar order, starting at Rat. Indices follow wood through water.
 const branchElements = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
-const fill = (s: string, values: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
+type Copy = typeof import("./copy/ko").default;
+// Only number agreement varies inside a template. Counts run from zero to eight.
+// Two forms represent singular/plural, three represent Russian one/few/many.
+function fill(template: string, fields: Record<string, number | string>) {
+  return template.replace(/\{([^{}]+)\}/g, (_, key: string) => {
+    if (!key.includes("|")) return String(fields[key]);
+    const forms = key.split("|");
+    const n = Number(fields.n);
+    return forms[
+      n === 1
+        ? 0
+        : forms.length === 3 && n >= 2 && n <= 4
+          ? 1
+          : forms.length - 1
+    ];
+  });
+}
+function russianYears(age: number) {
+  if (age % 100 >= 11 && age % 100 <= 14) return "лет";
+  return age % 10 === 1
+    ? "год"
+    : age % 10 >= 2 && age % 10 <= 4
+      ? "года"
+      : "лет";
+}
 export function report(
   c: Natal,
   topic: number,
-  copy: string[][],
+  copy: Copy,
   traits: string[],
   annual: number,
   year = new Date().getFullYear(),
 ) {
-  const [headers, elements, reasons, themes] = copy;
+  const { headers, elements, themes, reports } = copy;
   const [high, low] = balance(c.counts);
-  const day = c.id >> 1,
-    branch = c.rows[2].branch,
-    month = c.rows[1].id >> 1;
-  const strong = high[(branch + topic) % high.length],
-    weak = low[(c.id + topic) % low.length];
-  const axes = [day, branchElements[branch], strong, weak];
-  const stories = copy.slice(4 + topic * 5, 9 + topic * 5);
-  // Rows 4–23 contain one story per topic and element. The first four
-  // columns give the conclusions, then a concrete opening and a cost.
-  const used = new Set(axes.map((axis, i) => stories[axis][i]));
+  const branch = c.rows[2].branch;
+  const axes = [
+    c.id >> 1,
+    branchElements[branch],
+    high[(branch + topic) % high.length],
+    low[(c.id + topic) % low.length],
+  ];
   const next = c.cycles.find((x) => x.age > year - c.birthYear);
-  return axes.map((axis, i) => {
-    const row = stories[axis];
-    const metaphors = copy[33];
-    const evidence = fill(reasons[i], {
-      e: metaphors[axis],
-      n: c.counts[axis],
-    });
-    const character = traits[c.id].split(/ · |・/)[0];
-    const context = fill(copy[32][0], {
-      e: elements[day] + " (" + character + ")",
-      n: c.counts[day],
-    });
-    const reason = [
-      i === 0 ? context : evidence,
-      ...(i === 0 && month !== axis
-        ? [fill(copy[34][0], { m: elements[month] })]
-        : []),
-      ...(topic === 3 && i === 0
-        ? [fill(copy[32][2], { e: elements[annual >> 1] })]
-        : []),
-    ].join(" ");
-    const lead = row[i];
-    // Keep the primary reading fixed. If an example has appeared already,
-    // draw from the chart's other present elements, never an invented count.
-    const first = topic === 3 && i === 0 ? annual >> 1 : axis;
-    const alternatives = [
-      month,
-      axis,
-      day,
-      branchElements[branch],
-      strong,
-      ...c.rows.map((x) => x.id >> 1),
-      ...c.rows.map((x) => branchElements[x.branch]),
-    ];
-    function detail(primary: number, col: number) {
-      const candidates = [primary, ...alternatives].map((e) => stories[e][col]);
-      const text =
-        candidates.find((x) => !used.has(x)) ??
-        candidates.find((x) => x !== lead) ??
-        row[5];
-      used.add(text);
-      return text;
-    }
-    const practical = [
-      detail(first, i === 2 ? 5 : 4),
-      detail(month, i === 0 ? 5 : i),
-    ];
-    if (practical[1] === practical[0] || practical[1] === lead)
-      practical[1] = row[5] === practical[0] ? row[4] : row[5];
-    if (topic === 3 && i === 3) {
-      practical.unshift(
-        next
-          ? fill(reasons[4], {
-              age: next.age,
-              e: elements["갑을병정무기경신임계".indexOf(next.korean[0]) >> 1],
-            })
-          : copy[32][3],
-      );
-    }
+  const nextStem = next ? "갑을병정무기경신임계".indexOf(next.korean[0]) : -1;
+  return axes.map((axis, slot) => {
+    const { lead, body, beyond } = reports[topic][axis][slot];
+    const text = !next && beyond ? beyond : body;
     return {
-      title: headers[2 + i],
-      phase: topic === 3 ? headers[6 + i] : "",
-      lead,
-      body: [reason, ...practical].join("\n"),
-      focus: themes[annual >> 1],
-      theme: topic === 3 && i === 0 ? traits[annual] : "",
       axis,
-      branch,
+      lead,
+      body: fill(text, {
+        e: elements[axis],
+        n: c.counts[axis],
+        few:
+          c.counts[axis] === 0
+            ? "하나도 없어서"
+            : c.counts[axis] === 1
+              ? "하나뿐이라서"
+              : c.counts[axis] + "개뿐이라서",
+        m: elements[c.rows[1].id >> 1],
+        character: traits[c.id].split(/ · |・/)[0],
+        annual: elements[annual >> 1],
+        age: next?.age ?? "",
+        years: russianYears(next?.age ?? 0),
+        nextElement: elements[nextStem >> 1] ?? "",
+      }),
+      title: headers[2 + slot],
+      phase: topic === 3 ? headers[6 + slot] : "",
+      theme: topic === 3 && slot === 0 ? traits[annual] : "",
+      focus: themes[annual >> 1],
     };
   });
 }
@@ -152,16 +131,12 @@ export function compare(a: Shape, b: Shape) {
   };
 }
 
-export function chemistry(a: Shape, b: Shape, copy: string[][]) {
+export function chemistry(a: Shape, b: Shape, copy: Copy) {
   const result = compare(a, b);
-  const { kind, band, total } = result;
-  const reason = fill(copy[32][1], {
-    a: copy[33][a.id >> 1],
-    b: copy[33][b.id >> 1],
-    s: total,
+  const summary = fill(copy.summaries[result.band], {
+    a: copy.elements[a.id >> 1],
+    b: copy.elements[b.id >> 1],
+    s: result.total,
   });
-  const lines = copy[24 + kind].map((lead, i) =>
-    [lead, reason, copy[29 + band][i], copy[34][1 + band * 3 + i]].join("\n"),
-  );
-  return { ...result, lines };
+  return { ...result, summary, lines: copy.pairs[result.kind] };
 }

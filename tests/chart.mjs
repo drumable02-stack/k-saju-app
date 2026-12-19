@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { chart, initial } from "../src/chart.ts";
+import { chart, initial, yearStem } from "../src/chart.ts";
+import { words, readings, appName, languages } from "../src/words.ts";
+import { readFileSync } from "node:fs";
+import { balance, compare, report, chemistry } from "../src/insight.ts";
 const read = (date, time = "12:00", extra = {}) =>
   chart({ ...initial, date, time, ...extra });
 test("입춘 17:27 KST", () => {
@@ -32,8 +35,6 @@ test("시간 모름", () => {
 });
 test("서울 진태양시", () =>
   assert.equal(read("1990-05-15", "07:05").rows[3].branch, 3));
-import { yearStem } from "../src/chart.ts";
-import { words, readings } from "../src/words.ts";
 test("연초 세운 입춘 기준", () => {
   assert.equal(yearStem(new Date("2024-02-04T08:26Z")), 9);
   assert.equal(yearStem(new Date("2024-02-04T08:27Z")), 0);
@@ -56,8 +57,6 @@ test("9개 언어의 화면 및 해석 문구", () => {
     }
   }
 });
-import { appName, languages } from "../src/words.ts";
-import { readFileSync } from "node:fs";
 test("앱과 홈 화면 표시명", () => {
   const { expo } = JSON.parse(readFileSync("app.json", "utf8"));
   for (const lang of languages) {
@@ -73,8 +72,6 @@ test("앱과 홈 화면 표시명", () => {
     }
   }
 });
-import { balance, compare, report, chemistry } from "../src/insight.ts";
-import policy from "../src/privacy.json" with { type: "json" };
 test("강약 동률과 시간 미상", () => {
   assert.deepEqual(balance([2, 0, 2, 0, 2]), [
     [0, 2, 4],
@@ -98,11 +95,6 @@ test("강약 동률과 시간 미상", () => {
 test("9개 언어, 60가지 일주, 네 주제별 네 단락과 궁합", async () => {
   for (const [i, lang] of languages.entries()) {
     const copy = (await import("../src/copy/" + lang + ".ts")).default;
-    assert.deepEqual(
-      copy.map((x) => x.length),
-      [18, 5, 5, 5, ...Array(20).fill(6), ...Array(8).fill(3), 4, 5, 10],
-    );
-    assert.ok(copy.flat().every((x) => x.trim()));
     const results = new Set();
     for (let d = 1; d <= 60; d++) {
       const a = read(new Date(Date.UTC(2000, 0, d)).toISOString().slice(0, 10));
@@ -118,7 +110,7 @@ test("9개 언어, 60가지 일주, 네 주제별 네 단락과 궁합", async (
         );
         for (const x of sections) {
           assert.doesNotMatch(x.body, /undefined|[{}]|NaN/);
-          assert.ok(x.body.split("\n").length >= 3);
+          assert.equal(sentences(x.body).length, 4);
           assert.ok(!x.body.split("\n").includes(x.lead));
         }
         if (k === 3) assert.equal(sections[0].theme, readings[i][3]);
@@ -131,6 +123,7 @@ test("9개 언어, 60가지 일주, 네 주제별 네 단락과 궁합", async (
   }
 });
 test("개인정보처리방침 웹 문서와 앱 본문 일치", () => {
+  const policy = JSON.parse(readFileSync("src/privacy.json", "utf8"));
   const html = readFileSync("docs/index.html", "utf8");
   for (const value of Object.values(policy).flat(2))
     assert.ok(html.includes(value));
@@ -162,7 +155,87 @@ const samples = [
   read("1995-07-22", "14:30", { male: false }),
   read("2001-11-05", "08:15", { male: true }),
 ];
-test("같은 일주도 월과 분포에 따라 네 주제의 네 본문 및 현실 사례가 달라진다", async () => {
+
+const sentences = (text) =>
+  text
+    .split(/[.。]/u)
+    .map((x) => x.trim())
+    .filter(Boolean);
+test("한국어 해요체 및 네 문장 형식", async () => {
+  const ko = readFileSync("src/copy/ko.ts", "utf8");
+  assert.doesNotMatch(ko, /입니다|습니다/);
+  for (const x of (await import("../src/copy/ko.ts")).default.reports.flat(2)) {
+    assert.ok(x.body.length >= 100);
+    for (const sentence of sentences(x.body))
+      assert.match(sentence, /(요|죠)$/u);
+  }
+});
+test("720개 문단은 선택한 주제·오행·블록의 원문만 사용한다", async () => {
+  let checked = 0;
+  for (const [i, lang] of languages.entries()) {
+    const copy = (await import("../src/copy/" + lang + ".ts")).default;
+    const seen = new Set();
+    for (let topic = 0; topic < 4; topic++)
+      for (let slot = 0; slot < 4; slot++)
+        for (let axis = 0; axis < 5; axis++) {
+          const original = samples[0];
+          const c = {
+            ...original,
+            id: axis * 2,
+            counts: Array.from({ length: 5 }, (_, j) =>
+              j === axis ? (slot === 3 ? 0 : 4) : slot === 3 ? 2 : 1,
+            ),
+            rows: original.rows.map((r, j) =>
+              j === 2
+                ? { ...r, id: axis * 2, branch: [2, 5, 4, 8, 0][axis] }
+                : r,
+            ),
+          };
+          const entry = copy.reports[topic][axis][slot];
+          const result = report(c, topic, copy, readings[i], 2, 2026)[slot];
+          const values = {
+            character: readings[i][c.id].split(/ · |・/)[0],
+            e: copy.elements[axis],
+            m: copy.elements[0],
+            n: c.counts[axis],
+            annual: copy.elements[1],
+            age: 47,
+            years: "лет",
+            few: "하나도 없어서",
+            nextElement: copy.elements[3],
+          };
+          assert.equal(result.axis, axis);
+          assert.equal(result.lead, entry.lead);
+          assert.equal(
+            result.body,
+            entry.body.replace(/\{([^{}]+)\}/g, (_, key) =>
+              key.includes("|")
+                ? key.split("|")[values.n === 4 ? 1 : key.split("|").length - 1]
+                : values[key],
+            ),
+          );
+          assert.doesNotMatch(result.body, /undefined|[{}\n]/);
+          assert.ok(
+            result.body.length >=
+              (lang === "ko"
+                ? 100
+                : lang === "zh"
+                  ? 45
+                  : lang === "ja"
+                    ? 65
+                    : 110),
+            lang + topic + slot + axis,
+          );
+          assert.equal(new Set(sentences(result.body)).size, 4);
+          assert.equal(sentences(result.body).length, 4);
+          seen.add(result.body);
+          checked++;
+        }
+    assert.equal(seen.size, 80);
+  }
+  assert.equal(checked, 720);
+});
+test("서울 출생 세 사례의 본문과 실제 다음 대운, 범위 밖 처리", async () => {
   assert.equal(samples[0].rows[2].han, samples[2].rows[2].han);
   for (const [i, lang] of languages.entries()) {
     const copy = (await import("../src/copy/" + lang + ".ts")).default;
@@ -170,48 +243,58 @@ test("같은 일주도 월과 분포에 따라 네 주제의 네 본문 및 현�
       const reports = samples.map((c) =>
         report(c, topic, copy, readings[i], 2, 2026),
       );
-      for (let block = 0; block < 4; block++) {
-        const bodies = reports.map((x) => x[block].body);
-        assert.equal(new Set(bodies).size, 3);
-        assert.equal(
-          new Set(bodies.map((x) => x.split("\n").slice(-2).join("\n"))).size,
-          3,
-          lang + topic + block,
-        );
+      for (let slot = 0; slot < 4; slot++) {
+        const bodies = reports.map((x) => x[slot].body);
+        assert.equal(new Set(bodies).size, 3, lang + topic + slot);
+      }
+      for (const sections of reports) {
+        const lines = sections.flatMap((x) => sentences(x.body));
+        assert.equal(new Set(lines).size, 16, lang + topic);
       }
       if (topic === 3)
         samples.forEach((c, j) => {
           const next = c.cycles.find((x) => x.age > 2026 - c.birthYear);
           const element =
-            copy[1]["갑을병정무기경신임계".indexOf(next.korean[0]) >> 1];
-          const transition = reports[j][3].body.split("\n")[1];
+            copy.elements["갑을병정무기경신임계".indexOf(next.korean[0]) >> 1];
+          const transition = reports[j][3].body;
           assert.ok(
             transition.includes(String(next.age)) &&
               transition.includes(element),
           );
+          const last = report(
+            { ...c, cycles: [] },
+            3,
+            copy,
+            readings[i],
+            2,
+            2026,
+          )[3];
+          assert.doesNotMatch(last.body, /undefined|[{}]|NaN/);
+          assert.equal(sentences(last.body).length, 4);
         });
     }
   }
 });
-test("궁합 5가지 방향과 점수 3구간별 해석", async () => {
-  const copy = (await import("../src/copy/ko.ts")).default;
-  const a = samples[0];
-  const kinds = new Set(),
-    bands = new Set();
-  for (let i = 0; i < 60; i++) {
-    const b = read(
-      new Date(Date.UTC(1990, 0, i + 1)).toISOString().slice(0, 10),
-    );
-    const m = chemistry(a, b, copy);
-    kinds.add(m.kind);
-    bands.add(m.band);
-    assert.equal(m.total, compare(b, a).total);
-    assert.equal(m.lines.length, 3);
-    for (const [j, line] of m.lines.entries()) {
-      assert.ok(line.startsWith(copy[24 + m.kind][j]));
-      assert.ok(line.includes(copy[29 + m.band][j]));
+test("궁합 다섯 관계와 세 점수 구간은 각자 완결된 문단을 쓴다", async () => {
+  for (const lang of languages) {
+    const copy = (await import("../src/copy/" + lang + ".ts")).default;
+    const kinds = new Set(),
+      bands = new Set();
+    for (let i = 0; i < 60; i++) {
+      const a = samples[0],
+        b = read(new Date(Date.UTC(1990, 0, i + 1)).toISOString().slice(0, 10));
+      const m = chemistry(a, b, copy);
+      kinds.add(m.kind);
+      bands.add(m.band);
+      assert.equal(m.total, compare(b, a).total);
+      assert.equal(m.lines.length, 3);
+      assert.ok(m.summary.includes(String(m.total)));
+      for (const line of [m.summary, ...m.lines]) {
+        assert.doesNotMatch(line, /[{}\n]/);
+        assert.ok([3, 4].includes(sentences(line).length));
+      }
     }
+    assert.equal(kinds.size, 5);
+    assert.equal(bands.size, 3);
   }
-  assert.equal(kinds.size, 5);
-  assert.equal(bands.size, 3);
 });

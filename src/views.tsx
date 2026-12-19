@@ -125,6 +125,13 @@ export function Today({ p, w, r, now, lang }: Props) {
     </>
   );
 }
+function Paragraph({ text }: { text: string }) {
+  return (
+    <Text style={{ fontSize: 17, lineHeight: 28, color: "#35465B" }}>
+      {text}
+    </Text>
+  );
+}
 export function Mine({
   lang,
   p,
@@ -141,9 +148,9 @@ export function Mine({
     y = now.getFullYear(),
     annual = yearStem(now);
   const copy = library[lang],
-    titles = copy[0];
+    titles = copy.headers;
   const age = y - c.birthYear;
-  const next = c.cycles.find((x) => x.age > age);
+
   const exportCard = async (share: boolean) => {
     try {
       await png(ref, share, tall);
@@ -292,7 +299,7 @@ export function Mine({
                     </Label>
                   )}
 
-                  <Label bold>
+                  <Label bold size={19}>
                     {k === 0
                       ? icons[c.id]
                       : k === 1
@@ -300,20 +307,14 @@ export function Mine({
                         : ""}{" "}
                     {section.lead}
                   </Label>
-                  <Label size={17}>{section.body}</Label>
-                  {k === 3 && i === 3 && next && (
-                    <Label color={blue}>
-                      → {next.age} {w[48]} · {copy[3][stem(next.korean) >> 1]} ·{" "}
-                      {r[stem(next.korean)]}
-                    </Label>
-                  )}
+                  <Paragraph text={section.body} />
                 </View>
               ))}
               {i === 3 &&
                 c.cycles.map((x) => (
                   <Label key={x.age} bold={age >= x.age && age < x.age + 10}>
                     {x.age}–{x.age + 9} {w[48]} {icons[stem(x.korean)]}{" "}
-                    {copy[3][stem(x.korean) >> 1]}
+                    {copy.themes[stem(x.korean) >> 1]}
                   </Label>
                 ))}
             </>
@@ -342,9 +343,13 @@ export function Match({
     );
   const a = chart(p),
     b = chart(other);
-  const { total, scores, lines, best, risk } = chemistry(a, b, library[lang]);
+  const { total, scores, lines, summary, best, risk } = chemistry(
+    a,
+    b,
+    library[lang],
+  );
   const copy = library[lang],
-    t = copy[0];
+    t = copy.headers;
   return (
     <>
       <Card>
@@ -358,6 +363,7 @@ export function Match({
         <Label>
           {other.name} · {r[b.id]}
         </Label>
+        <Paragraph text={summary} />
       </Card>
       <Card>
         {scores.map((score, i) => (
@@ -390,11 +396,7 @@ export function Match({
               {t[11 + (i ? risk : best)]}
             </Label>
           )}
-          {line.split("\n").map((text, j) => (
-            <Label key={j} size={j === 0 ? 17 : 16} bold={j === 0}>
-              {text}
-            </Label>
-          ))}
+          <Paragraph text={line} />
         </Card>
       ))}
       <Btn title={w[49]} on={() => set(undefined)} />
