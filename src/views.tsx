@@ -1,13 +1,22 @@
-import { balance, chemistry, report } from "./insight";
+import {
+  PortraitCard,
+  Reading,
+  Bars,
+  vocabulary,
+  type Context,
+} from "./experience";
+import { Reels } from "./Reels";
+import { menuIds, matchScore } from "./features";
+import { balance, chemistry, compare, report } from "./insight";
 import { library } from "./library";
 import { appName } from "./words";
 import { useRef, useState } from "react";
 import { View, Text } from "react-native";
-import { chart, icons, stem, daily, yearStem, type Birth } from "./chart";
+import { chart, icons, daily, yearStem, type Birth } from "./chart";
 import { Card, Row, Btn, Label, Form, Toggle, blue, notice } from "./ui";
 import { png } from "./services";
 export type Profile = Birth & { open: number[]; key: string };
-type Props = {
+type Props = Context & {
   p: Profile;
   w: string[];
   r: string[];
@@ -141,7 +150,14 @@ export function Mine({
   details,
   toggle,
   unlock,
-}: Props & { toggle: () => void; unlock: (i: number) => void }) {
+  lock,
+  visit,
+  pairMale,
+}: Props & {
+  toggle: () => void;
+  unlock: (i: number) => void;
+  lock: (busy: boolean) => void;
+}) {
   const [tall, set] = useState(false);
   const ref = useRef<View>(null);
   const c = chart(p),
@@ -149,7 +165,10 @@ export function Mine({
     annual = yearStem(now);
   const copy = library[lang],
     titles = copy.headers;
-  const age = y - c.birthYear;
+  const ctx = { lang, p, w, r, now, visit, pairMale };
+  const { ui, labels } = vocabulary(lang);
+  const menu = [w[22], w[23], w[24], ui[8], ui[6], ui[7], ui[9], ui[10]];
+  const [expanded, expand] = useState<number>();
 
   const exportCard = async (share: boolean) => {
     try {
@@ -163,6 +182,7 @@ export function Mine({
     <>
       <Card>
         <Toggle title={w[16]} value={details} on={toggle} />
+        <PortraitCard ctx={ctx} mode="self" badge={animals[c.rows[2].branch]} />
         <View
           ref={ref}
           collapsable={false}
@@ -230,25 +250,17 @@ export function Mine({
                 <Label>{x.gods}</Label>
               </Row>
             ))}
-            {c.counts.map((n, i) => (
-              <View key={i}>
-                <Label color={colors[i]}>
-                  {w[36 + i]} {+((50 * n) / c.rows.length).toFixed(1)}%
-                </Label>
-                <View
-                  style={{
-                    backgroundColor: colors[i],
-                    height: 5,
-                    borderRadius: 4,
-                    width: `${(50 * n) / c.rows.length}%`,
-                  }}
-                />
-              </View>
-            ))}
           </>
         )}
       </Card>
       <Card>
+        <Label bold size={21}>
+          {ui[0]}
+        </Label>
+        <Bars
+          labels={labels}
+          values={c.counts.map((v) => +((50 * v) / c.rows.length).toFixed(1))}
+        />
         {balance(c.counts).map((ids, i) => (
           <View key={i} style={{ gap: 8 }}>
             <Label bold>{titles[i]}</Label>
@@ -263,64 +275,94 @@ export function Mine({
                     borderRadius: 18,
                   }}
                 >
-                  <Label color="white">{w[36 + n]}</Label>
+                  <Label color="white">{labels[n]}</Label>
                 </View>
               ))}
             </Row>
           </View>
         ))}
       </Card>
-      {[0, 1, 2, 3].map((i) => (
+      {menuIds.map((i, order) => (
         <Card key={i}>
           <Label bold size={20}>
-            {w[22 + i]}
+            {order + 3} · {menu[i]}
           </Label>
           {!p.open.includes(i) ? (
-            <Btn title={"▷  " + w[26]} on={() => unlock(i)} />
+            <Btn
+              title={"▷  " + w[26]}
+              on={() => {
+                expand(i);
+                unlock(i);
+              }}
+            />
           ) : (
             <>
-              {report(c, i, copy, r, annual, y).map((section, k) => (
-                <View
-                  key={k}
-                  style={{
-                    gap: 9,
-                    paddingTop: 10,
-                    borderTopWidth: 1,
-                    borderColor: "#EAF0F6",
-                  }}
-                >
-                  <Label bold color={blue} size={18}>
-                    {k + 1} · {section.title}
-                  </Label>
-                  {section.phase && <Label bold>{section.phase}</Label>}
-                  {k === 0 && i === 3 && (
-                    <Label bold>
-                      {y} · {section.focus} {icons[annual]} {section.theme}
-                    </Label>
+              <Btn
+                title={expanded === i ? "− " + ui[34] : "+ " + menu[i]}
+                on={() => expand(expanded === i ? undefined : i)}
+              />
+              {expanded === i && (
+                <>
+                  {(i === 1 || i === 2) && (
+                    <PortraitCard
+                      ctx={ctx}
+                      badge={animals[c.rows[2].branch]}
+                      mode={i === 1 ? "love" : "career"}
+                    />
                   )}
+                  {i < 4 &&
+                    report(c, i, copy, r, annual, y)
+                      .slice(0, i === 3 ? 3 : 4)
+                      .map((section, k) => (
+                        <View
+                          key={k}
+                          style={{
+                            gap: 9,
+                            paddingTop: 10,
+                            borderTopWidth: 1,
+                            borderColor: "#EAF0F6",
+                          }}
+                        >
+                          <Label bold color={blue} size={18}>
+                            {k + 1} · {section.title}
+                          </Label>
+                          {section.phase && <Label bold>{section.phase}</Label>}
+                          {k === 0 && i === 3 && (
+                            <Label bold>
+                              {y} · {section.focus} {icons[annual]}{" "}
+                              {section.theme}
+                            </Label>
+                          )}
 
-                  <Label bold size={19}>
-                    {k === 0
-                      ? icons[c.id]
-                      : k === 1
-                        ? animals[c.rows[2].branch]
-                        : ""}{" "}
-                    {section.lead}
-                  </Label>
-                  <Paragraph text={section.body} />
-                </View>
-              ))}
-              {i === 3 &&
-                c.cycles.map((x) => (
-                  <Label key={x.age} bold={age >= x.age && age < x.age + 10}>
-                    {x.age}–{x.age + 9} {w[48]} {icons[stem(x.korean)]}{" "}
-                    {copy.themes[stem(x.korean) >> 1]}
-                  </Label>
-                ))}
+                          <Label bold size={19}>
+                            {k === 0
+                              ? icons[c.id]
+                              : k === 1
+                                ? animals[c.rows[2].branch]
+                                : ""}{" "}
+                            {section.lead}
+                          </Label>
+                          <Paragraph text={section.body} />
+                        </View>
+                      ))}
+                  {i === 6 && (
+                    <>
+                      <Label bold size={19}>
+                        {copy.headers[9]}
+                      </Label>
+                      <Paragraph
+                        text={report(c, 3, copy, r, annual, y)[3].body}
+                      />
+                    </>
+                  )}
+                  {i >= 3 && <Reading ctx={ctx} id={i} />}
+                </>
+              )}
             </>
           )}
         </Card>
       ))}
+      <Reels ctx={ctx} lock={lock} />
     </>
   );
 }
@@ -332,9 +374,21 @@ export function Match({
   watch,
 }: Props & { watch: (done: () => void) => void }) {
   const [other, set] = useState<Birth>();
+  const [mode, setMode] = useState(0);
+  const { ui } = vocabulary(lang);
   if (!other)
     return (
       <>
+        <Row>
+          {ui.slice(11, 14).map((title, i) => (
+            <Btn
+              key={i}
+              title={title}
+              active={mode === i}
+              on={() => setMode(i)}
+            />
+          ))}
+        </Row>
         <Label bold size={22}>
           {w[27]}
         </Label>
@@ -347,13 +401,17 @@ export function Match({
     a,
     b,
     library[lang],
+    matchScore(compare(a, b).scores, mode),
   );
   const copy = library[lang],
     t = copy.headers;
   return (
     <>
       <Card>
-        <Label bold>{t[10]}</Label>
+        <Label bold>
+          {ui[11 + mode]} · {t[10]}
+        </Label>
+        <Label>{ui[43 + mode]}</Label>
         <Label bold size={36} color={blue}>
           {total} / 100
         </Label>
@@ -386,7 +444,12 @@ export function Match({
           </View>
         ))}
       </Card>
-      {lines.map((line, i) => (
+      {(mode === 0
+        ? lines
+        : mode === 1
+          ? vocabulary(lang).friends
+          : vocabulary(lang).work
+      ).map((line, i) => (
         <Card key={i}>
           <Label bold size={20}>
             {t[15 + i]}

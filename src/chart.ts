@@ -141,3 +141,11 @@ export function chart(b: Birth) {
 export function yearStem(date: Date) {
   return stem(calc(fields(date.getTime() + 9 * 3600000)).toObject().year);
 }
+export function months(year: number) {
+  return Array.from({ length: 12 }, (_, i) =>
+    stem(
+      calc({ year, month: i + 1, day: 15, hour: 12, minute: 0 }).toObject()
+        .month,
+    ),
+  );
+}

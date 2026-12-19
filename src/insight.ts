@@ -131,8 +131,12 @@ export function compare(a: Shape, b: Shape) {
   };
 }
 
-export function chemistry(a: Shape, b: Shape, copy: Copy) {
+export function chemistry(a: Shape, b: Shape, copy: Copy, score?: number) {
   const result = compare(a, b);
+  if (score !== undefined) {
+    result.total = score;
+    result.band = score < 70 ? 0 : score < 83 ? 1 : 2;
+  }
   const summary = fill(copy.summaries[result.band], {
     a: copy.elements[a.id >> 1],
     b: copy.elements[b.id >> 1],

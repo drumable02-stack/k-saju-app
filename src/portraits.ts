@@ -1,0 +1,43 @@
+export const portraits = [
+  [
+    require("../assets/optimized/stem-0-f.webp"),
+    require("../assets/optimized/stem-0-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-1-f.webp"),
+    require("../assets/optimized/stem-1-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-2-f.webp"),
+    require("../assets/optimized/stem-2-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-3-f.webp"),
+    require("../assets/optimized/stem-3-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-4-f.webp"),
+    require("../assets/optimized/stem-4-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-5-f.webp"),
+    require("../assets/optimized/stem-5-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-6-f.webp"),
+    require("../assets/optimized/stem-6-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-7-f.webp"),
+    require("../assets/optimized/stem-7-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-8-f.webp"),
+    require("../assets/optimized/stem-8-m.webp"),
+  ],
+  [
+    require("../assets/optimized/stem-9-f.webp"),
+    require("../assets/optimized/stem-9-m.webp"),
+  ],
+];
+export const sage = require("../assets/optimized/sage-reel-bg.webp");

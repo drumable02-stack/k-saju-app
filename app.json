@@ -29,7 +29,9 @@
           "iosAppId": "ca-app-pub-3940256099942544~1458002511"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-asset",
+      "./plugins/withReels"
     ],
     "locales": {
       "ko": "./locales/ko.json",

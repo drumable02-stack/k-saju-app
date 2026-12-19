@@ -1,4 +1,6 @@
-import { Link } from "expo-router";
+import { attend, localDay, invitation, type Visit } from "../src/features";
+import { Friend, Community, vocabulary } from "../src/experience";
+import { Link, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   AppState,
@@ -32,6 +34,8 @@ const defaults = {
   details: false,
   language: "",
   alarm: "",
+  pairMale: false,
+  visit: undefined as Visit | undefined,
 };
 const storage = "saju.v1";
 export default function App() {
@@ -48,7 +52,7 @@ export default function App() {
       .then((raw) => {
         if (raw) {
           const saved = JSON.parse(raw);
-          set(saved);
+          set({ ...defaults, ...saved });
           edit(saved.alarm || "08:00");
         }
         load(true);
@@ -72,15 +76,36 @@ export default function App() {
     if (typeof document !== "undefined") document.title = appName(lang);
   }, [lang]);
   function save(changes: Partial<typeof defaults>) {
-    const next = { ...data, ...changes };
-    set(next);
-    AsyncStorage.setItem(storage, JSON.stringify(next)).catch(() =>
-      notice(w[33]),
-    );
+    set((old) => ({ ...old, ...changes }));
   }
   const p =
     data.profiles.find((x) => x.key === data.current) || data.profiles[0];
-  const props = { p, w, lang, now, r: readings[l], details: data.details };
+  const router = useRouter();
+  const query = useLocalSearchParams();
+  const friend = invitation(query.friend, query.stem);
+  const day = localDay(now);
+  const visit = attend(data.visit, day);
+  const { ui } = vocabulary(lang);
+  useEffect(() => {
+    if (!ready || !p || data.visit?.day === day) return;
+    set((old) => ({ ...old, visit: attend(old.visit, day) }));
+  }, [ready, p, day, data.visit?.day]);
+  useEffect(() => {
+    if (ready)
+      AsyncStorage.setItem(storage, JSON.stringify(data)).catch(() =>
+        notice(w[33]),
+      );
+  }, [ready, data, w]);
+  const props = {
+    p,
+    pairMale: data.pairMale,
+    visit,
+    w,
+    lang,
+    now,
+    r: readings[l],
+    details: data.details,
+  };
   const toggle = () => save({ details: !data.details });
   async function watch(done: () => void) {
     if (busy) return;
@@ -126,7 +151,9 @@ export default function App() {
     <SafeAreaView style={{ flex: 1, backgroundColor: "#F2F4F6" }}>
       <View style={{ flex: 1 }} pointerEvents={busy ? "none" : "auto"}>
         <ScrollView
-          key={String(adding) + tab + p?.key}
+          key={
+            String(adding) + tab + p?.key + (friend?.name ?? "") + friend?.id
+          }
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             maxWidth: 580,
@@ -141,7 +168,9 @@ export default function App() {
             ✦ {appName(lang)}
           </Label>
           <Label bold size={31}>
-            {!p || adding ? w[14] : w[tab]}
+            {!p || adding
+              ? w[14]
+              : (tab === 3 ? "" : [1, 2, 11][tab] + " · ") + w[tab]}
           </Label>
           {!p || adding ? (
             <>
@@ -163,6 +192,13 @@ export default function App() {
             </>
           ) : (
             <>
+              {friend && (
+                <Friend
+                  ctx={props}
+                  friend={friend}
+                  close={() => router.replace("/")}
+                />
+              )}
               {tab !== 3 && (
                 <Pressable onPress={() => go(3)}>
                   <Label color="#4D637C">
@@ -171,10 +207,20 @@ export default function App() {
                 </Pressable>
               )}
               {tab === 0 ? (
-                <Today {...props} />
+                <>
+                  <Label color={blue} bold>
+                    ✦ {ui[23]} · {visit.streak} {ui[24]}
+                  </Label>
+                  <Today {...props} />
+                  <Community
+                    ctx={props}
+                    vote={(vote) => save({ visit: { ...visit, vote } })}
+                  />
+                </>
               ) : tab === 1 ? (
                 <Mine
                   {...props}
+                  lock={wait}
                   toggle={toggle}
                   unlock={(i) =>
                     watch(() =>

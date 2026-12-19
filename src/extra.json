@@ -1,0 +1,1082 @@
+{
+  "ko": {
+    "ui": [
+      "오행 밸런스",
+      "K-사주로 보는 나의 한국인 모습",
+      "내 사주에 어울리는 커리어 무드",
+      "나랑 찰떡인 인연 투샷",
+      "이 기운을 가진 친구 태그하기",
+      "상대 이미지",
+      "건강과 컨디션",
+      "인간관계와 귀인",
+      "올해와 월별 흐름",
+      "10년 대운",
+      "행운 가이드",
+      "연인",
+      "친구",
+      "직장 동료",
+      "15초 릴스",
+      "내 사주 소개",
+      "올해 흐름",
+      "기본",
+      "황금",
+      "청자",
+      "릴스는 Android 앱에서 만들 수 있어요. 위의 이미지 카드를 공유해 보세요.",
+      "광고 한 편 보고 영상 만들기",
+      "다른 앱",
+      "연속 출석",
+      "일",
+      "오늘의 한 줄 투표",
+      "오늘 전 세계 K-Saju 기운 분포",
+      "기기 안의 예시 통계예요",
+      "친구 짝꿍 링크 공유",
+      "이름과 일간만 공유해요",
+      "친구와 나의 일간 궁합",
+      "오늘의 미션",
+      "도움을 주는 기운",
+      "조심할 관계",
+      "닫기",
+      "영상을 만들고 있어요",
+      "내 부족한 {e} 기운을 채워 줄 친구를 태그해 봐!",
+      "{name}님, 당신의 사주는 {type}",
+      "하루의 리듬을 돌아보는 가벼운 풀이예요",
+      "공유할 때 추천 문구를 복사해요",
+      "프로필 성별",
+      "이번 달",
+      "직접 만나는 현장",
+      "목표를 함께 정해요",
+      "가볍게 안부를 나눠요",
+      "역할부터 정해 봐요"
+    ],
+    "keywords": ["성장", "표현", "안정", "판단", "직관"],
+    "roles": ["개척자", "발표자", "운영자", "검토자", "탐색가"],
+    "settings": [
+      "새 팀에서 첫 시도를 맡아 봐요",
+      "반응이 바로 오는 무대가 잘 맞아요",
+      "오래 함께할 조직에서 빛나요",
+      "기준이 명확한 전문 분야가 좋아요",
+      "현장과 자료를 오갈 때 감이 살아나요"
+    ],
+    "luck": [
+      "초록 · 동쪽",
+      "주홍 · 남쪽",
+      "황토 · 중앙",
+      "은색 · 서쪽",
+      "남색 · 북쪽"
+    ],
+    "missions": [
+      "새 길로 천천히 걸어 봐요.",
+      "기분 좋은 노래에 맞춰 몸을 풀어 봐요.",
+      "익숙한 자리에서 잠시 쉬어 가요.",
+      "일을 마치는 시간을 정해 여백을 만들어요.",
+      "조용히 눈을 감고 숨을 골라 봐요."
+    ],
+    "risks": [
+      "새 일을 계속 벌이는 사람과 있으면 내 페이스를 놓치기 쉬워요.",
+      "열기가 뜨거운 자리에서는 너무 빨리 약속할 수 있어요.",
+      "늘 나만 믿고 기대는 사람 곁에서는 내 시간이 줄어요.",
+      "작은 실수까지 짚는 사람 앞에서는 말문이 막힐 수 있어요.",
+      "대답을 자꾸 미루는 사람 때문에 마음이 바빠지기 쉬워요."
+    ],
+    "flow": [
+      "작게 시작한 일이 자라요. 새 제안은 한 번 시험해 봐요.",
+      "사람들 눈에 띄기 좋은 때예요. 직접 설명해 봐요.",
+      "반복해 온 일에 뿌리가 내려요. 익숙한 약속을 챙겨요.",
+      "선택의 기준이 보여요. 애매한 조건부터 물어봐요.",
+      "다른 곳에서 소식이 와요. 오랜 동료와 연락해 봐요."
+    ],
+    "poll": [
+      "오늘 내 모습과 닮았나요?",
+      "오늘은 먼저 연락하고 싶나요?",
+      "지금 새로운 일을 시작하고 싶나요?",
+      "그럼요",
+      "아직은 아니에요"
+    ],
+    "allies": [
+      "새 시도에 동행할 사람",
+      "내 장점을 알려 줄 사람",
+      "약속을 끝까지 지키는 사람",
+      "결정을 도와줄 사람",
+      "말없이 들어 줄 사람"
+    ],
+    "rest": [
+      "할 일이 계속 떠오르면 몸은 쉬어도 마음은 뛰고 있어요. 새 약속을 잡기 전에 느긋하게 걸을 틈을 남겨 보세요.",
+      "신나는 자리가 끝나도 금세 조용해지기 어려워요. 집에 오면 잠시 빛과 소리를 줄여 보세요.",
+      "하루 종일 한자리를 지키다 보면 쉬는 때를 놓치기 쉬워요. 하던 일을 마칠 때마다 자세를 편하게 바꿔 보세요.",
+      "작은 차이까지 살피다 보면 나도 모르게 어깨에 힘이 들어가요. 화면에서 눈을 떼고 멀리 바라보세요.",
+      "생각이 꼬리를 물면 가만히 있어도 바쁘게 느껴져요. 쉬는 동안은 새 소식을 잠시 꺼 두면 좋아요."
+    ],
+    "friends": [
+      "같이 웃은 기억이 두 사람을 이어 줘요. 자주 못 만나도 둘만 아는 이야기를 꺼내면 금세 가까워져요.",
+      "한쪽만 안부를 묻다 보면 친해도 서운해요. 답이 늦은 날에는 바빴던 사정을 먼저 들려주세요.",
+      "다음엔 각자 가고 싶은 곳을 한 곳씩 골라 보세요. 번갈아 안내하다 보면 친구의 새로운 면을 발견해요."
+    ],
+    "work": [
+      "서로 잘하는 일이 다를수록 좋은 팀이 돼요. 첫 회의에서 각자 자신 있는 일을 하나씩 꺼내 보세요.",
+      "같은 마감도 한 사람은 초안, 다른 사람은 완성본으로 생각할 수 있어요. 처음부터 어떤 상태로 건넬지 맞춰 봐요.",
+      "일을 넘길 때 결정한 것과 열린 질문을 나눠 주면 편해요. 다음 담당자가 어디서 시작할지 금세 알 수 있죠."
+    ]
+  },
+  "en": {
+    "ui": [
+      "Your Energy DNA",
+      "My Korean portrait",
+      "My career mood",
+      "My perfect duo",
+      "Tag a friend with this energy",
+      "Partner portrait",
+      "Wellbeing & energy",
+      "Connections & allies",
+      "Year and months",
+      "Decade timeline",
+      "Lucky guide",
+      "Love",
+      "Friends",
+      "Colleagues",
+      "15-second reels",
+      "My chart",
+      "Year ahead",
+      "Classic",
+      "Gold",
+      "Celadon",
+      "Make videos on Android. Share the image card above on this device.",
+      "Watch one ad to make a reel",
+      "Other apps",
+      "Daily streak",
+      "days",
+      "Daily poll",
+      "K-Saju energy worldwide today",
+      "Local demo data",
+      "Share a friend link",
+      "Shares your name and day type only",
+      "Friend match by day type",
+      "Today’s mission",
+      "Supportive energy",
+      "Watch for",
+      "Close",
+      "Making your reel",
+      "Tag a friend with strong {e} energy!",
+      "{name}, your Saju type is {type}",
+      "A gentle reflection on your daily rhythm",
+      "Sharing copies a suggested caption",
+      "Profile gender",
+      "This month",
+      "In the field",
+      "Choose a shared goal",
+      "Check in without pressure",
+      "Agree on roles first"
+    ],
+    "keywords": ["Growth", "Spark", "Stability", "Precision", "Intuition"],
+    "roles": ["Pioneer", "Presenter", "Coordinator", "Reviewer", "Explorer"],
+    "settings": [
+      "Lead the first experiment on a new team",
+      "Try a stage with live feedback",
+      "Grow with a long-term team",
+      "Look for clear standards and autonomy",
+      "Move between research and the field"
+    ],
+    "luck": [
+      "Green · East",
+      "Coral · South",
+      "Ochre · Center",
+      "Silver · West",
+      "Navy · North"
+    ],
+    "missions": [
+      "Walk a new route at your own pace.",
+      "Stretch to a favorite song.",
+      "Rest somewhere familiar.",
+      "Set a stopping time to leave some breathing room.",
+      "Close your eyes for a quiet moment."
+    ],
+    "risks": [
+      "People who start everything can throw off your pace.",
+      "Enthusiasm can rush you into promises.",
+      "Someone who leans on you constantly leaves you little time.",
+      "Constant criticism can make it hard to speak up.",
+      "Delayed answers can make you feel rushed."
+    ],
+    "flow": [
+      "A trial can grow into a project. Start small.",
+      "Your work gets noticed. Tell the story yourself.",
+      "Familiar work takes root. Honor a standing commitment.",
+      "Priorities sharpen. Clarify one uncertain term.",
+      "News comes from outside. Catch up with an old colleague."
+    ],
+    "poll": [
+      "Does today’s reading sound like you?",
+      "Do you feel like reaching out first?",
+      "Ready to start something new?",
+      "Yes",
+      "Not yet"
+    ],
+    "allies": [
+      "Someone who will try alongside you",
+      "Someone who speaks up for you",
+      "Someone who keeps promises",
+      "Someone who helps you decide",
+      "Someone who listens quietly"
+    ],
+    "rest": [
+      "New plans can follow you into a break. Leave room for a slow walk.",
+      "After a lively evening, dim the lights and give yourself a quieter landing.",
+      "Long stretches at one desk can swallow your breaks. Change position between tasks.",
+      "Detail work can leave your shoulders tense. Look away from the screen for a moment.",
+      "When thoughts keep circling, a quiet stretch without updates can feel refreshing."
+    ],
+    "friends": [
+      "Shared jokes bring you close. An old story can bridge weeks apart.",
+      "Always initiating gets tiring. Say what kept you busy after a late reply.",
+      "Take turns picking a place to visit. Each gets to see a new side of the other."
+    ],
+    "work": [
+      "Different strengths can make a good team. Name one task each enjoys doing.",
+      "A deadline can mean draft to one and final to the other. Agree on the handoff.",
+      "Separate settled decisions from open questions. The next person can start right away."
+    ]
+  },
+  "ja": {
+    "ui": [
+      "五行バランス",
+      "韓国風の私",
+      "仕事のスタイル",
+      "相性ぴったりの二人",
+      "この気質の友達をタグ付け",
+      "相手の画像",
+      "体調と過ごし方",
+      "人間関係と支え",
+      "今年と月ごとの流れ",
+      "10年の流れ",
+      "幸運ガイド",
+      "恋人",
+      "友達",
+      "同僚",
+      "15秒リール",
+      "私の紹介",
+      "今年の流れ",
+      "標準",
+      "金色",
+      "青磁",
+      "動画作成はAndroid対応です。上の画像を共有できます。",
+      "広告を1本見て動画を作る",
+      "その他",
+      "連続記録",
+      "日",
+      "今日の投票",
+      "今日の世界のK-Saju分布",
+      "端末内のサンプル",
+      "友達リンクを共有",
+      "名前と誕生日のタイプだけを共有",
+      "誕生日タイプの相性",
+      "今日のミッション",
+      "支えになる気質",
+      "気になる関係",
+      "閉じる",
+      "作成中",
+      "{e}の強い友達をタグ付けしよう！",
+      "{name}さんは{type}タイプ",
+      "毎日のリズムを見つめるヒントです",
+      "共有時に紹介文をコピーします",
+      "プロフィールの性別",
+      "今月",
+      "現場",
+      "共通の目標を決めよう",
+      "気軽に連絡を",
+      "役割を先に相談しよう"
+    ],
+    "keywords": ["成長", "表現", "安定", "判断", "直感"],
+    "roles": ["開拓者", "発表者", "調整役", "確認役", "探究者"],
+    "settings": [
+      "新しいチームで試そう",
+      "反応の見える舞台が合います",
+      "長く働ける場で輝きます",
+      "基準の明確な専門職が向きます",
+      "調査と現場をつなごう"
+    ],
+    "luck": ["緑 · 東", "朱 · 南", "黄土 · 中央", "銀 · 西", "紺 · 北"],
+    "missions": [
+      "新しい道をゆっくり歩こう。",
+      "好きな曲で体を伸ばそう。",
+      "慣れた場所で一休み。",
+      "終わりの時間を決めて余白を。",
+      "目を閉じて一息つこう。"
+    ],
+    "risks": [
+      "次々始める人といると焦りがちです。",
+      "勢いで約束しすぎるかも。",
+      "頼られすぎると自分の時間が減ります。",
+      "細かい指摘が続くと話しにくくなります。",
+      "返事が遅いと焦りやすいです。"
+    ],
+    "flow": [
+      "小さな試みが育ちます。まず一度試そう。",
+      "注目が集まります。自分で話そう。",
+      "日課が根づきます。いつもの約束を大切に。",
+      "優先順位が見えます。曖昧な点を確認。",
+      "外から知らせが届きます。旧友に連絡を。"
+    ],
+    "poll": [
+      "今日の内容に共感した？",
+      "先に連絡したい？",
+      "新しいことを始めたい？",
+      "はい",
+      "まだ"
+    ],
+    "allies": [
+      "一緒に挑戦する人",
+      "長所を伝えてくれる人",
+      "約束を守る人",
+      "決断を助ける人",
+      "静かに聞く人"
+    ],
+    "rest": [
+      "休んでも計画が浮かびます。ゆっくり散歩を。",
+      "にぎやかな夜の後は光と音を控えめに。",
+      "座り続けると休憩を忘れます。作業の合間に姿勢を変えましょう。",
+      "細かい作業の後は遠くを見て肩の力を抜きましょう。",
+      "考えが巡る時は通知を休みましょう。"
+    ],
+    "friends": [
+      "共通の笑いが絆です。思い出話で距離が縮まります。",
+      "いつも誘う側は疲れます。返信が遅れた事情を話しましょう。",
+      "交代で行き先を選びましょう。友達の新たな一面が見えます。"
+    ],
+    "work": [
+      "得意分野の違いが強みです。好きな作業を話しましょう。",
+      "締切が初稿か完成かでずれます。最初に確認しましょう。",
+      "決定と質問を分けましょう。引き継ぎが楽になります。"
+    ]
+  },
+  "zh": {
+    "ui": [
+      "五行平衡",
+      "我的韩系肖像",
+      "我的职业风格",
+      "我的默契双人照",
+      "标记有这种能量的朋友",
+      "对方形象",
+      "状态与活力",
+      "人际与贵人",
+      "今年和每月走势",
+      "十年时间线",
+      "幸运指南",
+      "恋人",
+      "朋友",
+      "同事",
+      "15秒短片",
+      "我的介绍",
+      "年度走势",
+      "经典",
+      "金色",
+      "青瓷",
+      "请在安卓应用生成视频。此处可以分享上方图片。",
+      "看一条广告制作短片",
+      "其他应用",
+      "连续签到",
+      "天",
+      "今日投票",
+      "今日全球 K-Saju 能量分布",
+      "本机演示数据",
+      "分享好友链接",
+      "仅分享名字和出生日类型",
+      "好友出生日默契",
+      "今日任务",
+      "支持你的能量",
+      "留意这些关系",
+      "关闭",
+      "制作中",
+      "标记一位{e}能量强的朋友！",
+      "{name}，你的类型是{type}",
+      "轻松看看生活节奏",
+      "分享时会复制推荐文案",
+      "档案性别",
+      "本月",
+      "实地",
+      "一起定目标",
+      "轻松问候",
+      "先谈好分工"
+    ],
+    "keywords": ["成长", "表达", "稳定", "判断", "直觉"],
+    "roles": ["开拓者", "讲述者", "协调者", "审核者", "探索者"],
+    "settings": [
+      "在新团队先尝试",
+      "适合即时反馈的舞台",
+      "稳定团队让你发光",
+      "适合标准明确的工作",
+      "把调研与现场结合"
+    ],
+    "luck": ["绿 · 东", "珊瑚红 · 南", "赭石 · 中", "银 · 西", "深蓝 · 北"],
+    "missions": [
+      "慢慢走一条新路。",
+      "听喜欢的歌伸展身体。",
+      "在熟悉的地方休息。",
+      "定好收工时间留出空闲。",
+      "闭眼安静地呼吸一会。"
+    ],
+    "risks": [
+      "不停开新项目的人会打乱你的节奏。",
+      "气氛热烈时容易承诺太多。",
+      "总依赖你的人会占用私人时间。",
+      "细节批评让你不想开口。",
+      "迟迟没有回复会让你着急。"
+    ],
+    "flow": [
+      "小尝试会成长。不妨试一次。",
+      "表现机会来了。亲自介绍成果。",
+      "日常工作扎根。重视已有约定。",
+      "重点变清楚。问清模糊条件。",
+      "圈外有消息。联系老同事。"
+    ],
+    "poll": [
+      "今天的解读像你吗？",
+      "今天想主动联系吗？",
+      "想开始新尝试吗？",
+      "是",
+      "还没有"
+    ],
+    "allies": [
+      "一起尝试的人",
+      "肯定你的人",
+      "守约的人",
+      "帮你决定的人",
+      "安静倾听的人"
+    ],
+    "rest": [
+      "休息时还想着计划。不妨慢慢散步。",
+      "热闹过后把灯光和声音调低一点。",
+      "久坐容易忘记休息。任务之间换换姿势。",
+      "专注细节时肩膀容易紧。暂时看看远处。",
+      "思绪不停时先把通知关一会。"
+    ],
+    "friends": [
+      "共同的笑点让人亲近。旧事能拉近距离。",
+      "总是主动会累。晚回时说说原因。",
+      "轮流选个地方玩。会看到朋友的新一面。"
+    ],
+    "work": [
+      "不同特长可以互补。先说擅长的任务。",
+      "截止日可能指初稿也可能指终稿。先说清楚。",
+      "把决定和疑问分开。交接会更顺畅。"
+    ]
+  },
+  "es": {
+    "ui": [
+      "Tu ADN energético",
+      "Mi retrato coreano",
+      "Mi estilo profesional",
+      "Mi dúo ideal",
+      "Etiqueta a alguien con esta energía",
+      "Retrato de la pareja",
+      "Bienestar y energía",
+      "Vínculos y aliados",
+      "El año mes a mes",
+      "Ciclos de diez años",
+      "Guía de la suerte",
+      "Pareja",
+      "Amistad",
+      "Trabajo",
+      "Reels de 15 segundos",
+      "Mi carta",
+      "Rumbo del año",
+      "Clásico",
+      "Oro",
+      "Celadón",
+      "Crea vídeos en Android. Aquí puedes compartir la tarjeta de arriba.",
+      "Ver un anuncio para crear el vídeo",
+      "Otras apps",
+      "Racha diaria",
+      "días",
+      "Encuesta del día",
+      "Energía mundial de K-Saju hoy",
+      "Datos de ejemplo locales",
+      "Compartir enlace de amistad",
+      "Solo se comparten tu nombre y tu tipo del día",
+      "Afinidad por tipo del día",
+      "Tu misión de hoy",
+      "Energía que te apoya",
+      "Presta atención",
+      "Cerrar",
+      "Creando tu vídeo",
+      "¡Etiqueta a alguien con energía de {e}!",
+      "{name}, tu tipo de Saju es {type}",
+      "Una invitación a observar tu ritmo diario",
+      "Al compartir se copia un texto sugerido",
+      "Género del perfil",
+      "Este mes",
+      "Sobre el terreno",
+      "Elijan una meta en común",
+      "Escríbanse sin presión",
+      "Aclaren primero las funciones"
+    ],
+    "keywords": [
+      "Crecimiento",
+      "Chispa",
+      "Estabilidad",
+      "Precisión",
+      "Intuición"
+    ],
+    "roles": ["Pionero", "Comunicador", "Coordinador", "Revisor", "Explorador"],
+    "settings": [
+      "Prueba ideas en un equipo nuevo",
+      "Busca un público que reaccione en directo",
+      "Crece con un equipo estable",
+      "Te van las reglas claras y la autonomía",
+      "Combina investigación y trabajo de campo"
+    ],
+    "luck": [
+      "Verde · Este",
+      "Coral · Sur",
+      "Ocre · Centro",
+      "Plata · Oeste",
+      "Azul marino · Norte"
+    ],
+    "missions": [
+      "Camina por una ruta nueva a tu ritmo.",
+      "Estírate con tu canción favorita.",
+      "Descansa en un lugar conocido.",
+      "Pon hora al final de la jornada para dejarte espacio.",
+      "Cierra los ojos y respira con calma."
+    ],
+    "risks": [
+      "Quien empieza mil cosas puede alterar tu ritmo.",
+      "El entusiasmo puede llevarte a prometer demasiado.",
+      "Si alguien depende siempre de ti, pierdes tiempo propio.",
+      "La crítica constante puede dejarte sin palabras.",
+      "Esperar respuestas puede llenarte de prisa."
+    ],
+    "flow": [
+      "Una prueba puede crecer. Empieza con algo pequeño.",
+      "Tu trabajo destaca. Cuéntalo en persona.",
+      "Lo conocido echa raíces. Cuida tus compromisos.",
+      "Tus prioridades se aclaran. Pregunta por una condición dudosa.",
+      "Llegan noticias de fuera. Escribe a un antiguo colega."
+    ],
+    "poll": [
+      "¿Te identificas con la lectura de hoy?",
+      "¿Te apetece escribir primero?",
+      "¿Te animas a empezar algo nuevo?",
+      "Sí",
+      "Todavía no"
+    ],
+    "allies": [
+      "Alguien que se anima contigo",
+      "Quien reconoce tus méritos",
+      "Quien cumple lo prometido",
+      "Alguien que te ayuda a decidir",
+      "Quien escucha con calma"
+    ],
+    "rest": [
+      "Los planes te siguen hasta el descanso. Deja tiempo para un paseo tranquilo.",
+      "Tras una noche animada, baja la luz y el volumen un rato.",
+      "En el escritorio se te pasan las pausas. Cambia de postura entre tareas.",
+      "Cuidar los detalles puede tensar los hombros. Aparta la vista de la pantalla un momento.",
+      "Cuando las ideas dan vueltas, prueba a descansar sin notificaciones."
+    ],
+    "friends": [
+      "Las bromas compartidas acercan. Una historia basta tras semanas sin verse.",
+      "Cansa escribir siempre primero. Cuenta por qué tardaste en responder.",
+      "Túrnense para elegir un sitio. Descubrirán otra faceta de su amistad."
+    ],
+    "work": [
+      "Los talentos distintos se complementan. Comenten qué tarea disfruta cada cual.",
+      "Una entrega puede significar borrador o versión final. Aclárenlo antes de empezar.",
+      "Separen decisiones de preguntas pendientes. Así el relevo será más fácil."
+    ]
+  },
+  "fr": {
+    "ui": [
+      "Votre ADN énergétique",
+      "Mon portrait coréen",
+      "Mon style professionnel",
+      "Mon duo idéal",
+      "Identifiez un ami avec cette énergie",
+      "Portrait du partenaire",
+      "Forme et énergie",
+      "Relations et soutiens",
+      "Année et mois",
+      "Cycles de dix ans",
+      "Guide de la chance",
+      "Couple",
+      "Amis",
+      "Collègues",
+      "Reels de 15 secondes",
+      "Mon profil",
+      "Tendance annuelle",
+      "Classique",
+      "Or",
+      "Céladon",
+      "Créez les vidéos sur Android. Ici, partagez la carte ci-dessus.",
+      "Voir une pub pour créer la vidéo",
+      "Autres apps",
+      "Série",
+      "jours",
+      "Vote du jour",
+      "Énergie mondiale K-Saju du jour",
+      "Données locales de démonstration",
+      "Partager un lien ami",
+      "Seuls le nom et le type du jour sont transmis",
+      "Affinité par type du jour",
+      "Mission du jour",
+      "Énergie de soutien",
+      "À surveiller",
+      "Fermer",
+      "Création en cours",
+      "Identifiez un ami avec beaucoup de {e} !",
+      "{name}, votre type est {type}",
+      "Une pause pour observer votre rythme",
+      "Le partage copie une légende",
+      "Genre du profil",
+      "Ce mois",
+      "Sur le terrain",
+      "Choisissez un but commun",
+      "Prenez des nouvelles",
+      "Précisez les rôles"
+    ],
+    "keywords": [
+      "Croissance",
+      "Étincelle",
+      "Stabilité",
+      "Précision",
+      "Intuition"
+    ],
+    "roles": [
+      "Pionnier",
+      "Porte-parole",
+      "Coordinateur",
+      "Contrôleur",
+      "Explorateur"
+    ],
+    "settings": [
+      "Testez dans une nouvelle équipe",
+      "Cherchez un public réactif",
+      "Préférez une équipe stable",
+      "Choisissez des critères clairs",
+      "Reliez étude et terrain"
+    ],
+    "luck": [
+      "Vert · Est",
+      "Corail · Sud",
+      "Ocre · Centre",
+      "Argent · Ouest",
+      "Marine · Nord"
+    ],
+    "missions": [
+      "Changez de chemin à pied.",
+      "Étirez-vous en musique.",
+      "Reposez-vous en terrain connu.",
+      "Réservez une heure de fin.",
+      "Fermez les yeux et soufflez."
+    ],
+    "risks": [
+      "Trop de départs perturbent votre rythme.",
+      "L’enthousiasme multiplie les promesses.",
+      "Les demandes constantes prennent votre temps.",
+      "La critique répétée coupe la parole.",
+      "Les réponses tardives rendent impatient."
+    ],
+    "flow": [
+      "Un projet pousse. Essayez en petit.",
+      "On vous remarque. Présentez votre travail.",
+      "La routine prend racine. Tenez un engagement.",
+      "Le choix se précise. Clarifiez une clause.",
+      "Une nouvelle arrive. Appelez un ancien collègue."
+    ],
+    "poll": [
+      "La lecture vous ressemble ?",
+      "Envie de faire le premier pas ?",
+      "Envie de nouveauté ?",
+      "Oui",
+      "Pas encore"
+    ],
+    "allies": [
+      "Un compagnon d’essai",
+      "Qui reconnaît vos mérites",
+      "Qui tient parole",
+      "Qui aide à choisir",
+      "Qui écoute en silence"
+    ],
+    "rest": [
+      "Les projets vous suivent en pause. Marchez tranquillement.",
+      "Après une soirée vive, baissez son et lumière.",
+      "Le bureau fait oublier les pauses. Changez de position.",
+      "Les détails crispent les épaules. Regardez au loin.",
+      "Si les pensées tournent, coupez les alertes un moment."
+    ],
+    "friends": [
+      "Les rires vous lient. Un souvenir rapproche après des semaines.",
+      "Relancer fatigue. Expliquez un retard de réponse.",
+      "Alternez les sorties. Vous découvrirez de nouvelles facettes."
+    ],
+    "work": [
+      "Vos talents se complètent. Partagez vos tâches préférées.",
+      "Brouillon ou version finale ? Précisez la date de chaque étape.",
+      "Distinguez décisions et questions. Le relais sera plus simple."
+    ]
+  },
+  "de": {
+    "ui": [
+      "Deine Energie-DNA",
+      "Mein koreanisches Porträt",
+      "Mein Berufsstil",
+      "Mein ideales Duo",
+      "Markiere jemanden mit dieser Energie",
+      "Partnerbild",
+      "Wohlbefinden",
+      "Kontakte und Hilfe",
+      "Jahr und Monate",
+      "Zehnjahreszyklen",
+      "Glückswegweiser",
+      "Liebe",
+      "Freunde",
+      "Kollegen",
+      "15-Sekunden-Reels",
+      "Mein Profil",
+      "Jahresblick",
+      "Klassisch",
+      "Gold",
+      "Seladon",
+      "Videos gibt es auf Android. Hier kannst du die Karte oben teilen.",
+      "Mit einem Werbespot Video erstellen",
+      "Andere Apps",
+      "Serie",
+      "Tage",
+      "Tagesfrage",
+      "K-Saju weltweit heute",
+      "Lokale Beispieldaten",
+      "Freundeslink teilen",
+      "Nur Name und Tagestyp werden geteilt",
+      "Vergleich der Tagestypen",
+      "Tagesaufgabe",
+      "Hilfreiche Energie",
+      "Achte darauf",
+      "Schließen",
+      "Video entsteht",
+      "Markiere jemanden mit viel {e}!",
+      "{name}, dein Typ ist {type}",
+      "Ein Blick auf deinen Tagesrhythmus",
+      "Beim Teilen wird ein Text kopiert",
+      "Profilgeschlecht",
+      "Dieser Monat",
+      "Vor Ort",
+      "Wählt ein gemeinsames Ziel",
+      "Meldet euch ungezwungen",
+      "Klärt die Rollen zuerst"
+    ],
+    "keywords": ["Wachstum", "Funke", "Stabilität", "Präzision", "Intuition"],
+    "roles": ["Pionier", "Sprecher", "Koordinator", "Prüfer", "Entdecker"],
+    "settings": [
+      "Teste Ideen im neuen Team",
+      "Suche direktes Feedback",
+      "Bleibe in einem festen Team",
+      "Klare Maßstäbe helfen dir",
+      "Verbinde Forschung und Praxis"
+    ],
+    "luck": [
+      "Grün · Osten",
+      "Koralle · Süden",
+      "Ocker · Mitte",
+      "Silber · Westen",
+      "Marineblau · Norden"
+    ],
+    "missions": [
+      "Geh einen neuen Weg.",
+      "Dehne dich zu Musik.",
+      "Ruhe an einem vertrauten Ort.",
+      "Plane einen Feierabend ein.",
+      "Schließe die Augen und atme."
+    ],
+    "risks": [
+      "Ständige Neustarts stören deinen Takt.",
+      "Begeisterung führt zu schnellen Zusagen.",
+      "Zu viele Bitten kosten eigene Zeit.",
+      "Kritik erschwert das Sprechen.",
+      "Späte Antworten machen unruhig."
+    ],
+    "flow": [
+      "Eine Idee wächst. Teste sie klein.",
+      "Du fällst auf. Zeig dein Werk.",
+      "Routine festigt sich. Halte eine Zusage.",
+      "Du siehst klarer. Kläre eine Bedingung.",
+      "Nachrichten kommen. Ruf frühere Kollegen an."
+    ],
+    "poll": [
+      "Passt die Deutung heute?",
+      "Willst du dich zuerst melden?",
+      "Bereit für etwas Neues?",
+      "Ja",
+      "Noch nicht"
+    ],
+    "allies": [
+      "Wer mit dir testet",
+      "Wer dich empfiehlt",
+      "Wer Wort hält",
+      "Wer beim Wählen hilft",
+      "Wer ruhig zuhört"
+    ],
+    "rest": [
+      "Pläne verfolgen dich in die Pause. Geh langsam spazieren.",
+      "Dämpfe nach Trubel Licht und Ton.",
+      "Am Tisch vergisst du Pausen. Wechsle die Haltung.",
+      "Details spannen die Schultern an. Schau in die Ferne.",
+      "Bei kreisenden Gedanken helfen stille Minuten ohne Nachrichten."
+    ],
+    "friends": [
+      "Witze verbinden euch. Erinnerungen überbrücken Wochen.",
+      "Ständige Initiative ermüdet. Erklärt verspätete Antworten.",
+      "Wählt abwechselnd Ausflugsziele. So entdeckt ihr neue Seiten."
+    ],
+    "work": [
+      "Stärken ergänzen sich. Nennt eure Lieblingsaufgaben.",
+      "Entwurf oder Endfassung? Klärt das vor der Übergabe.",
+      "Trennt Beschlüsse von Fragen. So gelingt der Wechsel."
+    ]
+  },
+  "pt": {
+    "ui": [
+      "Seu DNA energético",
+      "Meu retrato coreano",
+      "Meu estilo profissional",
+      "Minha dupla ideal",
+      "Marque alguém com essa energia",
+      "Retrato do par",
+      "Bem-estar e energia",
+      "Relações e aliados",
+      "Ano e meses",
+      "Ciclos de dez anos",
+      "Guia da sorte",
+      "Casal",
+      "Amigos",
+      "Colegas",
+      "Reels de 15 segundos",
+      "Meu perfil",
+      "Rumo do ano",
+      "Clássico",
+      "Ouro",
+      "Celadon",
+      "Crie vídeos no Android. Aqui você pode compartilhar o cartão acima.",
+      "Ver um anúncio para criar o vídeo",
+      "Outros apps",
+      "Sequência",
+      "dias",
+      "Enquete do dia",
+      "Energia global do K-Saju hoje",
+      "Dados locais de exemplo",
+      "Compartilhar link de amizade",
+      "Só seu nome e o tipo do dia são enviados",
+      "Afinidade pelo tipo do dia",
+      "Missão de hoje",
+      "Energia de apoio",
+      "Atenção",
+      "Fechar",
+      "Criando vídeo",
+      "Marque alguém com energia de {e}!",
+      "{name}, seu tipo é {type}",
+      "Uma reflexão sobre seu ritmo diário",
+      "Uma legenda é copiada ao compartilhar",
+      "Gênero do perfil",
+      "Este mês",
+      "Em campo",
+      "Escolham uma meta comum",
+      "Mandem uma mensagem leve",
+      "Definam papéis primeiro"
+    ],
+    "keywords": [
+      "Crescimento",
+      "Faísca",
+      "Estabilidade",
+      "Precisão",
+      "Intuição"
+    ],
+    "roles": [
+      "Pioneiro",
+      "Comunicador",
+      "Coordenador",
+      "Revisor",
+      "Explorador"
+    ],
+    "settings": [
+      "Teste ideias numa equipe nova",
+      "Prefira respostas ao vivo",
+      "Cresça numa equipe estável",
+      "Busque critérios claros",
+      "Junte pesquisa e prática"
+    ],
+    "luck": [
+      "Verde · Leste",
+      "Coral · Sul",
+      "Ocre · Centro",
+      "Prata · Oeste",
+      "Azul · Norte"
+    ],
+    "missions": [
+      "Caminhe por uma rua nova.",
+      "Alongue-se com música.",
+      "Descanse num lugar conhecido.",
+      "Defina a hora de parar.",
+      "Feche os olhos e respire."
+    ],
+    "risks": [
+      "Muitos começos tiram seu ritmo.",
+      "O entusiasmo leva a promessas demais.",
+      "A dependência tira seu tempo.",
+      "Críticas constantes dificultam falar.",
+      "Esperar respostas gera pressa."
+    ],
+    "flow": [
+      "Uma ideia cresce. Faça um teste.",
+      "Você ganha destaque. Apresente o resultado.",
+      "A rotina cria raízes. Cuide dos compromissos.",
+      "As escolhas clareiam. Pergunte sobre condições.",
+      "Chegam notícias. Procure um antigo colega."
+    ],
+    "poll": [
+      "A leitura combina com você?",
+      "Quer mandar mensagem primeiro?",
+      "Quer começar algo novo?",
+      "Sim",
+      "Ainda não"
+    ],
+    "allies": [
+      "Quem experimenta junto",
+      "Quem reconhece seu valor",
+      "Quem cumpre promessas",
+      "Quem ajuda a decidir",
+      "Quem escuta com calma"
+    ],
+    "rest": [
+      "Planos invadem a pausa. Caminhe devagar.",
+      "Depois da festa reduza o som e a luz.",
+      "Na mesa você esquece pausas. Mude de postura.",
+      "Detalhes tensionam os ombros. Olhe para longe.",
+      "Se os pensamentos giram, silencie avisos um pouco."
+    ],
+    "friends": [
+      "Risadas unem vocês. Lembranças aproximam após semanas.",
+      "Cansa sempre convidar. Explique uma resposta tardia.",
+      "Alternem os passeios. Descubram novos lados da amizade."
+    ],
+    "work": [
+      "Talentos se completam. Digam quais tarefas preferem.",
+      "Rascunho ou versão final? Combinem a entrega.",
+      "Separem decisões de perguntas. A passagem fica mais fácil."
+    ]
+  },
+  "ru": {
+    "ui": [
+      "Ваша ДНК энергии",
+      "Мой корейский портрет",
+      "Стиль карьеры",
+      "Моя идеальная пара",
+      "Отметьте друга с этой энергией",
+      "Портрет партнёра",
+      "Самочувствие",
+      "Связи и поддержка",
+      "Год и месяцы",
+      "Циклы по десять лет",
+      "Гид по удаче",
+      "Пара",
+      "Друзья",
+      "Коллеги",
+      "Ролики на 15 секунд",
+      "Мой портрет",
+      "Тема года",
+      "Классика",
+      "Золото",
+      "Селадон",
+      "Видео доступны на Android. Здесь можно поделиться карточкой выше.",
+      "Создать ролик за просмотр рекламы",
+      "Другие приложения",
+      "Серия",
+      "дн.",
+      "Опрос дня",
+      "Энергия K-Saju в мире сегодня",
+      "Пример на устройстве",
+      "Ссылка для друга",
+      "Передаются только имя и тип дня",
+      "Совместимость по типу дня",
+      "Задача дня",
+      "Поддержка",
+      "На что обратить внимание",
+      "Закрыть",
+      "Создаём ролик",
+      "Отметьте друга с энергией «{e}»!",
+      "{name}, ваш тип — {type}",
+      "Взгляните на свой ритм дня",
+      "При отправке подпись копируется",
+      "Пол профиля",
+      "Этот месяц",
+      "На месте",
+      "Выберите общую цель",
+      "Спросите о делах",
+      "Сначала уточните роли"
+    ],
+    "keywords": ["Рост", "Искра", "Устойчивость", "Точность", "Интуиция"],
+    "roles": ["Пионер", "Спикер", "Координатор", "Эксперт", "Исследователь"],
+    "settings": [
+      "Пробуйте в новой команде",
+      "Вам подходит живая аудитория",
+      "Выбирайте стабильную команду",
+      "Ищите ясные критерии",
+      "Соединяйте поиск с практикой"
+    ],
+    "luck": [
+      "Зелёный · Восток",
+      "Коралл · Юг",
+      "Охра · Центр",
+      "Серебро · Запад",
+      "Синий · Север"
+    ],
+    "missions": [
+      "Пройдите новым путём.",
+      "Потянитесь под музыку.",
+      "Отдохните в знакомом месте.",
+      "Назначьте время окончания.",
+      "Закройте глаза и выдохните."
+    ],
+    "risks": [
+      "Поток начинаний сбивает ритм.",
+      "Порыв ведёт к лишним обещаниям.",
+      "Постоянные просьбы отнимают время.",
+      "Критика мешает высказаться.",
+      "Ожидание ответа торопит вас."
+    ],
+    "flow": [
+      "Идея растёт. Попробуйте малое.",
+      "Вас замечают. Покажите результат.",
+      "Дела укрепляются. Сдержите слово.",
+      "Выбор яснее. Уточните условия.",
+      "Приходят новости. Позвоните бывшему коллеге."
+    ],
+    "poll": [
+      "Похоже на вас сегодня?",
+      "Хотите написать первым?",
+      "Готовы к новому?",
+      "Да",
+      "Пока нет"
+    ],
+    "allies": [
+      "Кто пробует вместе",
+      "Кто ценит ваши заслуги",
+      "Кто держит слово",
+      "Кто помогает решить",
+      "Кто спокойно слушает"
+    ],
+    "rest": [
+      "Планы мешают отдыху. Прогуляйтесь не спеша.",
+      "После шума приглушите свет и звук.",
+      "За столом легко забыть перерыв. Смените позу.",
+      "Детали напрягают плечи. Посмотрите вдаль.",
+      "Если мысли кружатся, отключите уведомления."
+    ],
+    "friends": [
+      "Смех сближает. Воспоминания соединяют после разлуки.",
+      "Утомительно всегда писать первым. Объясните задержку.",
+      "Выбирайте прогулки по очереди. Узнаете новое о друге."
+    ],
+    "work": [
+      "Таланты дополняют друг друга. Назовите любимые задачи.",
+      "Черновик или итог? Уточните ожидания к сроку.",
+      "Разделите решения и вопросы. Передавать дела станет проще."
+    ]
+  }
+}

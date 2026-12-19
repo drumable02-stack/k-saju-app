@@ -1,0 +1,67 @@
+/* global __dirname */
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+  withMainApplication,
+  withAndroidManifest,
+  withDangerousMod,
+} = require("expo/config-plugins");
+module.exports = function withReels(config) {
+  withMainApplication(config, (c) => {
+    const src = c.modResults.contents,
+      marker = "PackageList(this).packages.apply {";
+    if (!src.includes(marker))
+      throw Error("Check Expo MainApplication template for ReelPackage");
+    if (!src.includes("add(ReelPackage())"))
+      c.modResults.contents = src.replace(
+        marker,
+        marker + "\n              add(ReelPackage())",
+      );
+    return c;
+  });
+  withAndroidManifest(config, (c) => {
+    const app = c.modResults.manifest.application[0];
+    const providers = (app.provider ??= []);
+    if (
+      !providers.some(
+        (x) => x.$["android:authorities"] === "${applicationId}.reels",
+      )
+    )
+      providers.push({
+        $: {
+          "android:name": "com.foreston.saju.ReelProvider",
+          "android:authorities": "${applicationId}.reels",
+          "android:exported": "false",
+          "android:grantUriPermissions": "true",
+        },
+        "meta-data": [
+          {
+            $: {
+              "android:name": "android.support.FILE_PROVIDER_PATHS",
+              "android:resource": "@xml/reel_paths",
+            },
+          },
+        ],
+      });
+    return c;
+  });
+  return withDangerousMod(config, [
+    "android",
+    async (c) => {
+      const root = path.join(c.modRequest.platformProjectRoot, "app/src/main");
+      const java = path.join(root, "java/com/foreston/saju");
+      fs.mkdirSync(java, { recursive: true });
+      for (const file of fs.readdirSync(path.join(__dirname, "reels")))
+        fs.copyFileSync(
+          path.join(__dirname, "reels", file),
+          path.join(java, file),
+        );
+      fs.mkdirSync(path.join(root, "res/xml"), { recursive: true });
+      fs.writeFileSync(
+        path.join(root, "res/xml/reel_paths.xml"),
+        '<paths><cache-path name="clips" path="reels/"/></paths>',
+      );
+      return c;
+    },
+  ]);
+};

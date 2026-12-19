@@ -1,0 +1,195 @@
+import { useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  NativeModules,
+  Platform,
+  Image,
+  View,
+} from "react-native";
+import { Asset } from "expo-asset";
+import { Card, Btn, Label, Row, blue, notice } from "./ui";
+import { reward } from "./services";
+import { sage } from "./portraits";
+import { visual, type Context } from "./experience";
+import { displayName, gated, reelTopics, themeLevel } from "./features";
+import { library } from "./library";
+import { report } from "./insight";
+import { yearStem } from "./chart";
+
+interface ReelModule {
+  supported(): Promise<boolean>;
+  render(input: Record<string, unknown>): Promise<string>;
+  share(token: string, target: string, caption: string): Promise<boolean>;
+}
+const native: ReelModule | undefined =
+  Platform.OS === "android" ? NativeModules.KSajuReels : undefined;
+async function path(src: number) {
+  const asset = await Asset.fromModule(src).downloadAsync();
+  if (!asset.localUri) throw Error("Missing image");
+  return asset.localUri;
+}
+export function Reels({
+  ctx,
+  lock,
+}: {
+  ctx: Context;
+  lock: (busy: boolean) => void;
+}) {
+  const { w, r, p, lang, visit } = ctx;
+  const { ui, c, portrait, partner, weak, labels } = visual(ctx);
+  const [choice, select] = useState(0),
+    [frame, theme] = useState(0);
+  const [busy, setBusy] = useState(false),
+    running = useRef(false);
+  const [clip, setClip] = useState<string>();
+  const titles = [ui[15], w[22], w[23], w[24], "2026 · " + ui[16]];
+  const hook = ui[36].replace("{e}", labels[weak]);
+  const caption = hook + " #KSaju #FourPillars #EnergyDNA #Korea #Shorts";
+  async function create() {
+    if (!native || running.current) return;
+    running.current = true;
+    lock(true);
+    setBusy(true);
+    setClip(undefined);
+    try {
+      if (!(await native.supported())) throw Error("AVC unavailable");
+      const topic = reelTopics[choice];
+      const [background,person,match]=await Promise.all([path(sage),path(portrait),topic===1?path(partner):null])
+      const token = await gated(reward, async () => {
+        const [type, trait] = r[c.id].split(/ · |・/);
+        const points =
+          topic < 0
+            ? [
+                r[c.id],
+                library[lang].headers[1] + " · " + labels[weak],
+                ctx.r[10 + weak],
+              ]
+            : report(
+                c,
+                topic,
+                library[lang],
+                r,
+                yearStem(new Date(2026, 6, 1)),
+                2026,
+              )
+                .slice(0, 3)
+                .map((x) => x.lead);
+        return native.render({
+          sage: background,
+          portrait: person,
+          partner: match,
+          intro: ui[37]
+            .replace("{type}", type)
+            .replace("{name}", () => displayName(p)),
+          trait: trait || r[c.id],
+          title: titles[choice],
+          dna: ui[0],
+          points,
+          labels,
+          weak,
+          ratios: c.counts.map((n) => n / (2 * c.rows.length)),
+          frame,
+          hook,
+        });
+      });
+      if (token) setClip(token);
+    } catch {
+      notice(w[33]);
+    } finally {
+      running.current = false;
+      lock(false);
+      setBusy(false);
+    }
+  }
+  return (
+    <Card>
+      <Label bold size={21}>
+        12 · {ui[14]}
+      </Label>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        {[sage, portrait, ...(choice === 2 ? [partner] : [])].map((src, i) => (
+          <Image
+            source={src}
+            key={i}
+            style={{
+              flex: 1,
+              aspectRatio: i ? 3 / 4 : 9 / 16,
+              borderRadius: 16,
+              borderWidth: 3,
+              borderColor: ["#badbff", "#dba839", "#5ac4ac"][frame],
+            }}
+          />
+        ))}
+      </View>
+      {!native ? (
+        <Label>{ui[20]}</Label>
+      ) : busy ? (
+        <>
+          <ActivityIndicator color={blue} />
+          <Label>{ui[35]}</Label>
+        </>
+      ) : (
+        <>
+          <Row>
+            {titles.map((title, i) => (
+              <Btn
+                key={i}
+                title={title}
+                active={choice === i}
+                on={() => {
+                  if (choice !== i) {
+                    select(i);
+                    setClip(undefined);
+                  }
+                }}
+              />
+            ))}
+          </Row>
+          <Row>
+            {[0, 1, 2].map((i) =>
+              i <= themeLevel(visit.longest) ? (
+                <Btn
+                  key={i}
+                  title={ui[17 + i]}
+                  active={frame === i}
+                  on={() => {
+                    if (i !== frame) {
+                      theme(i);
+                      setClip(undefined);
+                    }
+                  }}
+                />
+              ) : (
+                <Label key={i}>
+                  🔒 {ui[17 + i]} · {i === 1 ? 3 : 7} {ui[24]}
+                </Label>
+              ),
+            )}
+          </Row>
+          {clip ? (
+            <>
+              <Label>{ui[39]}</Label>
+              <Row>
+                {["TikTok", "Instagram", "Shorts", ""].map((target) => (
+                  <Btn
+                    key={target}
+                    title={
+                      target === "Shorts" ? "YouTube Shorts" : target || ui[22]
+                    }
+                    on={() =>
+                      native
+                        .share(clip, target, caption)
+                        .catch(() => notice(w[33]))
+                    }
+                  />
+                ))}
+              </Row>
+            </>
+          ) : (
+            <Btn title={"▷ " + ui[21]} active on={create} />
+          )}
+        </>
+      )}
+    </Card>
+  );
+}

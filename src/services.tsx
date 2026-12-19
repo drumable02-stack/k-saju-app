@@ -84,11 +84,11 @@ export async function png(
   ref: RefObject<View | null>,
   share: boolean,
   tall: boolean,
+  natural = false,
 ) {
   const uri = await captureRef(ref.current!, {
     format: "png",
-    width: 1080,
-    height: tall ? 1920 : 1080,
+    ...(natural ? {} : { width: 1080, height: tall ? 1920 : 1080 }),
   });
   if (share) return Sharing.shareAsync(uri, { mimeType: "image/png" });
   if (
