@@ -95,3 +95,16 @@ test("윤년, 평년, 월말, 음력의 마지막 날을 보정해요", () => {
   assert.equal(lastDay(2024, 1, true), 29);
   assert.equal(lastDay(2024, 2, true), 30);
 });
+
+test("모든 지원 언어에 오행별 제목과 설명이 있어요", async () => {
+  const { profiles } = await import("../src/editorial.ts");
+  for (const lang of languages) {
+    const rows = profiles[lang];
+    assert.equal(rows.length, 5);
+    assert.equal(new Set(rows.map(([title]) => title)).size, 5);
+    for (const [title, subtitle] of rows) {
+      assert.ok(title.trim() && subtitle.trim());
+      assert.doesNotMatch(title + subtitle, /[·|\n]/);
+    }
+  }
+});

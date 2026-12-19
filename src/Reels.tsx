@@ -1,3 +1,4 @@
+import { profiles } from "./editorial";
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -9,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { Asset } from "expo-asset";
-import { Card, Btn, Label, Row, gold, notice } from "./ui";
+import { Card, Btn, Label, Row, ink, notice } from "./ui";
 import { reward } from "./services";
 import { sage } from "./portraits";
 import { visual, type Context } from "./experience";
@@ -75,11 +76,11 @@ export function Reels({
         topic === 1 ? path(partner) : null,
       ]);
       const token = await gated(reward, async () => {
-        const [type, trait] = r[c.id].split(/ · |・/);
+        const [type, trait] = profiles[lang][c.id >> 1];
         const points =
           topic < 0
             ? [
-                r[c.id],
+                type,
                 library[lang].headers[1] + " · " + labels[weak],
                 ctx.r[10 + weak],
               ]
@@ -101,7 +102,7 @@ export function Reels({
           intro: ui[37]
             .replace("{type}", type)
             .replace("{name}", () => displayName(p)),
-          trait: trait || r[c.id],
+          trait,
           title: titles[choice],
           dna: ui[0],
           points,
@@ -145,7 +146,7 @@ export function Reels({
         <Label>{ui[20]}</Label>
       ) : busy ? (
         <>
-          <ActivityIndicator color={gold} />
+          <ActivityIndicator color={ink} />
           <Label>{ui[35]}</Label>
         </>
       ) : (
@@ -189,8 +190,8 @@ export function Reels({
           <Row>
             <Label>BGM · {bgm ? "ON" : "OFF"}</Label>
             <Switch
-              trackColor={{ false: "#364564", true: gold }}
-              thumbColor={bgm ? "#FFF3CD" : "#9AA8C7"}
+              trackColor={{ false: "#323642", true: ink }}
+              thumbColor={bgm ? "#A6AEBF" : "#A6AEBF"}
               accessibilityLabel="BGM"
               value={bgm}
               onValueChange={(enabled) => {

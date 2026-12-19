@@ -1,6 +1,9 @@
+import { Glow, serif } from "./Artwork";
+import { profiles } from "./editorial";
 import { useState, useEffect, useRef } from "react";
 import { portraitIndex } from "./profile";
 import {
+  Text,
   useWindowDimensions,
   Modal,
   Pressable,
@@ -9,7 +12,7 @@ import {
   Share,
   Platform,
 } from "react-native";
-import { Btn, Card, Label, Row, gold, notice } from "./ui";
+import { Btn, Card, Label, Row, champagne, ink, notice } from "./ui";
 import { portraits } from "./portraits";
 import type { Profile } from "./views";
 import { chart, months, daily, stem, icons } from "./chart";
@@ -37,7 +40,7 @@ export type Context = {
   pairMale: boolean;
   visit: Visit;
 };
-export const colors = ["#67DBB1", "#FF897D", "#E6BC63", "#C0CBE6", "#77BBFF"];
+export const colors = ["#67DBB1", "#FF897D", "#DDA78B", "#C0CBE6", "#77BBFF"];
 export function vocabulary(lang: string) {
   const d = extra[lang as keyof typeof extra],
     names = library[lang].elements;
@@ -79,7 +82,7 @@ export function Bars({
             {labels[i]} · {v}%
           </Label>
           <View
-            style={{ height: 9, borderRadius: 8, backgroundColor: "#24304D" }}
+            style={{ height: 9, borderRadius: 8, backgroundColor: "#232734" }}
           >
             <View
               style={{
@@ -104,140 +107,135 @@ async function shareText(message: string) {
 export function PortraitCard({
   ctx,
   mode,
-  badge,
 }: {
   ctx: Context;
   mode: "self" | "love" | "career";
-  badge: string;
 }) {
   const ref = useRef<View>(null);
   const [zoom, preview] = useState<number>();
-  const { width } = useWindowDimensions();
-  const { c, ui, mate, labels, settings, keywords, roles, portrait, partner } =
-    visual(ctx);
-  const { r, p, w } = ctx;
+  const { width, height } = useWindowDimensions();
+  const { c, ui, mate, settings, roles, portrait, partner } = visual(ctx);
+  const { p, w, lang } = ctx;
   const duo = mode === "love",
     work = mode === "career";
   const axis = work ? c.rows[1].id >> 1 : c.id >> 1;
-  const title = ui[duo ? 3 : work ? 2 : 1];
+  const [title, subtitle] = profiles[lang][axis];
+  const elements = library[lang].elements;
+  const photoWidth = Math.min(width * 0.625, Math.max(192, height * 0.3), 300);
   const assets = duo ? [portrait, partner] : [portrait];
+  const name = displayName(p);
+  const type = elements[axis].toUpperCase();
+  const heading = work ? roles[axis] : title;
   return (
-    <View style={{ gap: 12 }}>
+    <View>
       <View
         ref={ref}
         collapsable={false}
         style={{
-          backgroundColor: "#11182C",
-          borderColor: colors[axis] + "77",
-          borderWidth: 1,
-          shadowColor: colors[axis],
-          shadowOpacity: 0.15,
-          shadowRadius: 14,
-          shadowOffset: { width: 0, height: 6 },
-          elevation: 7,
-          borderRadius: 22,
-          padding: 10,
-          gap: 8,
+          backgroundColor: "#0E1015",
+          paddingTop: duo ? 6 : 32,
+          paddingBottom: duo ? 22 : 26,
+          alignItems: "center",
         }}
       >
-        <Label color={gold} size={15} bold>
-          ✦ {title}
-        </Label>
         <View
           style={{
+            width: duo ? "100%" : photoWidth,
             flexDirection: "row",
-            gap: 6,
-            alignSelf: "center",
-            width: duo ? "100%" : Math.min(width * 0.56, 230),
-            maxWidth: duo ? 320 : 230,
+            gap: 14,
           }}
         >
+          <Glow />
           {assets.map((src, i) => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={duo ? w[54 + i] : title}
-              onPress={() => preview(i)}
-              key={i}
-              style={{ flex: 1, aspectRatio: 3 / 4 }}
-            >
-              <Image
-                source={src}
-                style={{
-                  position: "absolute",
-                  width: "100%",
-                  height: "100%",
-                  borderRadius: 16,
-                }}
-                resizeMode="cover"
-              />
-              {duo && (
-                <View
-                  style={{
-                    position: "absolute",
-                    top: 7,
-                    left: 6,
-                    right: 6,
-                    alignItems: "center",
-                    backgroundColor: "#0B1020DD",
-                    padding: 4,
-                    borderRadius: 9,
-                  }}
-                >
-                  <Label size={13} bold color={gold}>
-                    {w[54 + i]}
-                  </Label>
-                </View>
-              )}
-              {!work && !duo && (
-                <View
-                  style={{
-                    position: "absolute",
-                    top: 12,
-                    right: 12,
-                    backgroundColor: "#11182C",
-                    borderColor: colors[axis],
-                    borderWidth: 3,
-                    padding: 6,
-                    borderRadius: 40,
-                  }}
-                >
-                  <Label size={25}>{badge}</Label>
-                </View>
-              )}
-              <View
-                style={{
-                  position: "absolute",
-                  bottom: 6,
-                  left: 6,
-                  right: 6,
-                  borderRadius: 12,
-                  backgroundColor: "#081528CF",
-                  padding: 9,
-                }}
+            <View key={i} style={{ flex: 1, gap: 13, alignItems: "center" }}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={duo ? w[54 + i] : ui[work ? 2 : 1]}
+                onPress={() => preview(i)}
+                style={{ width: "100%", aspectRatio: duo ? 0.7 : 0.65 }}
               >
-                <Label color="white" bold size={duo ? 13 : 16}>
-                  {work
-                    ? keywords[axis] + " · " + roles[axis]
-                    : i
-                      ? icons[mate] + " " + labels[mate >> 1]
-                      : (duo ? badge : icons[c.id]) + " " + displayName(p)}
-                </Label>
-                {work && (
-                  <Label color="white" size={14}>
-                    {settings[axis]}
-                  </Label>
-                )}
-              </View>
-            </Pressable>
+                <Image
+                  source={src}
+                  resizeMode="cover"
+                  style={{
+                    position: "absolute",
+                    width: "100%",
+                    height: "100%",
+                    borderRadius: 18,
+                  }}
+                />
+              </Pressable>
+              {duo && (
+                <>
+                  <Text
+                    style={{
+                      textAlign: "center",
+                      color: ink,
+                      fontWeight: "600",
+                      fontSize: 16,
+                    }}
+                  >
+                    {w[54 + i]}
+                  </Text>
+                  <Text
+                    style={{
+                      marginTop: -7,
+                      textAlign: "center",
+                      color: champagne,
+                      fontSize: 12,
+                      letterSpacing: 1.5,
+                    }}
+                  >
+                    {elements[i ? mate >> 1 : axis].toUpperCase()}
+                  </Text>
+                </>
+              )}
+            </View>
           ))}
         </View>
-        <Label color={colors[axis]} size={15}>
-          {duo
-            ? labels[axis] + " × " + labels[mate >> 1]
-            : work
-              ? labels[axis]
-              : labels[axis] + " · " + r[c.id]}
-        </Label>
+        {!duo && (
+          <>
+            <Text
+              style={{
+                color: champagne,
+                fontSize: 13,
+                letterSpacing: 1.65,
+                fontWeight: "500",
+                textAlign: "center",
+                marginTop: 25,
+              }}
+            >
+              {type} · {p.date.slice(0, 4)}
+              {name && name !== p.date ? "   /   " + name : ""}
+            </Text>
+            <Text
+              style={{
+                fontFamily: serif,
+                fontSize: lang === "ko" ? Math.min(28, width * 0.072) : 32,
+                letterSpacing: -0.8,
+                fontWeight: "700",
+                color: "#FAFAFA",
+                textAlign: "center",
+                lineHeight: 39,
+                marginTop: 10,
+              }}
+            >
+              {heading}
+            </Text>
+            <Text
+              style={{
+                color: "#A6AEBF",
+                textAlign: "center",
+                fontSize: 16,
+                lineHeight: 24,
+                marginTop: 10,
+                maxWidth: lang === "ko" ? 276 : 390,
+              }}
+            >
+              {work ? settings[axis] : subtitle}
+            </Text>
+          </>
+        )}
       </View>
       <Modal
         animationType="fade"
@@ -247,7 +245,7 @@ export function PortraitCard({
         <View
           style={{
             flex: 1,
-            backgroundColor: "#0B1020",
+            backgroundColor: "#0E1015",
             padding: 20,
             paddingVertical: 54,
             gap: 12,
@@ -261,38 +259,51 @@ export function PortraitCard({
           <Btn active title={w[57]} on={() => preview(undefined)} />
         </View>
       </Modal>
-      <Row>
-        <Btn
-          title={w[29]}
-          on={() =>
-            png(ref, false, false, true)
-              .then(() => notice(w[34]))
-              .catch(() => notice(w[33]))
-          }
-        />
-        <Btn
-          active
-          title={w[28]}
-          on={() => png(ref, true, false, true).catch(() => notice(w[33]))}
-        />
-        {duo && (
+      <View
+        style={{
+          flexDirection: "row",
+          gap: 16,
+          borderTopWidth: 1,
+          borderColor: "#232734",
+          paddingTop: 24,
+          paddingBottom: duo ? 16 : 52,
+        }}
+      >
+        <View style={{ flex: 1 }}>
           <Btn
-            title={ui[4]}
+            active
+            title={w[28]}
+            on={() => png(ref, true, false, true).catch(() => notice(w[33]))}
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Btn
+            title={w[29]}
             on={() =>
-              shareText(
-                ui[36].replace("{e}", labels[mate >> 1]) +
-                  "\n" +
-                  friendLink(p, c.id),
-              ).catch(() => notice(w[33]))
+              png(ref, false, false, true)
+                .then(() => notice(w[34]))
+                .catch(() => notice(w[33]))
             }
           />
-        )}
-      </Row>
+        </View>
+      </View>
+      {duo && (
+        <Btn
+          title={ui[4]}
+          on={() =>
+            shareText(
+              ui[36].replace("{e}", elements[mate >> 1]) +
+                "\n" +
+                friendLink(p, c.id),
+            ).catch(() => notice(w[33]))
+          }
+        />
+      )}
     </View>
   );
 }
 export function Reading({ ctx, id }: { ctx: Context; id: number }) {
-  const { now, w, lang, r } = ctx;
+  const { now, w, lang } = ctx;
   const { ui, c, strong, weak, labels, missions, luck, flow, risks, allies } =
     visual(ctx);
   const copy = library[lang],
@@ -307,7 +318,7 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
           <View
             key={i}
             style={{
-              backgroundColor: now.getMonth() === i ? "#263356" : "#11182C",
+              backgroundColor: now.getMonth() === i ? "#2E3342" : "#151821",
               borderRadius: 15,
               padding: 14,
               gap: 6,
@@ -321,7 +332,7 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
               {icons[s]} {labels[s >> 1]}
             </Label>
             <Label>{flow[s >> 1]}</Label>
-            <Label color={gold}>{missions[((s >> 1) + weak) % 5]}</Label>
+            <Label color={ink}>{missions[((s >> 1) + weak) % 5]}</Label>
           </View>
         ))}
       </>
@@ -367,14 +378,14 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
                 borderColor: colors[s >> 1],
                 padding: 12,
                 gap: 6,
-                backgroundColor: current ? "#263356" : "#11182C",
+                backgroundColor: current ? "#2E3342" : "#151821",
               }}
             >
-              <Label bold color={current ? gold : "#F5F7FA"}>
+              <Label bold color={current ? ink : "#F5F2EA"}>
                 {current ? "● " : ""}
                 {x.age}–{x.age + 9} {w[48]} · {icons[s]} {copy.themes[s >> 1]}
               </Label>
-              <Label>{r[s]}</Label>
+              <Label>{profiles[lang][s >> 1][1]}</Label>
               <Label>{flow[s >> 1]}</Label>
             </View>
           );
@@ -473,7 +484,7 @@ export function Friend({
       <Label bold>
         {displayName(ctx.p)} × {friend.name}
       </Label>
-      <Label color={gold}>
+      <Label color={ink}>
         {labels[c.id >> 1]} + {labels[friend.id >> 1]}
       </Label>
       {row.map((s, i) => (

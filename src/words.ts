@@ -43,14 +43,14 @@ export function detectLanguage(tags: readonly string[]) {
   return "en";
 }
 const controls = [
-  "수정|성별을 선택해 주세요|고급 설정 · 출생 지역|나|어울리는 인연|확인|닫기|성별|인연 사진",
-  "Edit|Choose a gender|Advanced · Birthplace|Me|My match|Confirm|Close|Gender|Match portrait",
-  "Editar|Elige tu género|Avanzado · Lugar de nacimiento|Yo|Mi pareja ideal|Aceptar|Cerrar|Género|Foto de tu pareja",
-  "Editar|Escolha o gênero|Avançado · Local de nascimento|Eu|Meu par|Confirmar|Fechar|Gênero|Foto do par",
-  "Modifier|Choisis ton genre|Options avancées · Lieu de naissance|Moi|Mon âme sœur|Confirmer|Fermer|Genre|Portrait du partenaire",
-  "Bearbeiten|Wähle dein Geschlecht|Erweitert · Geburtsort|Ich|Mein Match|Bestätigen|Schließen|Geschlecht|Partnerbild",
-  "Изменить|Выберите пол|Дополнительно · Место рождения|Я|Моя пара|Готово|Закрыть|Пол|Фото пары",
-  "編集|性別を選んでください|詳細設定・出生地|私|相性のいい人|決定|閉じる|性別|相手の写真",
-  "编辑|请选择性别|高级设置 · 出生地|我|合拍的对象|确定|关闭|性别|对方照片",
+  "수정|성별을 선택해 주세요|고급 설정|나|어울리는 인연|확인|닫기|성별|인연 사진",
+  "Edit|Choose a gender|Advanced settings|Me|My match|Confirm|Close|Gender|Match portrait",
+  "Editar|Elige tu género|Ajustes avanzados|Yo|Mi pareja ideal|Aceptar|Cerrar|Género|Foto de tu pareja",
+  "Editar|Escolha o gênero|Configurações avançadas|Eu|Meu par|Confirmar|Fechar|Gênero|Foto do par",
+  "Modifier|Choisis ton genre|Options avancées|Moi|Mon âme sœur|Confirmer|Fermer|Genre|Portrait du partenaire",
+  "Bearbeiten|Wähle dein Geschlecht|Erweiterte Einstellungen|Ich|Mein Match|Bestätigen|Schließen|Geschlecht|Partnerbild",
+  "Изменить|Выберите пол|Дополнительно|Я|Моя пара|Готово|Закрыть|Пол|Фото пары",
+  "編集|性別を選んでください|詳細設定|私|相性のいい人|決定|閉じる|性別|相手の写真",
+  "编辑|请选择性别|高级设置|我|合拍的对象|确定|关闭|性别|对方照片",
 ];
 export const words = rows.map((row, i) => (row + "|" + controls[i]).split("|"));

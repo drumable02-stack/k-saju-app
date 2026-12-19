@@ -7,9 +7,9 @@ export default function Layout() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: "#0B1020" },
-          headerStyle: { backgroundColor: "#11182C" },
-          headerTintColor: "#E6BC63",
+          contentStyle: { backgroundColor: "#0E1015" },
+          headerStyle: { backgroundColor: "#151821" },
+          headerTintColor: "#F5F2EA",
         }}
       />
     </>

@@ -1,3 +1,4 @@
+import { LineIcon, serif } from "../src/Artwork";
 import { attend, localDay, invitation, type Visit } from "../src/features";
 import { Friend, Community, vocabulary } from "../src/experience";
 import { Link, useLocalSearchParams, useRouter } from "expo-router";
@@ -35,7 +36,7 @@ import {
   Picker,
   Toggle,
   Form,
-  gold,
+  ink,
   notice,
 } from "../src/ui";
 import { Today, Mine, Match, type Profile } from "../src/views";
@@ -159,7 +160,7 @@ export default function App() {
         }}
       >
         <Label bold>{w[18]}</Label>
-        <Label color={gold}>
+        <Label color={ink}>
           {names[l]} {chooseLanguage ? "⌃" : "⌄"}
         </Label>
       </Pressable>
@@ -179,9 +180,51 @@ export default function App() {
     </Card>
   );
   if (!ready) return <ActivityIndicator />;
+  const browsing = !!p && !adding && !editing;
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#0B1020" }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#0E1015" }}>
       <View style={{ flex: 1 }} pointerEvents={busy ? "none" : "auto"}>
+        <View
+          style={{
+            height: 62,
+            alignItems: "center",
+            justifyContent: "center",
+            borderBottomWidth: 1,
+            borderColor: "#232734",
+          }}
+        >
+          <Text
+            style={{
+              color: "#FAFAFA",
+              fontFamily: serif,
+              fontWeight: "700",
+              letterSpacing: 2.4,
+              fontSize: 22,
+            }}
+          >
+            K-SAJU
+          </Text>
+          {browsing && (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={tab === 3 ? w[1] : w[3]}
+                onPress={() => go(tab === 3 ? 1 : 3)}
+                style={{ position: "absolute", left: 9, padding: 11 }}
+              >
+                <LineIcon name="menu" />
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={w[51]}
+                onPress={() => change(p)}
+                style={{ position: "absolute", right: 9, padding: 11 }}
+              >
+                <LineIcon name="edit" />
+              </Pressable>
+            </>
+          )}
+        </View>
         <ScrollView
           key={
             String(adding) +
@@ -196,17 +239,17 @@ export default function App() {
             maxWidth: 580,
             width: "100%",
             alignSelf: "center",
-            padding: 18,
+            paddingHorizontal: 24,
+            paddingTop: browsing && tab === 1 ? 0 : 22,
             paddingBottom: 40,
-            gap: 12,
+            gap: 20,
           }}
         >
-          <Label color={gold} bold size={14}>
-            ✦ {appName(lang)}
-          </Label>
-          <Label bold size={31}>
-            {!p || adding || editing ? (editing ? w[51] : w[14]) : w[tab]}
-          </Label>
+          {(!browsing || tab !== 1) && (
+            <Label bold size={28}>
+              {!browsing ? (editing ? w[51] : w[14]) : w[tab]}
+            </Label>
+          )}
           {!p || adding || editing ? (
             <>
               <Form
@@ -249,21 +292,20 @@ export default function App() {
                   close={() => router.replace("/")}
                 />
               )}
-              {tab !== 3 && (
+              {tab !== 3 && tab !== 1 && (
                 <View
                   style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
                 >
                   <Pressable style={{ flex: 1 }} onPress={() => go(3)}>
-                    <Label color="#9AA8C7">
+                    <Label color="#A6AEBF">
                       {p.name} · {p.date} ›
                     </Label>
                   </Pressable>
-                  {tab === 1 && <Btn title={w[51]} on={() => change(p)} />}
                 </View>
               )}
               {tab === 0 ? (
                 <>
-                  <Label color={gold} bold>
+                  <Label color={ink} bold>
                     ✦ {ui[23]} · {visit.streak} {ui[24]}
                   </Label>
                   <Today {...props} />
@@ -276,7 +318,6 @@ export default function App() {
                 <Mine
                   {...props}
                   lock={wait}
-                  toggle={toggle}
                   unlock={(i) =>
                     watch(() =>
                       save({
@@ -333,8 +374,8 @@ export default function App() {
                     {data.alarm && (
                       <Btn title={w[13]} on={() => schedule(time)} />
                     )}
-                    <Toggle value={data.details} on={toggle} title={w[16]} />
-                    <Label size={14} color="#9AA8C7">
+
+                    <Label size={14} color="#A6AEBF">
                       {w[59]}
                     </Label>
                     <Gender
@@ -344,7 +385,25 @@ export default function App() {
                     />
                   </Card>
                   {language}
+                  <Card>
+                    <Label size={14} color="#A6AEBF">
+                      {w[20]}
+                    </Label>
+                    <Row>
+                      <Link
+                        href="/privacy"
+                        style={{ color: ink, fontSize: 17 }}
+                      >
+                        {w[21]}
+                      </Link>
+                      <Label color="#A6AEBF" size={12}>
+                        v1.0.0
+                      </Label>
+                    </Row>
+                  </Card>{" "}
                   <Advanced
+                    details={data.details}
+                    toggle={toggle}
                     key={p.key + p.zone + p.longitude}
                     w={w}
                     p={p}
@@ -352,106 +411,52 @@ export default function App() {
                       save({ profiles: updateProfile(data.profiles, p.key, b) })
                     }
                   />
-                  <Card>
-                    <Label>{w[20]}</Label>
-                    <Link href="/privacy" style={{ color: gold, fontSize: 17 }}>
-                      {w[21]}
-                    </Link>
-                    <Label size={13}>v1.0.0</Label>
-                  </Card>
                 </>
               )}
             </>
           )}
         </ScrollView>
-        {busy && <ActivityIndicator size="large" color={gold} />}
+        {busy && <ActivityIndicator size="large" color={ink} />}
         {p && !adding && !editing && (
           <>
             <View
               style={{
-                backgroundColor: "#11182C",
-                borderTopColor: "#24304D",
+                backgroundColor: "#0E1015",
+                borderTopColor: "#1F2330",
                 borderTopWidth: 1,
                 flexDirection: "row",
-                paddingVertical: 9,
+                paddingVertical: 11,
               }}
             >
-              {[0, 1, 2, 3].map((i) => (
-                <Pressable
-                  key={i}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: tab === i }}
-                  style={{ flex: 1, alignItems: "center" }}
-                  onPress={() => go(i)}
-                >
-                  <TabIcon index={i} color={tab === i ? gold : "#9AA8C7"} />
-                  <Text
-                    style={{
-                      fontSize: 13,
-                      fontWeight: "600",
-                      textAlign: "center",
-                      color: tab === i ? gold : "#9AA8C7",
-                    }}
+              {(["calendar", "chart", "love", "person"] as const).map(
+                (icon, i) => (
+                  <Pressable
+                    key={i}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: tab === i }}
+                    style={{ flex: 1, alignItems: "center" }}
+                    onPress={() => go(i)}
                   >
-                    {w[i]}
-                  </Text>
-                </Pressable>
-              ))}
+                    <LineIcon name={icon} color={tab === i ? ink : "#6D7487"} />
+                    <Text
+                      style={{
+                        marginTop: 5,
+                        fontSize: 12,
+                        fontWeight: "600",
+                        textAlign: "center",
+                        color: tab === i ? ink : "#6D7487",
+                      }}
+                    >
+                      {w[i]}
+                    </Text>
+                  </Pressable>
+                ),
+              )}
             </View>
             <Banner />
           </>
         )}
       </View>
     </SafeAreaView>
-  );
-}
-
-// Draw the sun and gear with the active tint even on devices that render emoji.
-function TabIcon({ index, color }: { index: number; color: string }) {
-  if (index === 1 || index === 2)
-    return (
-      <Label size={22} color={color}>
-        {index === 1 ? "✦" : "♡"}
-      </Label>
-    );
-  const gear = index === 3;
-  return (
-    <View
-      style={{
-        height: 32,
-        width: 32,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      {Array.from({ length: 8 }, (_, i) => (
-        <View
-          key={i}
-          style={{
-            position: "absolute",
-            height: 21,
-            transform: [{ rotate: i * 45 + "deg" }],
-          }}
-        >
-          <View
-            style={{
-              height: gear ? 5 : 3,
-              width: gear ? 4 : 2,
-              borderRadius: 1,
-              backgroundColor: color,
-            }}
-          />
-        </View>
-      ))}
-      <View
-        style={{
-          width: gear ? 16 : 12,
-          height: gear ? 16 : 12,
-          borderRadius: 10,
-          borderColor: color,
-          borderWidth: gear ? 4 : 2,
-        }}
-      />
-    </View>
   );
 }

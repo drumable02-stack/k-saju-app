@@ -12,8 +12,8 @@ import {
   Platform,
 } from "react-native";
 import { initial, chart, type Birth } from "./chart";
-export const gold = "#E6BC63",
-  ink = "#F5F7FA";
+export const champagne = "#C8AE7D",
+  ink = "#F5F2EA";
 export function Label({
   children,
   size = 16,
@@ -42,11 +42,9 @@ export function Card({ children }: { children: ReactNode }) {
   return (
     <View
       style={{
-        backgroundColor: "#161F38",
-        borderColor: "#263356",
-        borderWidth: 1,
-        padding: 17,
-        borderRadius: 20,
+        paddingBottom: 22,
+        borderBottomColor: "#232734",
+        borderBottomWidth: 1,
         gap: 14,
       }}
     >
@@ -85,14 +83,16 @@ export function Btn({
         alignItems: "center",
         opacity: pressed ? 0.65 : 1,
         paddingHorizontal: 13,
-        paddingVertical: active ? 9 : 10,
-        borderRadius: 14,
-        borderWidth: active ? 2 : 1,
-        borderColor: active ? gold : "#263356",
-        backgroundColor: active ? gold : "#11182C",
+        paddingVertical: 10,
+        minHeight: 46,
+        justifyContent: "center",
+        borderRadius: 999,
+        borderWidth: 1,
+        borderColor: active ? ink : "#2E3342",
+        backgroundColor: active ? ink : "#181B24",
       })}
     >
-      <Label color={active ? "#0B1020" : ink} bold>
+      <Label color={active ? "#0E1015" : ink} bold>
         {title}
       </Label>
     </Pressable>
@@ -113,8 +113,8 @@ export function Toggle({
         <Label>{title}</Label>
       </View>
       <Switch
-        trackColor={{ false: "#364564", true: gold }}
-        thumbColor={value ? "#FFF3CD" : "#9AA8C7"}
+        trackColor={{ false: "#323642", true: ink }}
+        thumbColor={value ? "#A6AEBF" : "#A6AEBF"}
         accessibilityLabel={title}
         value={value}
         onValueChange={on}
@@ -135,18 +135,18 @@ export function Field({
 }) {
   return (
     <View style={{ gap: 6 }}>
-      <Label size={14} color="#9AA8C7">
+      <Label size={14} color="#A6AEBF">
         {title}
       </Label>
       <TextInput
         accessibilityLabel={title}
-        placeholderTextColor="#9AA8C7"
+        placeholderTextColor="#A6AEBF"
         autoCapitalize="none"
         placeholder={hint}
         value={value}
         onChangeText={on}
         style={{
-          backgroundColor: "#11182C",
+          backgroundColor: "#151821",
           borderRadius: 14,
           fontSize: 18,
           padding: 14,
@@ -225,7 +225,7 @@ function Wheel({
           <Label
             bold={n === value}
             size={n === value ? 23 : 18}
-            color={n === value ? gold : "#9AA8C7"}
+            color={n === value ? ink : "#A6AEBF"}
           >
             {pad(n)}
           </Label>
@@ -274,7 +274,7 @@ export function Picker({
           show(true);
         }}
         style={{
-          backgroundColor: "#11182C",
+          backgroundColor: "#151821",
           padding: 14,
           borderRadius: 14,
           flexDirection: "row",
@@ -283,14 +283,14 @@ export function Picker({
         }}
       >
         <View style={{ flex: 1 }}>
-          <Label size={15} color="#9AA8C7">
+          <Label size={15} color="#A6AEBF">
             {title}
           </Label>
         </View>
-        <Label bold color={gold}>
+        <Label bold color={ink}>
           {value || "—"}
         </Label>
-        <Label color={gold}>⌄</Label>
+        <Label color={ink}>⌄</Label>
       </Pressable>
       <Modal
         visible={open}
@@ -302,13 +302,13 @@ export function Picker({
           style={{
             flex: 1,
             justifyContent: "flex-end",
-            backgroundColor: "#04081799",
+            backgroundColor: "#05060999",
           }}
         >
           <Pressable style={{ flex: 1 }} onPress={() => show(false)} />
           <View
             style={{
-              backgroundColor: "#161F38",
+              backgroundColor: "#151821",
               borderTopLeftRadius: 26,
               borderTopRightRadius: 26,
               padding: 22,
@@ -330,10 +330,10 @@ export function Picker({
                   top: 88,
                   height: 44,
                   width: "100%",
-                  backgroundColor: "#E6BC6315",
+                  backgroundColor: "#F5F2EA0D",
                   borderRadius: 12,
                   borderWidth: 1,
-                  borderColor: "#E6BC6355",
+                  borderColor: "#F5F2EA30",
                 }}
               />
               <Wheel
@@ -426,7 +426,7 @@ export function Form({
   return (
     <Card>
       <Field title={w[4]} value={b.name} on={(name) => patch({ name })} />
-      <Label size={14} color="#9AA8C7">
+      <Label size={14} color="#A6AEBF">
         {w[58]}
       </Label>
       <Gender w={w} value={b.male} on={(male) => patch({ male })} />
@@ -491,7 +491,11 @@ export function Advanced({
   w,
   p,
   save,
+  details,
+  toggle,
 }: {
+  details: boolean;
+  toggle: () => void;
   w: string[];
   p: Birth;
   save: (v: Birth) => void;
@@ -502,13 +506,16 @@ export function Advanced({
   return (
     <Card>
       <Pressable accessibilityRole="button" onPress={() => show(!open)}>
-        <Label bold color={gold}>
+        <Label bold color={ink}>
           {open ? "−" : "＋"} {w[53]}
         </Label>
       </Pressable>
       {open && (
         <>
-          <Label>{p.name}</Label>
+          <Toggle value={details} on={toggle} title={w[16]} />
+          <Label>
+            {w[12]} · {p.name}
+          </Label>
           <Row>
             {cities.map(([z, lon], i) => (
               <Btn
