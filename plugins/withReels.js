@@ -49,6 +49,11 @@ module.exports = function withReels(config) {
     "android",
     async (c) => {
       const root = path.join(c.modRequest.platformProjectRoot, "app/src/main");
+      fs.mkdirSync(path.join(root, "res/raw"), { recursive: true });
+      fs.copyFileSync(
+        path.join(c.modRequest.projectRoot, "assets/reel-bgm.m4a"),
+        path.join(root, "res/raw/reel_bgm.m4a"),
+      );
       const java = path.join(root, "java/com/foreston/saju");
       fs.mkdirSync(java, { recursive: true });
       for (const file of fs.readdirSync(path.join(__dirname, "reels")))

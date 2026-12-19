@@ -1,6 +1,8 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  AppState,
+  Switch,
   NativeModules,
   Platform,
   Image,
@@ -17,6 +19,7 @@ import { report } from "./insight";
 import { yearStem } from "./chart";
 
 interface ReelModule {
+  preview(play: boolean): void;
   supported(): Promise<boolean>;
   render(input: Record<string, unknown>): Promise<string>;
   share(token: string, target: string, caption: string): Promise<boolean>;
@@ -41,12 +44,24 @@ export function Reels({
     [frame, theme] = useState(0);
   const [busy, setBusy] = useState(false),
     running = useRef(false);
+  const [bgm, setBgm] = useState(true);
+  useEffect(() => {
+    if (!native) return;
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state !== "active") native.preview(false);
+    });
+    return () => {
+      sub.remove();
+      native.preview(false);
+    };
+  }, []);
   const [clip, setClip] = useState<string>();
   const titles = [ui[15], w[22], w[23], w[24], "2026 · " + ui[16]];
   const hook = ui[36].replace("{e}", labels[weak]);
   const caption = hook + " #KSaju #FourPillars #EnergyDNA #Korea #Shorts";
   async function create() {
     if (!native || running.current) return;
+    native.preview(false);
     running.current = true;
     lock(true);
     setBusy(true);
@@ -54,7 +69,11 @@ export function Reels({
     try {
       if (!(await native.supported())) throw Error("AVC unavailable");
       const topic = reelTopics[choice];
-      const [background,person,match]=await Promise.all([path(sage),path(portrait),topic===1?path(partner):null])
+      const [background, person, match] = await Promise.all([
+        path(sage),
+        path(portrait),
+        topic === 1 ? path(partner) : null,
+      ]);
       const token = await gated(reward, async () => {
         const [type, trait] = r[c.id].split(/ · |・/);
         const points =
@@ -75,6 +94,7 @@ export function Reels({
                 .slice(0, 3)
                 .map((x) => x.lead);
         return native.render({
+          bgm,
           sage: background,
           portrait: person,
           partner: match,
@@ -164,6 +184,24 @@ export function Reels({
                   🔒 {ui[17 + i]} · {i === 1 ? 3 : 7} {ui[24]}
                 </Label>
               ),
+            )}
+          </Row>
+          <Row>
+            <Label>BGM · {bgm ? "ON" : "OFF"}</Label>
+            <Switch
+              accessibilityLabel="BGM"
+              value={bgm}
+              onValueChange={(enabled) => {
+                native.preview(enabled);
+                setBgm(enabled);
+                setClip(undefined);
+              }}
+            />
+            {bgm && (
+              <>
+                <Btn title="▶ 15s" on={() => native.preview(true)} />
+                <Btn title="■" on={() => native.preview(false)} />
+              </>
             )}
           </Row>
           {clip ? (

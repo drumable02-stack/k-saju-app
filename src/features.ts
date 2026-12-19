@@ -103,3 +103,11 @@ export async function gated<T>(
   if ((await watch()) !== true) return null;
   return create();
 }
+
+export function portraitAge(
+  birthYear: number,
+  currentYear = new Date().getFullYear(),
+) {
+  const age = currentYear - birthYear;
+  return age < 30 ? "y" : age < 50 ? "m" : age < 70 ? "s" : "e";
+}

@@ -39,11 +39,19 @@ final class ReelEncoder {
       }
     }
   }
-  static void verify(File file) throws IOException {
+  static void verify(File file, boolean music) throws IOException {
     MediaExtractor extractor = new MediaExtractor();
     try {
       extractor.setDataSource(file.getAbsolutePath());
-      if (extractor.getTrackCount()!=1) throw new IOException("Unexpected reel tracks");
+      if (extractor.getTrackCount()!=(music ? 2 : 1)) throw new IOException("Unexpected reel tracks");
+      if (music) {
+        MediaFormat audio = extractor.getTrackFormat(1);
+        if (!"audio/mp4a-latm".equals(audio.getString(MediaFormat.KEY_MIME))
+            || Math.abs(audio.getLong(MediaFormat.KEY_DURATION)-timestampUs(FRAMES)) > 30000)
+          throw new IOException("Invalid BGM");
+        extractor.selectTrack(1);
+        if (extractor.getSampleTime() < 0) throw new IOException("Empty BGM");
+      }
       MediaFormat track=extractor.getTrackFormat(0);
       if (!"video/avc".equals(track.getString(MediaFormat.KEY_MIME))
           || track.getInteger(MediaFormat.KEY_WIDTH)!=W

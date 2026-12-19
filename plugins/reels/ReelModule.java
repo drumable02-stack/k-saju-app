@@ -3,6 +3,7 @@ package com.foreston.saju;
 import android.content.*;
 import android.graphics.*;
 import android.net.Uri;
+import android.media.MediaPlayer;
 import android.text.TextPaint;
 import android.text.StaticLayout;
 import android.text.Layout;
@@ -22,7 +23,34 @@ public final class ReelModule extends ReactContextBaseJavaModule {
     this.context = context;
   }
   public String getName() { return "KSajuReels"; }
-  @Override public void invalidate() { worker.shutdownNow(); super.invalidate(); }
+  private MediaPlayer preview;
+
+  private void stopPreview() {
+    if (preview != null) preview.release();
+    preview = null;
+  }
+
+  @Override public void invalidate() {
+    context.runOnUiQueueThread(this::stopPreview);
+    worker.shutdownNow();
+    super.invalidate();
+  }
+
+  @ReactMethod public void preview(boolean play) {
+    context.runOnUiQueueThread(() -> {
+      stopPreview();
+      if (!play) return;
+      try {
+        preview = MediaPlayer.create(context, ReelMusic.resource(context));
+        if (preview == null) throw new IOException("Missing preview audio");
+        preview.setOnCompletionListener(player -> { if (player == preview) stopPreview(); });
+        preview.start();
+      } catch (Exception error) {
+        android.util.Log.w("KSajuReels", "Cannot preview BGM", error);
+        stopPreview();
+      }
+    });
+  }
 
   private Bitmap image(String uri) throws IOException {
     Bitmap result;
@@ -57,7 +85,8 @@ public final class ReelModule extends ReactContextBaseJavaModule {
         Story story = new Story(input);
         try { ReelEncoder.encode(clip, story::draw); }
         finally { story.release(); }
-        ReelEncoder.verify(clip);
+        ReelEncoder.verify(clip, false);
+        if (input.getBoolean("bgm")) clip = ReelMusic.attach(context, clip);
         completed = clip;
         result.resolve(clip.getName());
       } catch (Exception e) {

@@ -11,6 +11,7 @@ import {
   displayName,
   friendLink,
   partnerStem,
+  portraitAge,
   relation,
   type Visit,
   type CommunitySource,
@@ -39,6 +40,7 @@ export function vocabulary(lang: string) {
 export function visual(props: Context) {
   const { p, lang, pairMale } = props,
     c = chart(p),
+    group = portraits[portraitAge(Number(p.date.slice(0, 4)))],
     mate = partnerStem(c.id, c.counts);
   const [strong, weak] = balance(c.counts);
   return {
@@ -47,8 +49,8 @@ export function visual(props: Context) {
     mate,
     strong: strong[0],
     weak: weak[0],
-    portrait: portraits[c.id][+p.male],
-    partner: portraits[mate][+pairMale],
+    portrait: group[c.id >> 1][+p.male],
+    partner: group[mate >> 1][+pairMale],
   };
 }
 export function Bars({

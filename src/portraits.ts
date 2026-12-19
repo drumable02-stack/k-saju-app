@@ -1,43 +1,91 @@
-export const portraits = [
-  [
-    require("../assets/optimized/stem-0-f.webp"),
-    require("../assets/optimized/stem-0-m.webp"),
+export const portraits = {
+  y: [
+    [
+      require("../assets/characters-v2/el-wood-f-y.webp"),
+      require("../assets/characters-v2/el-wood-m-y.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-fire-f-y.webp"),
+      require("../assets/characters-v2/el-fire-m-y.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-earth-f-y.webp"),
+      require("../assets/characters-v2/el-earth-m-y.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-metal-f-y.webp"),
+      require("../assets/characters-v2/el-metal-m-y.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-water-f-y.webp"),
+      require("../assets/characters-v2/el-water-m-y.webp"),
+    ],
   ],
-  [
-    require("../assets/optimized/stem-1-f.webp"),
-    require("../assets/optimized/stem-1-m.webp"),
+  m: [
+    [
+      require("../assets/characters-v2/el-wood-f-m.webp"),
+      require("../assets/characters-v2/el-wood-m-m.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-fire-f-m.webp"),
+      require("../assets/characters-v2/el-fire-m-m.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-earth-f-m.webp"),
+      require("../assets/characters-v2/el-earth-m-m.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-metal-f-m.webp"),
+      require("../assets/characters-v2/el-metal-m-m.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-water-f-m.webp"),
+      require("../assets/characters-v2/el-water-m-m.webp"),
+    ],
   ],
-  [
-    require("../assets/optimized/stem-2-f.webp"),
-    require("../assets/optimized/stem-2-m.webp"),
+  s: [
+    [
+      require("../assets/characters-v2/el-wood-f-s.webp"),
+      require("../assets/characters-v2/el-wood-m-s.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-fire-f-s.webp"),
+      require("../assets/characters-v2/el-fire-m-s.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-earth-f-s.webp"),
+      require("../assets/characters-v2/el-earth-m-s.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-metal-f-s.webp"),
+      require("../assets/characters-v2/el-metal-m-s.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-water-f-s.webp"),
+      require("../assets/characters-v2/el-water-m-s.webp"),
+    ],
   ],
-  [
-    require("../assets/optimized/stem-3-f.webp"),
-    require("../assets/optimized/stem-3-m.webp"),
+  e: [
+    [
+      require("../assets/characters-v2/el-wood-f-e.webp"),
+      require("../assets/characters-v2/el-wood-m-e.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-fire-f-e.webp"),
+      require("../assets/characters-v2/el-fire-m-e.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-earth-f-e.webp"),
+      require("../assets/characters-v2/el-earth-m-e.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-metal-f-e.webp"),
+      require("../assets/characters-v2/el-metal-m-e.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-water-f-e.webp"),
+      require("../assets/characters-v2/el-water-m-e.webp"),
+    ],
   ],
-  [
-    require("../assets/optimized/stem-4-f.webp"),
-    require("../assets/optimized/stem-4-m.webp"),
-  ],
-  [
-    require("../assets/optimized/stem-5-f.webp"),
-    require("../assets/optimized/stem-5-m.webp"),
-  ],
-  [
-    require("../assets/optimized/stem-6-f.webp"),
-    require("../assets/optimized/stem-6-m.webp"),
-  ],
-  [
-    require("../assets/optimized/stem-7-f.webp"),
-    require("../assets/optimized/stem-7-m.webp"),
-  ],
-  [
-    require("../assets/optimized/stem-8-f.webp"),
-    require("../assets/optimized/stem-8-m.webp"),
-  ],
-  [
-    require("../assets/optimized/stem-9-f.webp"),
-    require("../assets/optimized/stem-9-m.webp"),
-  ],
-];
+};
 export const sage = require("../assets/optimized/sage-reel-bg.webp");

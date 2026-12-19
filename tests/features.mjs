@@ -12,6 +12,7 @@ import {
   invitation,
   relation,
   partnerStem,
+  portraitAge,
   matchScore,
   menuIds,
   reelTopics,
@@ -113,30 +114,35 @@ test("9개 언어의 문구, 캐릭터, 제안과 투표가 모두 채워져 있
   ]);
   assert.doesNotMatch(JSON.stringify(copy.ko), /습니다|입니다/);
 });
-test("모든 이미지 매핑과 압축 크기", () => {
+test("출생 연도로 연령대 경계를 판정해요", () => {
+  for (const [age, group] of [
+    [0, "y"],
+    [29, "y"],
+    [30, "m"],
+    [49, "m"],
+    [50, "s"],
+    [69, "s"],
+    [70, "e"],
+    [90, "e"],
+  ])
+    assert.equal(portraitAge(2026 - age, 2026), group);
+});
+test("연령대별 오행과 성별 순서에 맞는 WebP 40장을 사용해요", () => {
   const manifest = readFileSync("src/portraits.ts", "utf8");
-  let bytes = 0,
-    original = 0;
-  const names = [
-    "sage-reel-bg",
-    ...Array.from(
-      { length: 20 },
-      (_, i) => "stem-" + (i >> 1) + "-" + (i % 2 ? "m" : "f"),
-    ),
-  ];
-  for (const name of names) {
-    const path = "assets/optimized/" + name + ".webp";
-    assert.ok(manifest.includes(path));
-    assert.equal(readFileSync(path).toString("ascii", 8, 12), "WEBP");
-    bytes += statSync(path).size;
-    original += statSync(
-      "assets/" +
-        (name.startsWith("stem") ? "characters/" : "") +
-        name +
-        ".png",
-    ).size;
-  }
-  assert.ok(bytes < original / 4);
+  const paths = [...manifest.matchAll(/require\("\.\.\/(.*?)"\)/g)].map(
+    (m) => m[1],
+  );
+  let bytes = 0;
+  for (const age of "ymse")
+    for (const element of ["wood", "fire", "earth", "metal", "water"])
+      for (const gender of "fm") {
+        const path = `assets/characters-v2/el-${element}-${gender}-${age}.webp`;
+        assert.equal(paths.shift(), path);
+        assert.equal(readFileSync(path).toString("ascii", 8, 12), "WEBP");
+        bytes += statSync(path).size;
+      }
+  assert.deepEqual(paths, ["assets/optimized/sage-reel-bg.webp"]);
+  assert.ok(bytes < 3 * 1024 * 1024);
 });
 test("보완 일간은 본인과 다른 기운, 궁합 모드별 가중치와 월별 흐름", () => {
   for (let id = 0; id < 10; id++) {
