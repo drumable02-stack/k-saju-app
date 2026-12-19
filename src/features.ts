@@ -109,5 +109,6 @@ export function portraitAge(
   currentYear = new Date().getFullYear(),
 ) {
   const age = currentYear - birthYear;
+  if (age < 20) return "t";
   return age < 30 ? "y" : age < 50 ? "m" : age < 70 ? "s" : "e";
 }

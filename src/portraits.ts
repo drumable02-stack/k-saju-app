@@ -1,4 +1,26 @@
 export const portraits = {
+  t: [
+    [
+      require("../assets/characters-v2/el-wood-f-t.webp"),
+      require("../assets/characters-v2/el-wood-m-t.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-fire-f-t.webp"),
+      require("../assets/characters-v2/el-fire-m-t.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-earth-f-t.webp"),
+      require("../assets/characters-v2/el-earth-m-t.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-metal-f-t.webp"),
+      require("../assets/characters-v2/el-metal-m-t.webp"),
+    ],
+    [
+      require("../assets/characters-v2/el-water-f-t.webp"),
+      require("../assets/characters-v2/el-water-m-t.webp"),
+    ],
+  ],
   y: [
     [
       require("../assets/characters-v2/el-wood-f-y.webp"),

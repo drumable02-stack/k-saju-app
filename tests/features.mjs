@@ -116,7 +116,9 @@ test("9개 언어의 문구, 캐릭터, 제안과 투표가 모두 채워져 있
 });
 test("출생 연도로 연령대 경계를 판정해요", () => {
   for (const [age, group] of [
-    [0, "y"],
+    [0, "t"],
+    [19, "t"],
+    [20, "y"],
     [29, "y"],
     [30, "m"],
     [49, "m"],
@@ -127,13 +129,13 @@ test("출생 연도로 연령대 경계를 판정해요", () => {
   ])
     assert.equal(portraitAge(2026 - age, 2026), group);
 });
-test("연령대별 오행과 성별 순서에 맞는 WebP 40장을 사용해요", () => {
+test("연령대별 오행과 성별 순서에 맞는 WebP 50장을 사용해요", () => {
   const manifest = readFileSync("src/portraits.ts", "utf8");
   const paths = [...manifest.matchAll(/require\("\.\.\/(.*?)"\)/g)].map(
     (m) => m[1],
   );
   let bytes = 0;
-  for (const age of "ymse")
+  for (const age of "tymse")
     for (const element of ["wood", "fire", "earth", "metal", "water"])
       for (const gender of "fm") {
         const path = `assets/characters-v2/el-${element}-${gender}-${age}.webp`;
@@ -142,7 +144,7 @@ test("연령대별 오행과 성별 순서에 맞는 WebP 40장을 사용해요"
         bytes += statSync(path).size;
       }
   assert.deepEqual(paths, ["assets/optimized/sage-reel-bg.webp"]);
-  assert.ok(bytes < 3 * 1024 * 1024);
+  assert.ok(bytes < 3.5 * 1024 * 1024);
 });
 test("보완 일간은 본인과 다른 기운, 궁합 모드별 가중치와 월별 흐름", () => {
   for (let id = 0; id < 10; id++) {
