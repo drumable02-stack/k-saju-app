@@ -1,4 +1,4 @@
-import { balance, compare, report } from "./insight";
+import { balance, chemistry, report } from "./insight";
 import { library } from "./library";
 import { appName } from "./words";
 import { useRef, useState } from "react";
@@ -272,7 +272,7 @@ export function Mine({
             <Btn title={"▷  " + w[26]} on={() => unlock(i)} />
           ) : (
             <>
-              {report(c, i, copy, r, annual).map((section, k) => (
+              {report(c, i, copy, r, annual, y).map((section, k) => (
                 <View
                   key={k}
                   style={{
@@ -291,7 +291,7 @@ export function Mine({
                       {y} · {section.focus} {icons[annual]} {section.theme}
                     </Label>
                   )}
-                  {k === 3 && i !== 3 && <Label bold>{section.focus}</Label>}
+
                   <Label bold>
                     {k === 0
                       ? icons[c.id]
@@ -303,8 +303,7 @@ export function Mine({
                   <Label size={17}>{section.body}</Label>
                   {k === 3 && i === 3 && next && (
                     <Label color={blue}>
-                      → {next.age} {w[48]} ·{" "}
-                      {copy[9][15 + (stem(next.korean) >> 1)]} ·{" "}
+                      → {next.age} {w[48]} · {copy[3][stem(next.korean) >> 1]} ·{" "}
                       {r[stem(next.korean)]}
                     </Label>
                   )}
@@ -314,7 +313,7 @@ export function Mine({
                 c.cycles.map((x) => (
                   <Label key={x.age} bold={age >= x.age && age < x.age + 10}>
                     {x.age}–{x.age + 9} {w[48]} {icons[stem(x.korean)]}{" "}
-                    {copy[9][15 + (stem(x.korean) >> 1)]}
+                    {copy[3][stem(x.korean) >> 1]}
                   </Label>
                 ))}
             </>
@@ -343,7 +342,7 @@ export function Match({
     );
   const a = chart(p),
     b = chart(other);
-  const { total, scores, lines, best, risk } = compare(a, b);
+  const { total, scores, lines, best, risk } = chemistry(a, b, library[lang]);
   const copy = library[lang],
     t = copy[0];
   return (
@@ -381,7 +380,7 @@ export function Match({
           </View>
         ))}
       </Card>
-      {lines.map((idx, i) => (
+      {lines.map((line, i) => (
         <Card key={i}>
           <Label bold size={20}>
             {t[15 + i]}
@@ -391,37 +390,11 @@ export function Match({
               {t[11 + (i ? risk : best)]}
             </Label>
           )}
-          <Label size={17}>{copy[8][idx]}</Label>
-          {i === 0 && (
-            <>
-              <Label>
-                {p.name} · {copy[1][a.rows[2].branch]}
-              </Label>
-              <Label>
-                {other.name} · {copy[1][b.rows[2].branch]}
-              </Label>
-            </>
-          )}
-          {i === 1 && (
-            <>
-              <Label>
-                {p.name} · {copy[2][balance(a.counts)[0][0]]}
-              </Label>
-              <Label>
-                {other.name} · {copy[2][balance(b.counts)[0][0]]}
-              </Label>
-            </>
-          )}
-          {i === 2 && (
-            <>
-              <Label>
-                {p.name} · {copy[3][balance(a.counts)[1][0]]}
-              </Label>
-              <Label>
-                {other.name} · {copy[3][balance(b.counts)[1][0]]}
-              </Label>
-            </>
-          )}
+          {line.split("\n").map((text, j) => (
+            <Label key={j} size={j === 0 ? 17 : 16} bold={j === 0}>
+              {text}
+            </Label>
+          ))}
         </Card>
       ))}
       <Btn title={w[49]} on={() => set(undefined)} />
