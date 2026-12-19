@@ -8,6 +8,7 @@ export const serif = Platform.select({
   default: "serif",
 });
 const paths = {
+  face: "M8 2H4a2 2 0 0 0-2 2v4m14-6h4a2 2 0 0 1 2 2v4M2 16v4a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2v-4M8 8v2m8-2v2M8 15q4 4 8 0",
   calendar:
     "M4 5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M7 2v5m10-5v5",
   chart:
@@ -37,7 +38,7 @@ export function LineIcon({
     </Svg>
   );
 }
-export function Glow() {
+export function Glow({ cool = false }: { cool?: boolean }) {
   const id = "halo" + useId().replace(/[^a-z0-9]/gi, "");
   return (
     <View
@@ -58,9 +59,21 @@ export function Glow() {
       >
         <Defs>
           <RadialGradient id={id} cx="50%" cy="50%" rx="50%" ry="50%">
-            <Stop offset="0" stopColor="#9B7B49" stopOpacity={0.55} />
-            <Stop offset=".58" stopColor="#80653F" stopOpacity={0.24} />
-            <Stop offset="1" stopColor="#80653F" stopOpacity={0} />
+            <Stop
+              offset="0"
+              stopColor={cool ? "#4F768E" : "#9B7B49"}
+              stopOpacity={0.55}
+            />
+            <Stop
+              offset=".58"
+              stopColor={cool ? "#375669" : "#80653F"}
+              stopOpacity={0.24}
+            />
+            <Stop
+              offset="1"
+              stopColor={cool ? "#375669" : "#80653F"}
+              stopOpacity={0}
+            />
           </RadialGradient>
         </Defs>
         <Rect width="100" height="100" fill={`url(#${id})`} />

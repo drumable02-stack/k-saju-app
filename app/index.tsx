@@ -1,3 +1,6 @@
+import { Face, faceUnlock } from "../src/Face";
+import { PhotoControls } from "../src/Photo";
+import { faceCopy, usePhoto, deletePhoto, type Photo } from "../src/localPhoto";
 import { LineIcon, serif } from "../src/Artwork";
 import { attend, localDay, invitation, type Visit } from "../src/features";
 import { Friend, Community, vocabulary } from "../src/experience";
@@ -96,6 +99,12 @@ export default function App() {
   }
   const p =
     data.profiles.find((x) => x.key === data.current) || data.profiles[0];
+  const [draft, setDraft] = useState<Photo>();
+  const { photo, store } = usePhoto(editing?.key ?? p?.key ?? "", () =>
+    notice(w[33]),
+  );
+  const controls = { lang, photo, setPhoto: (v?: Photo) => void store(v) };
+  const ft = faceCopy(lang).ui;
   const router = useRouter();
   const query = useLocalSearchParams();
   const friend = invitation(query.friend, query.stem);
@@ -133,6 +142,17 @@ export default function App() {
     } finally {
       wait(false);
     }
+  }
+  function unlock(i: number) {
+    if (p.open.includes(i)) return;
+    watch(() =>
+      set((old) => ({
+        ...old,
+        profiles: old.profiles.map((x) =>
+          x.key === p.key ? { ...x, open: [...new Set([...x.open, i])] } : x,
+        ),
+      })),
+    );
   }
   async function schedule(alarm: string) {
     if (alarm && !validTime(alarm)) return notice(w[32]);
@@ -245,7 +265,7 @@ export default function App() {
             gap: 20,
           }}
         >
-          {(!browsing || tab !== 1) && (
+          {(!browsing || (tab !== 1 && tab !== 4)) && (
             <Label bold size={28}>
               {!browsing ? (editing ? w[51] : w[14]) : w[tab]}
             </Label>
@@ -254,9 +274,22 @@ export default function App() {
             <>
               <Form
                 initialValue={editing}
+                extra={(skip) =>
+                  editing ? (
+                    <PhotoControls {...controls} />
+                  ) : (
+                    <PhotoControls
+                      lang={lang}
+                      photo={draft}
+                      setPhoto={setDraft}
+                      skip={skip}
+                    />
+                  )
+                }
                 onCancel={
                   p
                     ? () => {
+                        setDraft(undefined);
                         add(false);
                         change(undefined);
                       }
@@ -264,7 +297,7 @@ export default function App() {
                 }
                 w={w}
                 title={w[13]}
-                submit={(b) => {
+                submit={(b, skip) => {
                   if (editing) {
                     save({
                       profiles: updateProfile(data.profiles, editing.key, b),
@@ -273,6 +306,8 @@ export default function App() {
                     return;
                   }
                   const key = String(Date.now());
+                  if (draft && !skip) void store(draft, key);
+                  setDraft(undefined);
                   save({
                     profiles: [...data.profiles, { ...b, key, open: [] }],
                     current: key,
@@ -292,7 +327,7 @@ export default function App() {
                   close={() => router.replace("/")}
                 />
               )}
-              {tab !== 3 && tab !== 1 && (
+              {tab !== 3 && tab !== 1 && tab !== 4 && (
                 <View
                   style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
                 >
@@ -303,11 +338,18 @@ export default function App() {
                   </Pressable>
                 </View>
               )}
-              {tab === 0 ? (
+              {tab === 4 ? (
+                <Face
+                  ctx={props}
+                  controls={controls}
+                  unlock={() => unlock(faceUnlock)}
+                />
+              ) : tab === 0 ? (
                 <>
                   <Label color={ink} bold>
                     ✦ {ui[23]} · {visit.streak} {ui[24]}
                   </Label>
+                  <Btn title={ft[0] + "  ›"} on={() => go(4)} />
                   <Today {...props} />
                   <Community
                     ctx={props}
@@ -318,15 +360,9 @@ export default function App() {
                 <Mine
                   {...props}
                   lock={wait}
-                  unlock={(i) =>
-                    watch(() =>
-                      save({
-                        profiles: data.profiles.map((x) =>
-                          x === p ? { ...x, open: [...x.open, i] } : x,
-                        ),
-                      }),
-                    )
-                  }
+                  unlock={unlock}
+                  controls={controls}
+                  openFace={() => go(4)}
                 />
               ) : tab === 2 ? (
                 <Match {...props} watch={watch} />
@@ -343,8 +379,13 @@ export default function App() {
                         <Btn title={w[51]} on={() => change(x)} />
                         <Btn
                           title={(deleting === x.key ? "✓ " : "") + w[15]}
-                          on={() => {
+                          on={async () => {
                             if (deleting !== x.key) return remove(x.key);
+                            try {
+                              await deletePhoto(x.key);
+                            } catch {
+                              return notice(w[33]);
+                            }
                             const profiles = data.profiles.filter(
                               (a) => a !== x,
                             );
@@ -386,12 +427,15 @@ export default function App() {
                   </Card>
                   {language}
                   <Card>
+                    <PhotoControls {...controls} />
+                  </Card>
+                  <Card>
                     <Label size={14} color="#A6AEBF">
                       {w[20]}
                     </Label>
                     <Row>
                       <Link
-                        href="/privacy"
+                        href={{ pathname: "/privacy", params: { lang } }}
                         style={{ color: ink, fontSize: 17 }}
                       >
                         {w[21]}
@@ -400,7 +444,7 @@ export default function App() {
                         v1.0.0
                       </Label>
                     </Row>
-                  </Card>{" "}
+                  </Card>
                   <Advanced
                     details={data.details}
                     toggle={toggle}
@@ -428,7 +472,7 @@ export default function App() {
                 paddingVertical: 11,
               }}
             >
-              {(["calendar", "chart", "love", "person"] as const).map(
+              {(["calendar", "chart", "love", "person", "face"] as const).map(
                 (icon, i) => (
                   <Pressable
                     key={i}
@@ -447,7 +491,7 @@ export default function App() {
                         color: tab === i ? ink : "#6D7487",
                       }}
                     >
-                      {w[i]}
+                      {i === 4 ? faceCopy(lang).tab : w[i]}
                     </Text>
                   </Pressable>
                 ),

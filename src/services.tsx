@@ -5,7 +5,7 @@ import { Platform, View } from "react-native";
 import * as Notifications from "expo-notifications";
 import * as Media from "expo-media-library";
 import * as Sharing from "expo-sharing";
-import { captureRef } from "react-native-view-shot";
+import { captureRef, releaseCapture } from "react-native-view-shot";
 import mobileAds, {
   AdEventType,
   BannerAd,
@@ -90,11 +90,18 @@ export async function png(
     format: "png",
     ...(natural ? {} : { width: 1080, height: tall ? 1920 : 1080 }),
   });
-  if (share) return Sharing.shareAsync(uri, { mimeType: "image/png" });
-  if (
-    (Platform.OS === "ios" || Number(Platform.Version) < 29) &&
-    !(await Media.requestPermissionsAsync(true)).granted
-  )
-    throw Error();
-  await Media.saveToLibraryAsync(uri);
+  try {
+    if (share) return await Sharing.shareAsync(uri, { mimeType: "image/png" });
+    if (
+      (Platform.OS === "ios" || Number(Platform.Version) < 29) &&
+      !(await Media.requestPermissionsAsync(true)).granted
+    )
+      throw Error();
+    await Media.saveToLibraryAsync(uri);
+  } finally {
+    // Some Android targets read the attachment after the chooser closes.
+    if (share && Platform.OS === "android")
+      setTimeout(() => releaseCapture(uri), 120000);
+    else releaseCapture(uri);
+  }
 }

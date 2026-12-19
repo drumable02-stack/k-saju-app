@@ -2,11 +2,19 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const {
+  withAppBuildGradle,
   withMainApplication,
   withAndroidManifest,
   withDangerousMod,
 } = require("expo/config-plugins");
 module.exports = function withReels(config) {
+  withAppBuildGradle(config, (c) => {
+    const dep = "com.google.mlkit:face-detection:16.1.7";
+    if (!c.modResults.contents.includes(dep))
+      c.modResults.contents +=
+        '\ndependencies { implementation "' + dep + '" }\n';
+    return c;
+  });
   withMainApplication(config, (c) => {
     const src = c.modResults.contents,
       marker = "PackageList(this).packages.apply {";
@@ -20,6 +28,24 @@ module.exports = function withReels(config) {
     return c;
   });
   withAndroidManifest(config, (c) => {
+    const manifest = c.modResults.manifest;
+    const features = (manifest["uses-feature"] ??= []);
+    for (const name of [
+      "android.hardware.camera",
+      "android.hardware.camera.autofocus",
+      "android.hardware.camera.any",
+    ]) {
+      let spec = features.find((f) => f.$["android:name"] === name);
+      if (!spec) {
+        spec = { $: { "android:name": name } };
+        features.push(spec);
+      }
+      spec.$["android:required"] = "false";
+    }
+    for (const p of manifest["uses-permission"] || []) {
+      if (p.$["android:name"] === "android.permission.WRITE_EXTERNAL_STORAGE")
+        p.$["android:maxSdkVersion"] = "28";
+    }
     const app = c.modResults.manifest.application[0];
     const providers = (app.provider ??= []);
     if (

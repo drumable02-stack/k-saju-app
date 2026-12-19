@@ -1,3 +1,5 @@
+import { Film } from "./Photo";
+import type { Photo } from "./localPhoto";
 import { Glow, serif } from "./Artwork";
 import { profiles } from "./editorial";
 import { useState, useEffect, useRef } from "react";
@@ -15,7 +17,7 @@ import {
 import { Btn, Card, Label, Row, champagne, ink, notice } from "./ui";
 import { portraits } from "./portraits";
 import type { Profile } from "./views";
-import { chart, months, daily, stem, icons } from "./chart";
+import { chart, months, daily, stem } from "./chart";
 import { balance } from "./insight";
 import { library } from "./library";
 import {
@@ -107,7 +109,9 @@ async function shareText(message: string) {
 export function PortraitCard({
   ctx,
   mode,
+  photo,
 }: {
+  photo?: Photo;
   ctx: Context;
   mode: "self" | "love" | "career";
 }) {
@@ -122,7 +126,10 @@ export function PortraitCard({
   const [title, subtitle] = profiles[lang][axis];
   const elements = library[lang].elements;
   const photoWidth = Math.min(width * 0.625, Math.max(192, height * 0.3), 300);
-  const assets = duo ? [portrait, partner] : [portrait];
+  const own = mode === "self" && photo?.enabled;
+  const assets = duo
+    ? [portrait, partner]
+    : [own ? { uri: photo.uri } : portrait];
   const name = displayName(p);
   const type = elements[axis].toUpperCase();
   const heading = work ? roles[axis] : title;
@@ -145,7 +152,7 @@ export function PortraitCard({
             gap: 14,
           }}
         >
-          <Glow />
+          <Glow cool={own && axis >= 3} />
           {assets.map((src, i) => (
             <View key={i} style={{ flex: 1, gap: 13, alignItems: "center" }}>
               <Pressable
@@ -164,6 +171,7 @@ export function PortraitCard({
                     borderRadius: 18,
                   }}
                 />
+                {own && <Film axis={axis} />}
               </Pressable>
               {duo && (
                 <>
@@ -329,7 +337,7 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
                 month: "long",
                 year: "numeric",
               }).format(new Date(year, i, 15))}{" "}
-              {icons[s]} {labels[s >> 1]}
+              {labels[s >> 1]}
             </Label>
             <Label>{flow[s >> 1]}</Label>
             <Label color={ink}>{missions[((s >> 1) + weak) % 5]}</Label>
@@ -383,7 +391,7 @@ export function Reading({ ctx, id }: { ctx: Context; id: number }) {
             >
               <Label bold color={current ? ink : "#F5F2EA"}>
                 {current ? "● " : ""}
-                {x.age}–{x.age + 9} {w[48]} · {icons[s]} {copy.themes[s >> 1]}
+                {x.age}–{x.age + 9} {w[48]} · {copy.themes[s >> 1]}
               </Label>
               <Label>{profiles[lang][s >> 1][1]}</Label>
               <Label>{flow[s >> 1]}</Label>

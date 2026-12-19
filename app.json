@@ -7,7 +7,19 @@
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.foreston.saju",
-      "versionCode": 1
+      "versionCode": 1,
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "ios": {
       "bundleIdentifier": "com.foreston.saju"
@@ -16,6 +28,14 @@
       "expo-router",
       "expo-localization",
       "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "microphonePermission": false,
+          "cameraPermission": "Optionally take a portrait for on-device K-Saju features.",
+          "photosPermission": "Optionally select a portrait for on-device K-Saju features."
+        }
+      ],
       [
         "expo-media-library",
         {

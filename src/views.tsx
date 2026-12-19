@@ -1,3 +1,5 @@
+import { Film, PhotoControls, type PhotoProps } from "./Photo";
+import { faceCopy } from "./localPhoto";
 import { profiles } from "./editorial";
 import {
   colors,
@@ -13,7 +15,7 @@ import { balance, chemistry, compare, report } from "./insight";
 import { library } from "./library";
 import { appName } from "./words";
 import { useRef, useState } from "react";
-import { View, Text, Pressable } from "react-native";
+import { Image, View, Text, Pressable } from "react-native";
 import { chart, icons, daily, yearStem, type Birth } from "./chart";
 import { Card, Row, Btn, Label, Form, ink, notice } from "./ui";
 import { png } from "./services";
@@ -151,9 +153,13 @@ export function Mine({
   details,
   unlock,
   lock,
+  controls,
+  openFace,
   visit,
   pairMale,
 }: Props & {
+  controls: PhotoProps;
+  openFace: () => void;
   unlock: (i: number) => void;
   lock: (busy: boolean) => void;
 }) {
@@ -179,7 +185,11 @@ export function Mine({
   };
   return (
     <>
-      <PortraitCard ctx={ctx} mode="self" />
+      <PortraitCard ctx={ctx} mode="self" photo={controls.photo} />
+      <Btn title={faceCopy(lang).ui[0] + "  ›"} on={openFace} />
+      <Card>
+        <PhotoControls {...controls} />
+      </Card>
       <Card>
         <View
           ref={ref}
@@ -197,7 +207,22 @@ export function Mine({
           <Label color={ink} bold>
             ✦ {appName(lang)}
           </Label>
-          <Label size={tall ? 74 : 48}>{icons[c.id]}</Label>
+          {controls.photo?.enabled ? (
+            <View style={{ height: tall ? "44%" : "34%", aspectRatio: 3 / 4 }}>
+              <Image
+                source={{ uri: controls.photo.uri }}
+                style={{
+                  position: "absolute",
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: 18,
+                }}
+              />
+              <Film axis={c.id >> 1} />
+            </View>
+          ) : (
+            <Label size={tall ? 74 : 48}>{icons[c.id]}</Label>
+          )}
           <Text
             adjustsFontSizeToFit
             numberOfLines={3}
@@ -349,17 +374,12 @@ export function Mine({
                           {section.phase && <Label bold>{section.phase}</Label>}
                           {k === 0 && i === 3 && (
                             <Label bold>
-                              {y} · {section.focus} {icons[annual]}{" "}
+                              {y} · {section.focus}
                               {profiles[lang][annual >> 1][0]}
                             </Label>
                           )}
 
                           <Label bold size={19}>
-                            {k === 0
-                              ? icons[c.id]
-                              : k === 1
-                                ? animals[c.rows[2].branch]
-                                : ""}{" "}
                             {section.lead}
                           </Label>
                           <Paragraph text={section.body} />

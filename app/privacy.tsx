@@ -1,8 +1,11 @@
 import { ScrollView, Linking } from "react-native";
-import { Stack } from "expo-router";
+import { Stack, useLocalSearchParams } from "expo-router";
 import { Card, Label, Btn } from "../src/ui";
+import copy from "../src/faceCopy.json";
 import policy from "../src/privacy.json";
 export default function Privacy() {
+  const { lang } = useLocalSearchParams<{ lang?: string }>();
+  const local = copy[lang as keyof typeof copy] ?? copy.en;
   return (
     <ScrollView
       contentContainerStyle={{
@@ -15,6 +18,12 @@ export default function Privacy() {
       <Stack.Screen
         options={{ headerShown: true, title: "개인정보처리방침 · Privacy" }}
       />
+      <Card>
+        <Label bold size={20}>
+          {local.ui[0]} · {local.ui[1]}
+        </Label>
+        <Label>{local.privacy}</Label>
+      </Card>
       {[policy.ko, policy.en].map((rows) => (
         <Card key={rows[0][0]}>
           {rows.map(([title, body], i) => (

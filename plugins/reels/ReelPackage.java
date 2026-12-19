@@ -7,7 +7,7 @@ import java.util.*;
 
 public final class ReelPackage implements ReactPackage {
   public List<NativeModule> createNativeModules(ReactApplicationContext context) {
-    return Collections.singletonList(new ReelModule(context));
+    return Arrays.asList(new ReelModule(context), new FaceModule(context));
   }
   @SuppressWarnings("rawtypes")
   public List<ViewManager> createViewManagers(ReactApplicationContext context) {

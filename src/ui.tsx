@@ -113,8 +113,9 @@ export function Toggle({
         <Label>{title}</Label>
       </View>
       <Switch
+        {...(Platform.OS === "web" ? { activeThumbColor: "#181B24" } : {})}
         trackColor={{ false: "#323642", true: ink }}
-        thumbColor={value ? "#A6AEBF" : "#A6AEBF"}
+        thumbColor={value ? "#181B24" : "#A6AEBF"}
         accessibilityLabel={title}
         value={value}
         onValueChange={on}
@@ -403,10 +404,12 @@ export function Form({
   submit,
   title,
   initialValue,
+  extra,
   onCancel,
 }: {
   w: string[];
-  submit: (b: Birth) => void;
+  submit: (b: Birth, skip?: boolean) => void;
+  extra?: (skip: () => void) => ReactNode;
   title: string;
   initialValue?: Birth;
   onCancel?: () => void;
@@ -423,6 +426,16 @@ export function Form({
     }
     set(next);
   };
+  function confirmBirth(skip = false) {
+    if (b.male === undefined) return notice(w[52]);
+    try {
+      const birth = { ...b, male: b.male, name: b.name.trim() || b.date };
+      chart(birth);
+      submit(birth, skip);
+    } catch {
+      notice(w[32]);
+    }
+  }
   return (
     <Card>
       <Field title={w[4]} value={b.name} on={(name) => patch({ name })} />
@@ -469,20 +482,8 @@ export function Form({
         value={b.unknown}
         on={(unknown) => patch({ unknown })}
       />
-      <Btn
-        active
-        title={title}
-        on={() => {
-          if (b.male === undefined) return notice(w[52]);
-          try {
-            const birth = { ...b, male: b.male, name: b.name.trim() || b.date };
-            chart(birth);
-            submit(birth);
-          } catch {
-            notice(w[32]);
-          }
-        }}
-      />
+      {extra?.(() => confirmBirth(true))}
+      <Btn active title={title} on={() => confirmBirth()} />
       {onCancel && <Btn title={w[50]} on={onCancel} />}
     </Card>
   );
