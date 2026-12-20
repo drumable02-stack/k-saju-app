@@ -1,16 +1,16 @@
 import { View, Text } from "react-native";
 import { Btn, Label, Card, champagne, ink } from "./ui";
 import { localDay } from "./features";
-import { dailyOpen, dailyPlan } from "./daily";
+import { dailyOpen, dailyPlan, dayText, dayTags } from "./daily";
 import { portraitSeed } from "./profile";
-import { chart } from "./chart";
+import { daily, chart } from "./chart";
 import type { Context } from "./experience";
 import messages from "./dailyCopy.json";
 
 export const dailyCopy = (lang: string) =>
   messages[lang as keyof typeof messages] ?? messages.en;
 export function planFor({ p, now }: Context) {
-  return dailyPlan(portraitSeed(p, chart(p).rows), localDay(now));
+  return dailyPlan(portraitSeed(p, chart(p).rows), localDay(now), daily(now));
 }
 export function LoveLock({ lang, on }: { lang: string; on: () => void }) {
   const t = dailyCopy(lang);
@@ -102,14 +102,16 @@ export function LoveReading({ ctx }: { ctx: Context }) {
   return (
     <View style={{ gap: 10 }}>
       <Label color={champagne} size={14}>
-        {d.date} · {t.tags[d.phase]}
+        {d.date} · {dayTags(t, d)}
       </Label>
       <Label bold size={24}>
         {t.chem} {d.score} / 100
       </Label>
-      <Label color={ink}>
-        {t.vibe[d.phase]} {t.timing[d.meeting]}
+      <Label color={ink}>{dayText(t, ctx.lang, d, "vibe")}</Label>
+      <Label color={champagne} bold>
+        {t.hint}
       </Label>
+      <Label color={ink}>{dayText(t, ctx.lang, d, "timing")}</Label>
       <Label size={13} color={champagne}>
         {t.reset}
       </Label>
@@ -126,12 +128,14 @@ export function DeepDay({ ctx, unlock }: { ctx: Context; unlock: () => void }) {
       </Label>
       {dailyOpen(ctx.p.daily, "insight", localDay(ctx.now)) ? (
         <>
-          {(["money", "work", "love"] as const).map((k, i) => (
+          {(["money", "work", "love", "health"] as const).map((k, i) => (
             <View key={k} style={{ gap: 4 }}>
               <Label bold color={champagne}>
-                {ctx.w[[22, 24, 23][i]]}
+                {k === "health" ? t.healthTitle : ctx.w[[22, 24, 23][i]]}
               </Label>
-              <Label>{t[k][d.tips[i]]}</Label>
+              <Text style={{ color: ink, fontSize: 16, lineHeight: 25 }}>
+                {dayText(t, ctx.lang, d, k)}
+              </Text>
             </View>
           ))}
           <Label>

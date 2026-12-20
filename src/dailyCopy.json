@@ -8,41 +8,217 @@
     "caution": "조심할 시간",
     "add": "광고 보고 {n}번째 게임 추가",
     "full": "오늘의 5게임이 모두 열렸어요",
-    "tags": [
-      "차분함 · 배려",
-      "유쾌함 · 호기심",
-      "솔직함 · 설렘"
+    "guide": "기운 한눈에 보기",
+    "tap": "날짜를 눌러 하루 흐름을 살펴보세요.",
+    "more": "오늘의 심층 운세 보기",
+    "healthTitle": "건강과 컨디션",
+    "hint": "만남의 힌트",
+    "legend": [
+      ["소나무", "새로운 시작"],
+      ["새싹", "유연한 적응"],
+      ["태양", "자신감과 표현"],
+      ["촛불", "섬세한 집중"],
+      ["산", "흔들리지 않는 중심"],
+      ["들판", "꾸준한 돌봄"],
+      ["검", "과감한 결단"],
+      ["보석", "세밀한 안목"],
+      ["파도", "변화와 확장"],
+      ["이슬", "공감과 직감"]
     ],
-    "vibe": [
-      "말없이 걸어도 편한 사이예요.",
-      "가벼운 농담 한마디에 금세 가까워져요.",
-      "먼저 마음을 표현하면 상대도 마음을 열어요."
-    ],
-    "timing": [
-      "점심 무렵 단골 카페에서 인사를 나눠 보세요.",
-      "퇴근길에 들르는 모임에서 옆자리를 눈여겨보세요.",
-      "오전 산책길에 반가운 얼굴을 만날 수 있어요."
+    "lead": [
+      "첫걸음이 가벼운 날이에요.",
+      "작은 변화가 잘 어울려요.",
+      "먼저 나설 힘이 생겨요.",
+      "작은 차이가 눈에 띄어요.",
+      "차분히 중심을 잡기 좋아요.",
+      "꾸준히 해 온 일이 빛나요.",
+      "선택이 한결 또렷해져요.",
+      "감각이 섬세해지는 날이에요.",
+      "새로운 흐름이 느껴져요.",
+      "마음의 소리가 잘 들려요."
     ],
     "money": [
-      "결제 전에 배송비까지 비교해 보세요.",
-      "미뤄 둔 정산을 먼저 요청해 보세요.",
-      "큰 지출은 저녁에 한 번 더 살펴보세요."
+      "장바구니에서 가장 오래 고민한 물건부터 살펴보세요.",
+      "정기 결제 중 요즘 안 쓰는 걸 찾아보세요.",
+      "견적을 받을 때 추가 비용도 물어보세요.",
+      "밀린 정산이 있다면 입금일을 확인해 보세요.",
+      "자주 쓰는 물건은 한 번 쓸 때 드는 비용을 따져 보세요.",
+      "지인과 나눌 비용은 미리 정해 보세요.",
+      "큰 지출은 하루 뒤에 다시 생각해 보세요.",
+      "이번 주에 가장 만족스러웠던 소비를 떠올려 보세요.",
+      "새 제안은 실제로 손에 남을 금액부터 물어보세요.",
+      "예정에 없던 약속을 위해 여윳돈을 조금 남겨 두세요."
     ],
     "work": [
-      "회의 전에 핵심 질문을 하나 적어 보세요.",
-      "초안을 일찍 공유하면 수정이 줄어요.",
-      "오전에 까다로운 일부터 마쳐 보세요."
+      "회의에서 가장 궁금한 점부터 물어보세요.",
+      "초안을 동료 한 명에게 먼저 보여 주세요.",
+      "가장 어려운 일에 집중할 시간을 비워 두세요.",
+      "업무를 넘길 때 다음 단계까지 짚어 주세요.",
+      "미뤄 둔 답장 한 통을 보내 보세요.",
+      "일정이 겹치면 상대와 우선순위를 맞춰 보세요.",
+      "떠오른 아이디어를 한 문장으로 적어 보세요.",
+      "작은 시제품으로 반응을 살펴보세요.",
+      "동료가 도와준 일을 구체적으로 짚어 고마움을 전해 보세요.",
+      "하루를 마치기 전에 내일 첫 할 일을 골라 보세요."
     ],
     "love": [
-      "대답을 재촉하지 말고 조금 기다려 보세요.",
-      "둘만 아는 추억을 꺼내 보세요.",
-      "이번 주에 만날 날짜를 먼저 제안해 보세요."
+      "함께 웃었던 순간을 이야기해 보세요.",
+      "이번 주에 같이 걷자고 제안해 보세요.",
+      "답장이 늦어도 상대의 하루를 먼저 물어보세요.",
+      "무심코 지나친 배려에 고마움을 전해 보세요.",
+      "마음에 걸린 말을 어떻게 받아들였는지 들려주세요.",
+      "좋아하는 노래 한 곡을 나눠 보세요.",
+      "서로 편한 연락 시간을 물어보세요.",
+      "다음 만남에 가고 싶은 곳을 하나씩 골라 보세요.",
+      "조언하기 전에 어떤 기분이었는지 물어보세요.",
+      "보고 싶은 마음을 짧은 안부로 전해 보세요."
+    ],
+    "health": [
+      "잠시 화면에서 눈을 떼고 먼 곳을 바라보세요.",
+      "점심 뒤에 가볍게 걸어 보세요.",
+      "몸에 힘이 들어갔다면 어깨를 살짝 내려 보세요.",
+      "잠들기 전에 방 조명을 낮춰 보세요.",
+      "오래 앉아 있었다면 잠깐 일어나 보세요.",
+      "물을 가까이 두고 틈틈이 마셔 보세요.",
+      "식사할 때 휴대폰을 잠시 내려놓으세요.",
+      "약속 사이에 쉬는 시간을 따로 두세요.",
+      "편한 자세로 천천히 숨을 내쉬어 보세요.",
+      "햇살이 드는 창가에서 잠시 쉬어 보세요."
+    ],
+    "end": [
+      "서두르지 않아도 충분해요.",
+      "작은 시도 하나면 충분해요.",
+      "다른 사람의 속도에 맞출 필요는 없어요.",
+      "마음이 편해지는 쪽이 좋은 신호예요.",
+      "한꺼번에 다 하려는 마음은 잠시 내려놓아요.",
+      "망설여지면 잠깐 쉬어 가도 좋아요.",
+      "생각보다 가까운 곳에 답이 있어요.",
+      "완벽하게 해내려 애쓰지 않아도 돼요.",
+      "평소와 다른 느낌을 눈여겨보세요.",
+      "내일을 위한 여유도 남겨 두세요."
+    ],
+    "vibe": [
+      "둘이 걷다 보면 발걸음이 자연스레 맞아요.",
+      "사소한 농담에도 함께 웃게 돼요.",
+      "말이 없어도 어색하지 않은 사이예요.",
+      "서로 다른 취향이 대화를 풍성하게 해요.",
+      "상대의 다정한 말투에 긴장이 풀려요.",
+      "취미 이야기에 시간이 금세 흘러요.",
+      "뜻밖의 공통점에 마음이 가까워져요.",
+      "서로의 이야기를 끝까지 듣게 돼요.",
+      "솔직한 한마디가 두 사람을 이어 줘요.",
+      "함께 작은 계획을 세울 때 설렘이 커져요."
+    ],
+    "timing": [
+      "아침 단골 카페에서 먼저 인사해 보세요.",
+      "점심 무렵 동료의 초대에 응해 보세요.",
+      "퇴근길 서점에서 추천 책을 물어보세요.",
+      "오후 전시장에서 마음에 드는 작품 이야기를 나눠 보세요.",
+      "저녁 산책 모임에 들러 보세요.",
+      "오전에 취미 수업에서 옆 사람에게 말을 걸어 보세요.",
+      "해 질 무렵 친구가 소개하는 자리에 가 보세요.",
+      "늦은 점심에 동네 작은 식당을 찾아보세요.",
+      "오후 휴식 시간에 반가운 사람에게 연락해 보세요.",
+      "저녁 공연이 끝나면 가장 좋았던 곡을 물어보세요."
+    ],
+    "mood": [
+      "다정함",
+      "호기심",
+      "설렘",
+      "유쾌함",
+      "차분함",
+      "솔직함",
+      "여유",
+      "신뢰",
+      "열정",
+      "공감"
+    ],
+    "place": [
+      "카페",
+      "숲길",
+      "서점",
+      "공원",
+      "미술관",
+      "작업실",
+      "강변",
+      "시장",
+      "공연장",
+      "골목길"
+    ],
+    "moment": [
+      "눈맞춤",
+      "산책",
+      "미소",
+      "첫인사",
+      "농담",
+      "긴 대화",
+      "깜짝 선물",
+      "취미 공유",
+      "사진 한 장",
+      "약속"
     ],
     "reel": [
-      "오늘은 작은 배려가 오래 남아요.",
-      "호기심을 따라가면 뜻밖의 길이 열려요.",
-      "솔직한 한마디가 분위기를 바꿔요."
-    ]
+      "낯선 길로 걸어 보세요.",
+      "먼저 웃어 보세요.",
+      "좋은 생각을 적어 보세요.",
+      "잠깐 하늘을 올려다보세요.",
+      "반가운 이름을 불러 보세요.",
+      "좋아하는 색을 입어 보세요.",
+      "문득 떠오른 곡을 들어 보세요.",
+      "조용히 숨을 골라 보세요.",
+      "작은 소원을 말해 보세요.",
+      "새로운 맛을 즐겨 보세요."
+    ],
+    "closing": {
+      "money": [
+        "돈이 나가는 시점까지 알면 한결 마음이 놓여요.",
+        "남들이 쓰는 금액보다 내 기준이 중요해요.",
+        "작은 금액도 자주 오가면 차이가 커져요.",
+        "숫자로 짚어 보면 막연한 걱정이 줄어요.",
+        "예상 밖의 비용을 염두에 두면 마음이 편해요.",
+        "당장 이득처럼 보여도 조건은 천천히 읽어 보세요.",
+        "내 생활에 얼마나 도움이 되는지가 좋은 기준이에요.",
+        "급하게 결정할수록 놓치는 비용이 생기기 쉬워요.",
+        "마음에 걸리는 금액은 한 번 더 확인해도 좋아요.",
+        "이번 달에 꼭 필요한 몫은 남겨 두세요."
+      ],
+      "work": [
+        "방향이 잡히면 나머지는 훨씬 수월해져요.",
+        "서로 기대하는 결과를 맞춰 두면 일이 줄어요.",
+        "사소해 보이는 확인이 두 번 일할 수고를 덜어 줘요.",
+        "오늘은 속도보다 명확한 전달이 중요해요.",
+        "작은 진전도 팀에 알리면 다음 일이 쉬워져요.",
+        "막히는 부분은 동료의 눈을 빌려도 좋아요.",
+        "한 번에 한 가지에 집중할 때 실력이 드러나요.",
+        "끝낼 시간을 정해 두면 마음이 가벼워져요.",
+        "중간에 생각이 바뀌어도 괜찮아요.",
+        "혼자 다 책임지려 하지 않아도 돼요."
+      ],
+      "love": [
+        "상대가 자기 마음을 꺼낼 여백도 남겨 주세요.",
+        "정답을 찾기보다 서로를 알아가는 게 중요해요.",
+        "말의 길이보다 따뜻한 말투가 더 오래 남아요.",
+        "표정이 풀리는 순간을 눈여겨보세요.",
+        "당장 답이 없어도 마음을 짐작해 단정하지 마세요.",
+        "조금 서툴러도 진심은 전해져요.",
+        "둘 다 편안한 속도면 충분해요.",
+        "상대가 건넨 작은 질문에 힌트가 있어요.",
+        "속마음은 짧고 솔직한 말에 더 잘 담겨요.",
+        "좋은 대화는 듣는 시간만큼 깊어져요."
+      ],
+      "health": [
+        "편안하게 느껴지는 만큼만 해도 좋아요.",
+        "쉬고 난 뒤 몸이 어떻게 느껴지는지 살펴보세요.",
+        "피곤할 땐 계획보다 휴식이 먼저예요.",
+        "짧게라도 자주 쉬면 하루가 덜 버거워요.",
+        "평소보다 몸이 무겁다면 일정을 조금 덜어 내세요.",
+        "작은 쉼도 하루의 리듬을 바꿔 줘요.",
+        "몸이 보내는 신호를 지나치지 마세요.",
+        "억지로 새로운 습관을 만들 필요는 없어요.",
+        "내 몸에 맞는 속도를 찾는 게 중요해요.",
+        "편안했던 순간을 기억해 두면 다음에 도움이 돼요."
+      ]
+    }
   },
   "en": {
     "locked": "Locked",
@@ -53,41 +229,217 @@
     "caution": "Take extra care",
     "add": "Watch an ad to add game {n}",
     "full": "All 5 games unlocked today",
-    "tags": [
-      "Calm · Considerate",
-      "Playful · Curious",
-      "Open · Romantic"
+    "guide": "Energy guide",
+    "tap": "Tap a date for a glimpse of the day.",
+    "more": "See today’s full reading",
+    "healthTitle": "Well-being",
+    "hint": "Where to meet",
+    "legend": [
+      ["Pine", "Fresh starts"],
+      ["Sprout", "Flexibility"],
+      ["Sun", "Self-expression"],
+      ["Candle", "Quiet focus"],
+      ["Mountain", "Stability"],
+      ["Field", "Steady care"],
+      ["Sword", "Decisiveness"],
+      ["Gem", "Fine judgment"],
+      ["Wave", "Change"],
+      ["Dew", "Intuition"]
     ],
-    "vibe": [
-      "Even a quiet walk feels easy together.",
-      "A shared joke breaks the ice.",
-      "Opening up first helps your date relax."
-    ],
-    "timing": [
-      "Say hello at your usual lunch spot.",
-      "Join a group after work and meet the person beside you.",
-      "Look out for a familiar face on your morning walk."
+    "lead": [
+      "It’s easier to get started today.",
+      "A small change feels right.",
+      "You have the confidence to take the lead.",
+      "Little details stand out.",
+      "You’re finding your footing.",
+      "Steady effort starts to show.",
+      "Your choices look clearer.",
+      "Your senses are sharper today.",
+      "A new rhythm is taking shape.",
+      "Your inner voice is easier to hear."
     ],
     "money": [
-      "Compare prices including delivery.",
-      "Follow up on a pending payment.",
-      "Revisit a big purchase tonight."
+      "Revisit the item you’ve debated buying longest.",
+      "Look for a subscription you barely use.",
+      "Ask about extras before accepting a quote.",
+      "Check when an overdue payment will arrive.",
+      "Work out the cost per use of a frequent purchase.",
+      "Agree on how to split a shared expense.",
+      "Give a big purchase another night.",
+      "Recall which purchase made you happiest this week.",
+      "Ask how much a new offer would leave you after costs.",
+      "Leave room in your budget for a surprise invitation."
     ],
     "work": [
-      "Prepare one question before the meeting.",
-      "Share an early draft to avoid rework.",
-      "Tackle the toughest task before lunch."
+      "Open the meeting with your biggest question.",
+      "Show one colleague your draft.",
+      "Block out time for the toughest task.",
+      "Spell out the next step in a handover.",
+      "Send a reply you’ve been putting off.",
+      "Agree on priorities when deadlines clash.",
+      "Capture an idea in a single sentence.",
+      "Try out a rough prototype.",
+      "Thank a colleague for a specific favor.",
+      "Choose tomorrow’s first task before you finish."
     ],
     "love": [
-      "Give them time to reply.",
-      "Bring up a memory only you two share.",
-      "Suggest a day to meet this week."
+      "Bring up a time you laughed together.",
+      "Suggest a walk together this week.",
+      "If a reply is late, ask how their day went.",
+      "Thank them for a small kindness.",
+      "Explain how a comment landed with you.",
+      "Share a favorite song.",
+      "Ask when they like to catch up.",
+      "Each pick a place for your next date.",
+      "Ask how they felt before offering advice.",
+      "Send a short note to someone you miss."
+    ],
+    "health": [
+      "Look away from the screen into the distance.",
+      "Take an easy walk after lunch.",
+      "Let your shoulders drop if they feel tight.",
+      "Dim the lights before bed.",
+      "Stand up after a long stretch of sitting.",
+      "Keep water within reach and sip often.",
+      "Put your phone away during a meal.",
+      "Leave a break between appointments.",
+      "Settle in and breathe out slowly.",
+      "Rest by a sunny window for a moment."
+    ],
+    "end": [
+      "There’s no need to rush.",
+      "One small step is enough.",
+      "You can go at your own pace.",
+      "A sense of ease is a good sign.",
+      "Leave a little room for the unexpected.",
+      "If you hesitate, give it a moment.",
+      "The simplest option may suit you best.",
+      "It doesn’t have to be perfect.",
+      "Notice what feels different.",
+      "Save some energy for tomorrow."
+    ],
+    "vibe": [
+      "Your steps fall in sync on a walk.",
+      "Even a silly joke makes you both laugh.",
+      "Silence feels easy between you.",
+      "Different tastes give you plenty to talk about.",
+      "A kind voice puts you at ease.",
+      "Time flies when you talk about hobbies.",
+      "A shared interest takes you by surprise.",
+      "You give each other space to finish a thought.",
+      "A few honest words bring you closer.",
+      "Making small plans together feels exciting."
+    ],
+    "timing": [
+      "Say hello at your usual morning café.",
+      "Accept a lunch invitation from a colleague.",
+      "Ask for a book recommendation after work.",
+      "Talk about a painting at an afternoon exhibition.",
+      "Join an evening walking group.",
+      "Greet the person beside you in a morning class.",
+      "Let a friend introduce you to someone at sunset.",
+      "Try a neighborhood spot for a late lunch.",
+      "Reach out to an old friend on your afternoon break.",
+      "Ask about a favorite song after an evening concert."
+    ],
+    "mood": [
+      "Warmth",
+      "Curiosity",
+      "Excitement",
+      "Humor",
+      "Calm",
+      "Honesty",
+      "Ease",
+      "Trust",
+      "Passion",
+      "Empathy"
+    ],
+    "place": [
+      "Café",
+      "Trail",
+      "Bookshop",
+      "Park",
+      "Gallery",
+      "Studio",
+      "Riverside",
+      "Market",
+      "Concert",
+      "Side street"
+    ],
+    "moment": [
+      "Eye contact",
+      "Walk",
+      "Smile",
+      "Hello",
+      "Joke",
+      "Long talk",
+      "Surprise",
+      "Shared hobby",
+      "Photo",
+      "Plans"
     ],
     "reel": [
-      "A small kindness stays with someone today.",
-      "Curiosity opens an unexpected door.",
-      "A few honest words change the mood."
-    ]
+      "Take a new route.",
+      "Smile first.",
+      "Write down a bright idea.",
+      "Look up at the sky.",
+      "Greet someone by name.",
+      "Wear a favorite color.",
+      "Play the song on your mind.",
+      "Pause for a breath.",
+      "Make a small wish.",
+      "Try a new flavor."
+    ],
+    "closing": {
+      "money": [
+        "Knowing when money moves can ease your mind.",
+        "Your own budget is the best guide.",
+        "Small amounts add up over time.",
+        "A clear figure can put a worry to rest.",
+        "Allow a little room for unexpected costs.",
+        "Read the terms before making a commitment.",
+        "Think about what actually makes your life easier.",
+        "Rushing can hide a cost.",
+        "It’s fine to double-check a figure that feels off.",
+        "Keep the essentials covered first."
+      ],
+      "work": [
+        "The rest gets easier once the direction is clear.",
+        "Shared expectations save time.",
+        "A quick check can prevent a second round of work.",
+        "Clarity matters more than speed today.",
+        "A small progress update can help the team.",
+        "A fresh pair of eyes can help if you get stuck.",
+        "Your focus is strongest on one task at a time.",
+        "A clear stopping point takes the pressure off.",
+        "It’s fine to adjust as you go.",
+        "You don’t have to carry the whole load."
+      ],
+      "love": [
+        "Leave room for their side of the story.",
+        "Getting to know each other takes time.",
+        "Warmth matters more than a polished speech.",
+        "Notice when their expression softens.",
+        "A pause doesn’t tell you how they feel.",
+        "Sincerity comes through even if you stumble.",
+        "A pace that suits you both is enough.",
+        "Listen for the little questions they ask.",
+        "A few honest words can go a long way.",
+        "Listening gives the conversation depth."
+      ],
+      "health": [
+        "Do only what feels comfortable.",
+        "Notice how you feel afterward.",
+        "When you’re tired, let rest come first.",
+        "Short, regular breaks can lighten the day.",
+        "Trim your plans if you feel unusually tired.",
+        "A little rest can change the pace of the day.",
+        "Pay attention to what your body tells you.",
+        "There’s no need to force a new habit.",
+        "Find a pace your body likes.",
+        "Remember what helped you feel at ease."
+      ]
+    }
   },
   "es": {
     "locked": "Bloqueado",
@@ -98,41 +450,217 @@
     "caution": "Ve con calma",
     "add": "Mira un anuncio para añadir la jugada {n}",
     "full": "Ya tienes las 5 jugadas de hoy",
-    "tags": [
-      "Calma · Atención",
-      "Humor · Curiosidad",
-      "Sinceridad · Ilusión"
+    "guide": "Guía de energías",
+    "tap": "Toca una fecha para ver cómo se presenta el día.",
+    "more": "Ver la lectura completa de hoy",
+    "healthTitle": "Bienestar",
+    "hint": "Pistas para conocer a alguien",
+    "legend": [
+      ["Pino", "Nuevos comienzos"],
+      ["Brote", "Flexibilidad"],
+      ["Sol", "Expresión"],
+      ["Vela", "Concentración"],
+      ["Montaña", "Estabilidad"],
+      ["Campo", "Constancia"],
+      ["Espada", "Decisión"],
+      ["Joya", "Buen ojo"],
+      ["Ola", "Cambio"],
+      ["Rocío", "Intuición"]
     ],
-    "vibe": [
-      "Hasta el silencio resulta cómodo al pasear juntos.",
-      "Una broma rompe el hielo entre ustedes.",
-      "Si das el primer paso, la otra persona se abre."
-    ],
-    "timing": [
-      "Saluda en tu café habitual a mediodía.",
-      "En una reunión después del trabajo, habla con quien se siente a tu lado.",
-      "Quizá veas una cara conocida en tu paseo matinal."
+    "lead": [
+      "Hoy cuesta menos empezar.",
+      "Te sienta bien un pequeño cambio.",
+      "Te animas a tomar la iniciativa.",
+      "Te fijas más en los detalles.",
+      "Hoy recuperas el equilibrio.",
+      "Se nota tu constancia.",
+      "Ves tus opciones con más claridad.",
+      "Hoy tienes los sentidos más despiertos.",
+      "Algo empieza a cambiar de ritmo.",
+      "Te resulta más fácil escucharte."
     ],
     "money": [
-      "Compara precios con el envío incluido.",
-      "Pregunta por ese pago pendiente.",
-      "Revisa esa compra grande esta noche."
+      "Revisa esa compra que llevas tiempo pensando.",
+      "Busca alguna suscripción que apenas uses.",
+      "Pregunta por los extras antes de aceptar un presupuesto.",
+      "Confirma cuándo llegará ese pago pendiente.",
+      "Calcula el coste por uso de algo que compras a menudo.",
+      "Acuerda cómo repartir los gastos comunes.",
+      "Deja esa compra importante para mañana.",
+      "Recuerda qué compra te alegró más la semana.",
+      "Pregunta cuánto te quedaría tras descontar los gastos de esa oferta.",
+      "Reserva algo para una invitación imprevista."
     ],
     "work": [
-      "Lleva una pregunta a la reunión.",
-      "Comparte el borrador pronto para evitar cambios.",
-      "Resuelve lo más difícil antes de comer."
+      "Abre la reunión con tu pregunta más importante.",
+      "Enséñale el borrador a alguien del equipo.",
+      "Reserva un rato para la tarea más difícil.",
+      "Al delegar, explica el siguiente paso.",
+      "Contesta ese mensaje pendiente.",
+      "Si coinciden dos entregas, acuerda qué va primero.",
+      "Resume una idea en una frase.",
+      "Prueba un modelo sencillo y observa las reacciones.",
+      "Agradece a alguien del equipo una ayuda concreta.",
+      "Antes de terminar, elige la primera tarea de mañana."
     ],
     "love": [
-      "Dale tiempo para responder.",
-      "Recuerda algo que solo ustedes dos conocen.",
-      "Propón un día para verse esta semana."
+      "Recuerda algo que les hizo reír a los dos.",
+      "Propón dar un paseo esta semana.",
+      "Si tarda en responder, pregúntale cómo le fue el día.",
+      "Agradécele un pequeño detalle.",
+      "Cuéntale cómo te sentó aquel comentario.",
+      "Comparte una canción que te encante.",
+      "Pregunta cuándo le viene bien hablar.",
+      "Elijan un lugar cada uno para la próxima cita.",
+      "Antes de aconsejar, pregunta cómo se sintió.",
+      "Saluda a esa persona que echas de menos."
+    ],
+    "health": [
+      "Aparta la vista de la pantalla y mira a lo lejos.",
+      "Da un paseo tranquilo después de comer.",
+      "Suelta los hombros si notas tensión.",
+      "Baja la luz antes de dormir.",
+      "Levántate si llevas mucho rato en la silla.",
+      "Ten agua a mano y bebe a sorbos.",
+      "Guarda el teléfono mientras comes.",
+      "Deja una pausa entre citas.",
+      "Busca una postura cómoda y suelta el aire despacio.",
+      "Descansa junto a una ventana soleada."
+    ],
+    "end": [
+      "No hay prisa.",
+      "Un pequeño paso basta.",
+      "Puedes ir a tu ritmo.",
+      "Sentirte a gusto es buena señal.",
+      "Deja un margen para imprevistos.",
+      "Si dudas, date un momento.",
+      "Quizá lo más sencillo te vaya mejor.",
+      "No hace falta que salga perfecto.",
+      "Fíjate en lo que hoy se siente distinto.",
+      "Guarda energía para mañana."
+    ],
+    "vibe": [
+      "Al caminar, sus pasos se acompasan.",
+      "Una broma les saca una sonrisa a los dos.",
+      "Hasta el silencio resulta cómodo.",
+      "Sus gustos distintos dan mucho de qué hablar.",
+      "Su tono amable te relaja.",
+      "El tiempo vuela al hablar de aficiones.",
+      "Les sorprende tener algo en común.",
+      "Ambos saben escuchar hasta el final.",
+      "Una frase sincera acorta distancias.",
+      "Hacer planes juntos despierta ilusión."
+    ],
+    "timing": [
+      "Saluda por la mañana en tu café habitual.",
+      "Acepta una invitación a comer con colegas.",
+      "Pide una recomendación en la librería al salir del trabajo.",
+      "Comenta un cuadro en una exposición por la tarde.",
+      "Únete a un paseo en grupo al anochecer.",
+      "Habla con quien se siente a tu lado en clase por la mañana.",
+      "Deja que una amistad te presente a alguien al atardecer.",
+      "Prueba un restaurante del barrio para comer tarde.",
+      "Escribe a una vieja amistad en la pausa de la tarde.",
+      "Al salir del concierto, pregunta qué canción gustó más."
+    ],
+    "mood": [
+      "Calidez",
+      "Curiosidad",
+      "Ilusión",
+      "Humor",
+      "Calma",
+      "Sinceridad",
+      "Soltura",
+      "Confianza",
+      "Pasión",
+      "Empatía"
+    ],
+    "place": [
+      "Café",
+      "Sendero",
+      "Librería",
+      "Parque",
+      "Galería",
+      "Taller",
+      "Ribera",
+      "Mercado",
+      "Concierto",
+      "Callejón"
+    ],
+    "moment": [
+      "Miradas",
+      "Paseo",
+      "Sonrisa",
+      "Saludo",
+      "Broma",
+      "Charla",
+      "Sorpresa",
+      "Afición",
+      "Foto",
+      "Planes"
     ],
     "reel": [
-      "Un pequeño gesto deja huella hoy.",
-      "La curiosidad abre una puerta inesperada.",
-      "Unas palabras sinceras cambian el ambiente."
-    ]
+      "Toma otra ruta.",
+      "Regala una sonrisa.",
+      "Anota una idea.",
+      "Mira al cielo.",
+      "Saluda a alguien por su nombre.",
+      "Viste tu color favorito.",
+      "Pon esa canción que recuerdas.",
+      "Respira hondo.",
+      "Pide un deseo.",
+      "Prueba un sabor nuevo."
+    ],
+    "closing": {
+      "money": [
+        "Saber cuándo se mueve el dinero da tranquilidad.",
+        "Tu presupuesto es la mejor guía.",
+        "Las pequeñas cantidades se acumulan.",
+        "Una cifra clara despeja dudas.",
+        "Deja margen para imprevistos.",
+        "Lee las condiciones antes de comprometerte.",
+        "Piensa en lo que te facilita la vida.",
+        "Las prisas pueden ocultar un gasto.",
+        "Si una cifra te extraña, compruébala.",
+        "Reserva primero lo imprescindible."
+      ],
+      "work": [
+        "Con un rumbo claro, el resto resulta más fácil.",
+        "Acordar qué se espera ahorra tiempo.",
+        "Una comprobación evita repetir trabajo.",
+        "Hoy importa más la claridad que la rapidez.",
+        "Compartir avances ayuda al equipo.",
+        "Otra mirada puede desbloquearte.",
+        "Te concentras mejor en una sola tarea.",
+        "Fijar una hora para terminar quita presión.",
+        "Puedes ajustar el plan sobre la marcha.",
+        "No tienes que cargar con todo."
+      ],
+      "love": [
+        "Dale espacio para contar su versión.",
+        "Conocerse lleva tiempo.",
+        "Un tono cálido vale más que un discurso perfecto.",
+        "Fíjate en cuándo se relaja su expresión.",
+        "Una pausa no revela lo que siente.",
+        "La sinceridad se nota aunque te trabes.",
+        "Basta con un ritmo cómodo para ambos.",
+        "Escucha sus pequeñas preguntas.",
+        "Unas palabras sinceras llegan lejos.",
+        "Escuchar enriquece la conversación."
+      ],
+      "health": [
+        "Haz solo lo que te resulte cómodo.",
+        "Observa cómo te sientes después.",
+        "Si hay cansancio, prioriza el descanso.",
+        "Las pausas breves aligeran el día.",
+        "Reduce tus planes si te falta energía.",
+        "Un respiro cambia el ritmo del día.",
+        "Escucha las señales de tu cuerpo.",
+        "No hace falta forzar un hábito.",
+        "Busca un ritmo que te siente bien.",
+        "Recuerda qué te ayudó a relajarte."
+      ]
+    }
   },
   "pt": {
     "locked": "Bloqueado",
@@ -143,41 +671,217 @@
     "caution": "Redobre a atenção",
     "add": "Veja um anúncio para adicionar o jogo {n}",
     "full": "Os 5 jogos de hoje estão liberados",
-    "tags": [
-      "Calma · Carinho",
-      "Humor · Curiosidade",
-      "Sinceridade · Romance"
+    "guide": "Guia das energias",
+    "tap": "Toque numa data para ver o ritmo do dia.",
+    "more": "Ver a leitura completa de hoje",
+    "healthTitle": "Bem-estar",
+    "hint": "Pistas para um encontro",
+    "legend": [
+      ["Pinheiro", "Recomeço"],
+      ["Broto", "Flexibilidade"],
+      ["Sol", "Expressão"],
+      ["Vela", "Foco"],
+      ["Montanha", "Equilíbrio"],
+      ["Campo", "Constância"],
+      ["Espada", "Decisão"],
+      ["Joia", "Olhar atento"],
+      ["Onda", "Mudança"],
+      ["Orvalho", "Intuição"]
     ],
-    "vibe": [
-      "Até o silêncio é gostoso quando vocês caminham juntos.",
-      "Uma brincadeira quebra o gelo entre vocês.",
-      "Se você se abrir, seu par também vai se soltar."
-    ],
-    "timing": [
-      "Puxe papo no café de sempre na hora do almoço.",
-      "Depois do trabalho, converse com quem sentar ao seu lado no encontro.",
-      "Procure um rosto familiar na caminhada da manhã."
+    "lead": [
+      "Hoje fica mais fácil começar.",
+      "Uma pequena mudança cai bem.",
+      "Você sente coragem para tomar a iniciativa.",
+      "Os detalhes chamam sua atenção.",
+      "Você recupera o equilíbrio.",
+      "Seu esforço começa a aparecer.",
+      "As opções ficam mais claras.",
+      "Sua percepção está mais apurada.",
+      "Um novo ritmo vai surgindo.",
+      "Fica mais fácil ouvir sua voz interior."
     ],
     "money": [
-      "Compare preços com o frete incluído.",
-      "Pergunte sobre aquele pagamento pendente.",
-      "Revise a compra maior à noite."
+      "Reavalie aquela compra que ainda deixa você em dúvida.",
+      "Procure uma assinatura que você quase não usa.",
+      "Pergunte pelos custos extras antes de aceitar o orçamento.",
+      "Confira a data daquele pagamento pendente.",
+      "Calcule o custo por uso de um item do dia a dia.",
+      "Combine como dividir uma despesa em comum.",
+      "Deixe a compra maior para amanhã.",
+      "Lembre qual compra trouxe mais alegria nesta semana.",
+      "Pergunte quanto sobra da proposta depois das despesas.",
+      "Reserve um pouco para um convite inesperado."
     ],
     "work": [
-      "Prepare uma pergunta para a reunião.",
-      "Mostre o rascunho cedo para evitar retrabalho.",
-      "Resolva o mais difícil antes do almoço."
+      "Comece a reunião com sua maior dúvida.",
+      "Mostre o rascunho a alguém da equipe.",
+      "Reserve um tempo para a tarefa mais difícil.",
+      "Ao passar uma tarefa, explique o próximo passo.",
+      "Responda àquela mensagem pendente.",
+      "Se os prazos coincidirem, combine o que vem primeiro.",
+      "Resuma uma ideia em uma frase.",
+      "Teste uma versão simples e observe as reações.",
+      "Agradeça a um colega por uma ajuda específica.",
+      "Escolha a primeira tarefa de amanhã antes de sair."
     ],
     "love": [
-      "Dê tempo para a pessoa responder.",
-      "Relembre um momento só de vocês.",
-      "Sugira um dia para se verem esta semana."
+      "Relembre algo que fez vocês rirem.",
+      "Sugira uma caminhada a dois nesta semana.",
+      "Se a resposta demorar, pergunte como foi o dia.",
+      "Agradeça um pequeno gesto de carinho.",
+      "Conte como você se sentiu com aquele comentário.",
+      "Compartilhe uma música que você adora.",
+      "Pergunte qual é a melhor hora para conversar.",
+      "Cada um pode escolher um lugar para o próximo encontro.",
+      "Antes de aconselhar, pergunte como a pessoa se sentiu.",
+      "Mande um oi a quem faz falta."
+    ],
+    "health": [
+      "Desvie os olhos da tela e olhe ao longe.",
+      "Caminhe um pouco depois do almoço.",
+      "Solte os ombros se sentir tensão.",
+      "Diminua a luz antes de dormir.",
+      "Levante um pouco depois de muito tempo na cadeira.",
+      "Deixe água por perto e beba aos poucos.",
+      "Guarde o celular durante a refeição.",
+      "Faça uma pausa entre compromissos.",
+      "Acomode-se e solte o ar devagar.",
+      "Descanse perto de uma janela ensolarada."
+    ],
+    "end": [
+      "Não precisa ter pressa.",
+      "Um pequeno passo já vale.",
+      "Siga seu próprio ritmo.",
+      "Sentir tranquilidade é um bom sinal.",
+      "Deixe espaço para o inesperado.",
+      "Na dúvida, pare um instante.",
+      "Talvez o mais simples funcione melhor.",
+      "Não precisa sair tudo perfeito.",
+      "Repare no que parece diferente hoje.",
+      "Guarde energia para amanhã."
+    ],
+    "vibe": [
+      "Os passos de vocês entram no mesmo ritmo.",
+      "Uma brincadeira faz os dois rirem.",
+      "Até o silêncio é confortável.",
+      "Gostos diferentes rendem assunto.",
+      "Uma voz carinhosa deixa você à vontade.",
+      "O tempo voa quando vocês falam de hobbies.",
+      "Uma afinidade inesperada aproxima vocês.",
+      "Vocês sabem ouvir até o fim.",
+      "Uma frase sincera encurta a distância.",
+      "Fazer planos a dois dá um friozinho na barriga."
+    ],
+    "timing": [
+      "Dê bom dia no café de sempre.",
+      "Aceite um convite para almoçar com colegas.",
+      "Na volta do trabalho, peça uma dica de leitura na livraria.",
+      "Comente um quadro na exposição à tarde.",
+      "Participe de uma caminhada em grupo à noite.",
+      "Fale com quem estiver ao lado na aula da manhã.",
+      "Deixe um amigo apresentar alguém ao entardecer.",
+      "Experimente um bistrô do bairro no almoço tardio.",
+      "Na pausa da tarde, escreva a alguém de quem sente saudade.",
+      "Depois do show, pergunte qual foi a música favorita."
+    ],
+    "mood": [
+      "Carinho",
+      "Curiosidade",
+      "Frio na barriga",
+      "Humor",
+      "Calma",
+      "Sinceridade",
+      "Leveza",
+      "Confiança",
+      "Paixão",
+      "Empatia"
+    ],
+    "place": [
+      "Café",
+      "Trilha",
+      "Livraria",
+      "Parque",
+      "Galeria",
+      "Ateliê",
+      "Riacho",
+      "Feira",
+      "Show",
+      "Viela"
+    ],
+    "moment": [
+      "Olhares",
+      "Passeio",
+      "Sorriso",
+      "Saudação",
+      "Piada",
+      "Conversa",
+      "Surpresa",
+      "Hobby",
+      "Foto",
+      "Planos"
     ],
     "reel": [
-      "Um gesto de carinho deixa sua marca hoje.",
-      "A curiosidade abre uma porta inesperada.",
-      "Uma frase sincera muda o clima."
-    ]
+      "Mude o caminho.",
+      "Sorria primeiro.",
+      "Anote uma ideia.",
+      "Olhe para o céu.",
+      "Chame alguém pelo nome.",
+      "Vista sua cor favorita.",
+      "Ouça aquela música.",
+      "Respire fundo.",
+      "Faça um pedido.",
+      "Prove um sabor novo."
+    ],
+    "closing": {
+      "money": [
+        "Saber quando o dinheiro entra e sai traz calma.",
+        "Seu orçamento é o melhor guia.",
+        "Valores pequenos se acumulam.",
+        "Uma conta clara tira dúvidas.",
+        "Deixe espaço para imprevistos.",
+        "Leia as condições antes de se comprometer.",
+        "Pense no que facilita sua vida.",
+        "A pressa pode esconder um custo.",
+        "Confira de novo se um valor parecer estranho.",
+        "Garanta primeiro o essencial."
+      ],
+      "work": [
+        "Com um rumo claro, o resto fica mais fácil.",
+        "Combinar expectativas poupa tempo.",
+        "Uma conferência evita retrabalho.",
+        "Hoje a clareza vale mais que a rapidez.",
+        "Compartilhar avanços ajuda a equipe.",
+        "Outro olhar pode ajudar se você travar.",
+        "Uma tarefa por vez favorece a concentração.",
+        "Definir a hora de parar alivia a pressão.",
+        "Você pode ajustar o plano no caminho.",
+        "Você não precisa assumir tudo."
+      ],
+      "love": [
+        "Dê espaço para a pessoa falar.",
+        "Leva tempo para conhecer alguém.",
+        "Um tom carinhoso vale mais que um discurso perfeito.",
+        "Repare quando a expressão da pessoa relaxa.",
+        "Uma pausa não revela o que a pessoa sente.",
+        "A sinceridade aparece mesmo se faltar a palavra certa.",
+        "Vale o ritmo que faz bem aos dois.",
+        "Preste atenção nas perguntas que surgem.",
+        "Poucas palavras sinceras já dizem muito.",
+        "Escutar aprofunda a conversa."
+      ],
+      "health": [
+        "Faça só o que for confortável.",
+        "Observe como você se sente depois.",
+        "Se bater o cansaço, priorize o descanso.",
+        "Pausas curtas deixam o dia mais leve.",
+        "Reduza os planos se faltar energia.",
+        "Um respiro muda o ritmo do dia.",
+        "Ouça os sinais do corpo.",
+        "Não é preciso forçar um hábito.",
+        "Encontre um ritmo que faça bem.",
+        "Lembre o que ajudou você a relaxar."
+      ]
+    }
   },
   "fr": {
     "locked": "Verrouillé",
@@ -188,41 +892,217 @@
     "caution": "Reste vigilant",
     "add": "Regarde une pub pour ajouter la grille {n}",
     "full": "Les 5 grilles du jour sont débloquées",
-    "tags": [
-      "Calme · Attention",
-      "Humour · Curiosité",
-      "Franchise · Tendresse"
+    "guide": "Guide des énergies",
+    "tap": "Touche une date pour découvrir la tendance du jour.",
+    "more": "Voir la lecture complète du jour",
+    "healthTitle": "Bien-être",
+    "hint": "Pistes de rencontre",
+    "legend": [
+      ["Pin", "Nouveau départ"],
+      ["Pousse", "Souplesse"],
+      ["Soleil", "Expression"],
+      ["Bougie", "Concentration"],
+      ["Montagne", "Stabilité"],
+      ["Champ", "Patience"],
+      ["Épée", "Décision"],
+      ["Joyau", "Finesse"],
+      ["Vague", "Changement"],
+      ["Rosée", "Intuition"]
     ],
-    "vibe": [
-      "Même le silence est doux quand vous marchez ensemble.",
-      "Une blague suffit à briser la glace.",
-      "Si tu te confies, l’autre se livre aussi."
-    ],
-    "timing": [
-      "Dis bonjour au café du coin à midi.",
-      "Après le travail, parle à la personne assise à côté de toi.",
-      "Une tête connue pourrait croiser ton chemin ce matin."
+    "lead": [
+      "Le premier pas paraît plus facile.",
+      "Un petit changement te fait du bien.",
+      "Tu as envie de prendre les devants.",
+      "Tu remarques les petits détails.",
+      "Tu retrouves ton équilibre.",
+      "Tes efforts commencent à se voir.",
+      "Tes choix se précisent.",
+      "Tes sens sont en éveil.",
+      "Un nouveau rythme se dessine.",
+      "Tu entends mieux ta petite voix intérieure."
     ],
     "money": [
-      "Compare les prix, livraison comprise.",
-      "Relance la personne qui te doit un paiement.",
-      "Repense à ce gros achat ce soir."
+      "Repense à cet achat qui te fait hésiter.",
+      "Repère un abonnement dont tu te sers peu.",
+      "Demande quels frais s’ajoutent au devis.",
+      "Vérifie la date d’un paiement en attente.",
+      "Calcule le coût par utilisation d’un objet courant.",
+      "Mets-toi d’accord sur le partage des frais.",
+      "Accorde-toi une nuit avant un gros achat.",
+      "Repense à l’achat qui t’a fait le plus plaisir cette semaine.",
+      "Demande combien il te resterait une fois les frais déduits.",
+      "Garde un peu de marge pour une invitation imprévue."
     ],
     "work": [
-      "Prépare une question pour la réunion.",
-      "Montre vite ton brouillon pour éviter les retouches.",
-      "Fais le plus dur avant midi."
+      "Ouvre la réunion avec ta question principale.",
+      "Montre ton brouillon à un collègue.",
+      "Réserve du temps pour la tâche la plus difficile.",
+      "En passant le relais, précise la prochaine étape.",
+      "Réponds à un message laissé de côté.",
+      "Si deux échéances coïncident, clarifie les priorités avec ton équipe.",
+      "Résume une idée en une phrase.",
+      "Teste une maquette simple et observe les réactions.",
+      "Remercie quelqu’un pour un coup de main précis.",
+      "Choisis ta première tâche de demain avant de partir."
     ],
     "love": [
-      "Laisse à l’autre le temps de répondre.",
-      "Évoque un souvenir rien qu’à vous.",
-      "Propose un jour pour vous voir cette semaine."
+      "Évoque un fou rire partagé.",
+      "Propose une balade à deux cette semaine.",
+      "Si la réponse tarde, demande comment la journée s’est passée.",
+      "Dis merci pour une petite attention.",
+      "Raconte ce que tu as ressenti en entendant cette remarque.",
+      "Partage une chanson que tu aimes.",
+      "Demande quel moment convient pour discuter.",
+      "Choisissez chacun un lieu pour votre prochain rendez-vous.",
+      "Avant de donner un conseil, demande à l’autre ce qui l’a touché.",
+      "Envoie un mot à la personne qui te manque."
+    ],
+    "health": [
+      "Quitte l’écran des yeux pour regarder au loin.",
+      "Marche un peu après le déjeuner.",
+      "Relâche tes épaules si elles sont tendues.",
+      "Tamise la lumière avant de dormir.",
+      "Lève-toi après un long moment sur ta chaise.",
+      "Garde de l’eau à portée de main et bois par petites gorgées.",
+      "Range ton téléphone pendant le repas.",
+      "Garde une pause entre deux rendez-vous.",
+      "Installe-toi et expire lentement.",
+      "Repose-toi près d’une fenêtre au soleil."
+    ],
+    "end": [
+      "Rien ne presse.",
+      "Un petit pas suffit.",
+      "Tu peux avancer à ton rythme.",
+      "Se sentir à l’aise est bon signe.",
+      "Laisse une place à l’imprévu.",
+      "En cas de doute, fais une pause.",
+      "La simplicité pourrait te convenir.",
+      "Tout n’a pas besoin d’être parfait.",
+      "Note ce qui te semble différent.",
+      "Garde des forces pour demain."
+    ],
+    "vibe": [
+      "Vos pas s’accordent naturellement.",
+      "Une plaisanterie vous fait rire tous les deux.",
+      "Même le silence est agréable.",
+      "Vos goûts différents nourrissent la conversation.",
+      "Une voix douce te met à l’aise.",
+      "Le temps file quand vous parlez de vos passions.",
+      "Un point commun inattendu vous rapproche.",
+      "Chacun laisse l’autre finir ses phrases.",
+      "Quelques mots sincères vous rapprochent.",
+      "Faire des projets à deux te donne le sourire."
+    ],
+    "timing": [
+      "Dis bonjour au café du matin.",
+      "Accepte une invitation à déjeuner entre collègues.",
+      "Demande un conseil en librairie après le travail.",
+      "Parle d’un tableau à une exposition cet après-midi.",
+      "Rejoins une balade en groupe ce soir.",
+      "Salue la personne à côté de toi au cours du matin.",
+      "Laisse un proche te présenter quelqu’un en fin de journée.",
+      "Essaie un bistrot du quartier pour un déjeuner tardif.",
+      "Écris à une vieille connaissance pendant la pause de l’après-midi.",
+      "À la sortie du concert, demande quel morceau a le plus plu."
+    ],
+    "mood": [
+      "Douceur",
+      "Curiosité",
+      "Élan",
+      "Humour",
+      "Calme",
+      "Franchise",
+      "Aisance",
+      "Confiance",
+      "Passion",
+      "Empathie"
+    ],
+    "place": [
+      "Café",
+      "Sentier",
+      "Librairie",
+      "Parc",
+      "Galerie",
+      "Atelier",
+      "Quai",
+      "Marché",
+      "Concert",
+      "Ruelle"
+    ],
+    "moment": [
+      "Regards",
+      "Balade",
+      "Sourire",
+      "Salut",
+      "Blague",
+      "Discussion",
+      "Surprise",
+      "Passion commune",
+      "Photo",
+      "Projets"
     ],
     "reel": [
-      "Une petite attention marque les esprits.",
-      "Ta curiosité ouvre une porte inattendue.",
-      "Quelques mots sincères changent l’ambiance."
-    ]
+      "Change de chemin.",
+      "Offre un sourire.",
+      "Note une idée.",
+      "Regarde le ciel.",
+      "Salue quelqu’un par son prénom.",
+      "Porte ta couleur préférée.",
+      "Écoute cet air qui te revient.",
+      "Respire un instant.",
+      "Fais un vœu.",
+      "Goûte une saveur nouvelle."
+    ],
+    "closing": {
+      "money": [
+        "Connaître les dates des paiements rassure.",
+        "Ton budget reste ton meilleur repère.",
+        "Les petits montants finissent par compter.",
+        "Un chiffre précis dissipe le doute.",
+        "Prévois une marge pour les imprévus.",
+        "Lis les conditions avant de t’engager.",
+        "Pense à ce qui te simplifie la vie.",
+        "La hâte peut masquer un coût.",
+        "Si un montant t’étonne, vérifie-le.",
+        "Réserve de quoi couvrir l’essentiel."
+      ],
+      "work": [
+        "La suite est plus simple quand le cap est clair.",
+        "Se mettre d’accord sur le résultat fait gagner du temps.",
+        "Une vérification évite de refaire le travail.",
+        "La clarté compte plus que la vitesse aujourd’hui.",
+        "Partager tes avancées aide l’équipe.",
+        "Un regard neuf peut te débloquer.",
+        "Tu te concentres mieux sur une seule tâche.",
+        "Fixer une heure de fin allège la pression.",
+        "Tu peux ajuster le plan en route.",
+        "Tu n’as pas à tout porter."
+      ],
+      "love": [
+        "Laisse aussi à l’autre le temps de parler.",
+        "Se connaître prend du temps.",
+        "Un ton chaleureux vaut mieux qu’un discours parfait.",
+        "Observe le moment où son visage se détend.",
+        "Un silence ne dit pas ce que l’autre ressent.",
+        "Ta sincérité se sent même si tu hésites.",
+        "Le bon rythme est celui qui vous convient à tous les deux.",
+        "Écoute les petites questions de l’autre.",
+        "Quelques mots sincères comptent beaucoup.",
+        "L’écoute donne de la profondeur à l’échange."
+      ],
+      "health": [
+        "Respecte tes limites.",
+        "Observe comment tu te sens ensuite.",
+        "Si la fatigue se fait sentir, repose-toi en priorité.",
+        "Les petites pauses allègent la journée.",
+        "Allège ton programme si tu manques d’énergie.",
+        "Un instant de repos change le rythme du jour.",
+        "Écoute les signaux de ton corps.",
+        "Inutile de forcer une habitude.",
+        "Trouve le rythme qui te convient.",
+        "Retiens ce qui t’a fait du bien."
+      ]
+    }
   },
   "de": {
     "locked": "Gesperrt",
@@ -233,41 +1113,217 @@
     "caution": "Besonders aufpassen",
     "add": "Werbung ansehen und Tipp {n} hinzufügen",
     "full": "Alle 5 Tipps für heute sind frei",
-    "tags": [
-      "Ruhe · Rücksicht",
-      "Humor · Neugier",
-      "Offenheit · Romantik"
+    "guide": "Energien im Überblick",
+    "tap": "Tippe auf ein Datum für einen kurzen Ausblick.",
+    "more": "Heutige Deutung ansehen",
+    "healthTitle": "Wohlbefinden",
+    "hint": "Tipps für Begegnungen",
+    "legend": [
+      ["Kiefer", "Neuanfang"],
+      ["Spross", "Flexibilität"],
+      ["Sonne", "Ausdruck"],
+      ["Kerze", "Konzentration"],
+      ["Berg", "Stabilität"],
+      ["Feld", "Ausdauer"],
+      ["Schwert", "Entschlusskraft"],
+      ["Juwel", "Feingefühl"],
+      ["Welle", "Wandel"],
+      ["Tau", "Intuition"]
     ],
-    "vibe": [
-      "Beim Spaziergang fühlt sich selbst Stille gut an.",
-      "Ein kleiner Witz bricht das Eis.",
-      "Wenn du dich öffnest, fällt es deinem Date auch leichter."
-    ],
-    "timing": [
-      "Sag mittags in deinem Stammcafé Hallo.",
-      "Sprich nach Feierabend die Person neben dir an.",
-      "Beim Morgenspaziergang könntest du ein bekanntes Gesicht sehen."
+    "lead": [
+      "Der erste Schritt fällt heute leichter.",
+      "Ein kleiner Wechsel tut dir gut.",
+      "Du traust dir zu, die Initiative zu ergreifen.",
+      "Kleine Details fallen dir auf.",
+      "Du findest dein Gleichgewicht wieder.",
+      "Deine Ausdauer zeigt Wirkung.",
+      "Du siehst deine Möglichkeiten klarer.",
+      "Deine Sinne sind heute besonders wach.",
+      "Ein neuer Rhythmus zeichnet sich ab.",
+      "Du hörst deine innere Stimme deutlicher."
     ],
     "money": [
-      "Vergleiche Preise samt Versandkosten.",
-      "Frag nach der ausstehenden Zahlung.",
-      "Überdenke den großen Kauf heute Abend."
+      "Überlege noch einmal, ob du den ersehnten Kauf wirklich möchtest.",
+      "Suche nach einem Abo, das du kaum nutzt.",
+      "Frag nach Zusatzkosten im Angebot.",
+      "Prüfe, wann eine offene Zahlung eingeht.",
+      "Rechne bei einem Alltagsgegenstand den Preis pro Nutzung aus.",
+      "Klärt vorab, wie ihr gemeinsame Kosten aufteilt.",
+      "Schlaf vor einem großen Kauf noch einmal darüber.",
+      "Denk an den schönsten Kauf dieser Woche zurück.",
+      "Frag, was nach Abzug der Kosten übrig bleibt.",
+      "Lass etwas Geld für eine spontane Einladung übrig."
     ],
     "work": [
-      "Bereite eine Frage für die Besprechung vor.",
-      "Zeige deinen Entwurf früh, um Nacharbeit zu sparen.",
-      "Erledige das Schwierigste vor dem Mittagessen."
+      "Starte das Treffen mit deiner wichtigsten Frage.",
+      "Zeig deinen Entwurf jemandem aus dem Team.",
+      "Reserviere Zeit für die schwierigste Aufgabe.",
+      "Erkläre bei der Übergabe den nächsten Schritt.",
+      "Beantworte eine aufgeschobene Nachricht.",
+      "Klärt bei Terminkonflikten die Reihenfolge.",
+      "Fass eine Idee in einem Satz zusammen.",
+      "Teste ein einfaches Modell und beobachte die Reaktionen.",
+      "Bedanke dich für eine konkrete Hilfe im Team.",
+      "Wähle vor Feierabend deine erste Aufgabe für morgen."
     ],
     "love": [
-      "Lass deinem Gegenüber Zeit zum Antworten.",
-      "Erinnere an einen gemeinsamen Moment.",
-      "Schlag einen Tag für ein Treffen diese Woche vor."
+      "Erinnere an einen gemeinsamen Lachanfall.",
+      "Schlag für diese Woche einen Spaziergang zu zweit vor.",
+      "Wenn die Antwort spät kommt, frag nach dem Tag.",
+      "Bedanke dich für eine kleine Aufmerksamkeit.",
+      "Sag, wie eine Bemerkung bei dir ankam.",
+      "Teile ein Lieblingslied.",
+      "Frag, wann es für ein Gespräch passt.",
+      "Sucht euch je einen Ort fürs nächste Treffen aus.",
+      "Frag vor einem Ratschlag nach den Gefühlen deines Gegenübers.",
+      "Schreib der Person, die du vermisst."
+    ],
+    "health": [
+      "Schau vom Bildschirm weg in die Ferne.",
+      "Geh nach dem Mittagessen kurz spazieren.",
+      "Lass angespannte Schultern locker.",
+      "Dimme vor dem Schlafen das Licht.",
+      "Steh nach langem Sitzen kurz auf.",
+      "Stell Wasser bereit und trink zwischendurch.",
+      "Leg beim Essen das Handy weg.",
+      "Plane eine Pause zwischen Terminen ein.",
+      "Mach es dir bequem und atme langsam aus.",
+      "Ruh dich kurz am sonnigen Fenster aus."
+    ],
+    "end": [
+      "Du musst dich nicht beeilen.",
+      "Ein kleiner Schritt reicht.",
+      "Dein eigenes Tempo zählt.",
+      "Ein gutes Gefühl ist ein schönes Zeichen.",
+      "Lass Platz für Überraschungen.",
+      "Gönn dir bei Zweifeln einen Moment.",
+      "Der einfache Weg könnte gut zu dir passen.",
+      "Es muss nicht perfekt sein.",
+      "Achte darauf, was sich anders anfühlt.",
+      "Heb dir Kraft für morgen auf."
+    ],
+    "vibe": [
+      "Beim Gehen findet ihr denselben Takt.",
+      "Ein kleiner Witz bringt euch beide zum Lachen.",
+      "Selbst das Schweigen fühlt sich gut an.",
+      "Euer unterschiedlicher Geschmack liefert Gesprächsstoff.",
+      "Eine warme Stimme entspannt dich.",
+      "Bei euren Hobbys vergesst ihr die Zeit.",
+      "Eine Gemeinsamkeit überrascht euch.",
+      "Ihr lasst einander ausreden.",
+      "Ehrliche Worte bringen euch näher.",
+      "Schon das gemeinsame Planen macht Freude."
+    ],
+    "timing": [
+      "Sag morgens im Stammcafé Hallo.",
+      "Nimm eine Einladung zum Mittagessen im Team an.",
+      "Frag nach Feierabend im Buchladen nach einem Tipp.",
+      "Sprich am Nachmittag in der Ausstellung über ein Bild.",
+      "Schließ dich abends einer Spaziergruppe an.",
+      "Sprich im Morgenkurs die Person neben dir an.",
+      "Lass dir abends jemanden aus dem Freundeskreis vorstellen.",
+      "Versuch zum späten Mittagessen ein kleines Lokal im Viertel.",
+      "Melde dich in der Nachmittagspause bei einer alten Bekanntschaft.",
+      "Frag nach dem Konzert nach dem Lieblingslied."
+    ],
+    "mood": [
+      "Wärme",
+      "Neugier",
+      "Vorfreude",
+      "Humor",
+      "Ruhe",
+      "Offenheit",
+      "Leichtigkeit",
+      "Vertrauen",
+      "Leidenschaft",
+      "Mitgefühl"
+    ],
+    "place": [
+      "Café",
+      "Waldweg",
+      "Buchladen",
+      "Park",
+      "Galerie",
+      "Atelier",
+      "Ufer",
+      "Markt",
+      "Konzert",
+      "Gasse"
+    ],
+    "moment": [
+      "Blickkontakt",
+      "Spaziergang",
+      "Lächeln",
+      "Gruß",
+      "Witz",
+      "Gespräch",
+      "Überraschung",
+      "Hobby",
+      "Foto",
+      "Pläne"
     ],
     "reel": [
-      "Eine kleine Geste bleibt heute in Erinnerung.",
-      "Neugier öffnet eine unerwartete Tür.",
-      "Ein ehrliches Wort verändert die Stimmung."
-    ]
+      "Geh einen neuen Weg.",
+      "Lächle zuerst.",
+      "Notiere eine Idee.",
+      "Schau zum Himmel.",
+      "Begrüße jemanden mit Namen.",
+      "Trag deine Lieblingsfarbe.",
+      "Hör dein Lieblingslied.",
+      "Atme kurz durch.",
+      "Wünsch dir etwas.",
+      "Probier einen neuen Geschmack."
+    ],
+    "closing": {
+      "money": [
+        "Klare Zahlungstermine beruhigen.",
+        "Dein Budget ist der beste Maßstab.",
+        "Auch kleine Beträge summieren sich.",
+        "Eine klare Zahl nimmt dir Zweifel.",
+        "Lass Spielraum für unerwartete Kosten.",
+        "Lies die Bedingungen vor einer Zusage.",
+        "Überlege, was deinen Alltag erleichtert.",
+        "In Eile übersieht man leicht Kosten.",
+        "Prüfe ungewöhnliche Beträge ruhig zweimal.",
+        "Sichere zuerst das Nötigste."
+      ],
+      "work": [
+        "Mit einem klaren Ziel fällt der Rest leichter.",
+        "Gemeinsame Erwartungen sparen Zeit.",
+        "Ein kurzer Check erspart doppelte Arbeit.",
+        "Klarheit zählt heute mehr als Tempo.",
+        "Kleine Fortschritte helfen auch dem Team.",
+        "Ein frischer Blick hilft bei einer Blockade.",
+        "Bei einer Aufgabe bleibst du leichter konzentriert.",
+        "Ein fester Feierabend nimmt Druck heraus.",
+        "Du kannst den Plan unterwegs anpassen.",
+        "Du musst nicht alles allein tragen."
+      ],
+      "love": [
+        "Lass deinem Gegenüber Raum zum Reden.",
+        "Einander kennenzulernen braucht Zeit.",
+        "Ein warmer Ton zählt mehr als perfekte Worte.",
+        "Achte darauf, wann sich der Gesichtsausdruck entspannt.",
+        "Eine Pause verrät wenig über Gefühle.",
+        "Ehrlichkeit kommt auch mit kleinen Versprechern an.",
+        "Euer Tempo muss nur für euch beide passen.",
+        "Hör auf die kleinen Fragen zwischendurch.",
+        "Wenige ehrliche Worte bewegen viel.",
+        "Zuhören vertieft das Gespräch."
+      ],
+      "health": [
+        "Bleib im angenehmen Bereich.",
+        "Spüre nach, wie es dir danach geht.",
+        "Bei Müdigkeit geht Ruhe vor.",
+        "Kurze Pausen machen den Tag leichter.",
+        "Streich bei Erschöpfung ruhig einen Termin.",
+        "Ein Atemzug kann den Rhythmus ändern.",
+        "Achte auf die Signale deines Körpers.",
+        "Erzwinge keine neue Gewohnheit.",
+        "Finde ein Tempo, das dir guttut.",
+        "Merk dir, was dir beim Entspannen hilft."
+      ]
+    }
   },
   "ru": {
     "locked": "Закрыто",
@@ -278,41 +1334,217 @@
     "caution": "Время для осторожности",
     "add": "Посмотреть рекламу и добавить игру № {n}",
     "full": "Все 5 игр на сегодня открыты",
-    "tags": [
-      "Спокойствие · Забота",
-      "Юмор · Любопытство",
-      "Искренность · Романтика"
+    "guide": "Энергия дня",
+    "tap": "Нажмите на дату, чтобы узнать, как пройдёт день.",
+    "more": "Подробный прогноз на сегодня",
+    "healthTitle": "Самочувствие",
+    "hint": "Подсказка для встречи",
+    "legend": [
+      ["Сосна", "Начинания"],
+      ["Росток", "Гибкость"],
+      ["Солнце", "Самовыражение"],
+      ["Свеча", "Внимание"],
+      ["Гора", "Устойчивость"],
+      ["Поле", "Забота"],
+      ["Меч", "Решимость"],
+      ["Камень", "Тонкий вкус"],
+      ["Волна", "Перемены"],
+      ["Роса", "Интуиция"]
     ],
-    "vibe": [
-      "Вам уютно даже молча гулять вдвоём.",
-      "Одна шутка поможет вам сблизиться.",
-      "Ваша искренность поможет собеседнику раскрыться."
-    ],
-    "timing": [
-      "Поздоровайтесь с кем-нибудь в любимом кафе за обедом.",
-      "После работы на встрече заговорите с соседом по столику.",
-      "На утренней прогулке можно встретить знакомое лицо."
+    "lead": [
+      "Сегодня легче сделать первый шаг.",
+      "Небольшая перемена пойдёт вам на пользу.",
+      "Появляется смелость проявить инициативу.",
+      "Вы замечаете тонкие детали.",
+      "Возвращается чувство равновесия.",
+      "Ваши усилия становятся заметны.",
+      "Вы яснее видите свои возможности.",
+      "Сегодня ваши чувства особенно тонки.",
+      "В жизни намечается новый ритм.",
+      "Вам легче услышать себя."
     ],
     "money": [
-      "Сравните цены с учётом доставки.",
-      "Напомните о платеже, который задерживается.",
-      "Вечером ещё раз обдумайте крупную покупку."
+      "Ещё раз обдумайте покупку, в которой давно сомневаетесь.",
+      "Поищите подписку, которой почти не пользуетесь.",
+      "Спросите, какие расходы не входят в смету.",
+      "Уточните дату задержавшегося платежа.",
+      "Оцените стоимость одного использования привычной вещи.",
+      "Заранее договоритесь, как разделить расходы.",
+      "Отложите крупную покупку до завтра.",
+      "Вспомните самую приятную покупку недели.",
+      "Уточните, сколько останется после вычета расходов.",
+      "Оставьте немного денег на случай внезапного приглашения."
     ],
     "work": [
-      "Подготовьте один вопрос к встрече.",
-      "Покажите черновик пораньше, чтобы было меньше правок.",
-      "Завершите самое трудное до обеда."
+      "Начните встречу с главного вопроса.",
+      "Покажите черновик коллеге.",
+      "Выделите время для самой сложной задачи.",
+      "При передаче дел объясните следующий шаг.",
+      "Ответьте на отложенное сообщение.",
+      "Если сроки совпали, обсудите приоритеты.",
+      "Запишите идею одним предложением.",
+      "Покажите пробный образец и оцените реакцию.",
+      "Поблагодарите коллегу за конкретную помощь.",
+      "Перед уходом выберите первую задачу на завтра."
     ],
     "love": [
-      "Дайте человеку время ответить.",
-      "Вспомните то, что знаете только вы двое.",
-      "Предложите день для встречи на этой неделе."
+      "Вспомните, над чем вы вместе смеялись.",
+      "Предложите прогулку вдвоём на этой неделе.",
+      "Если ответ задержался, спросите, как прошёл день.",
+      "Поблагодарите за маленький знак внимания.",
+      "Расскажите, какие чувства вызвала та фраза.",
+      "Поделитесь любимой песней.",
+      "Спросите, когда удобно поговорить.",
+      "Предложите друг другу по одному месту для встречи.",
+      "Прежде чем давать совет, спросите о чувствах.",
+      "Напишите пару слов тому, по кому скучаете."
+    ],
+    "health": [
+      "Оторвитесь от экрана и посмотрите вдаль.",
+      "Немного прогуляйтесь после обеда.",
+      "Если плечи напряжены, расслабьте их.",
+      "Приглушите свет перед сном.",
+      "Встаньте, если давно сидите.",
+      "Держите воду под рукой и пейте понемногу.",
+      "Уберите телефон на время еды.",
+      "Оставьте перерыв между встречами.",
+      "Устройтесь поудобнее и медленно выдохните.",
+      "Отдохните у солнечного окна."
+    ],
+    "end": [
+      "Спешить не нужно.",
+      "Достаточно одного маленького шага.",
+      "Вы вправе выбрать свой темп.",
+      "Чувство лёгкости — хороший знак.",
+      "Оставьте место для неожиданностей.",
+      "Если сомневаетесь, сделайте паузу.",
+      "Простой вариант может подойти лучше всего.",
+      "Идеальный результат не обязателен.",
+      "Обратите внимание на непривычные ощущения.",
+      "Поберегите силы на завтра."
+    ],
+    "vibe": [
+      "На прогулке ваши шаги совпадают.",
+      "Простая шутка смешит вас обоих.",
+      "Вместе приятно даже молчать.",
+      "Разные вкусы дают темы для разговора.",
+      "Мягкий голос помогает расслабиться.",
+      "За разговором об увлечениях время летит.",
+      "Неожиданное сходство сближает вас.",
+      "Вы умеете выслушать друг друга.",
+      "Искренние слова сокращают расстояние между вами.",
+      "Даже совместные планы радуют вас."
+    ],
+    "timing": [
+      "Поздоровайтесь утром в любимом кафе.",
+      "Примите приглашение на обед с коллегами.",
+      "После работы попросите совета в книжном магазине.",
+      "Днём на выставке обсудите понравившуюся картину.",
+      "Вечером присоединитесь к группе любителей прогулок.",
+      "На утреннем занятии заговорите с соседом.",
+      "На закате попросите друзей познакомить вас с кем-нибудь.",
+      "Загляните на поздний обед в соседнее кафе.",
+      "Во время дневного перерыва напишите старому знакомому.",
+      "После концерта спросите, какая песня понравилась больше всего."
+    ],
+    "mood": [
+      "Тепло",
+      "Любопытство",
+      "Волнение",
+      "Юмор",
+      "Покой",
+      "Искренность",
+      "Лёгкость",
+      "Доверие",
+      "Страсть",
+      "Сочувствие"
+    ],
+    "place": [
+      "Кафе",
+      "Тропа",
+      "Книжный",
+      "Парк",
+      "Галерея",
+      "Мастерская",
+      "Берег",
+      "Рынок",
+      "Концерт",
+      "Переулок"
+    ],
+    "moment": [
+      "Взгляд",
+      "Прогулка",
+      "Улыбка",
+      "Приветствие",
+      "Шутка",
+      "Беседа",
+      "Сюрприз",
+      "Хобби",
+      "Фото",
+      "Планы"
     ],
     "reel": [
-      "Сегодня запомнится небольшой знак внимания.",
-      "Любопытство откроет неожиданный путь.",
-      "Пара искренних слов изменит настроение."
-    ]
+      "Смените маршрут.",
+      "Подарите улыбку.",
+      "Запишите идею.",
+      "Посмотрите на небо.",
+      "Назовите собеседника по имени.",
+      "Выберите любимый цвет.",
+      "Включите любимую песню.",
+      "Переведите дух.",
+      "Загадайте желание.",
+      "Попробуйте новый вкус."
+    ],
+    "closing": {
+      "money": [
+        "Когда сроки платежей ясны, на душе спокойнее.",
+        "Лучший ориентир — ваш бюджет.",
+        "Мелкие суммы со временем складываются.",
+        "Точная цифра поможет снять сомнения.",
+        "Оставьте запас на непредвиденные расходы.",
+        "Прочитайте условия до заключения сделки.",
+        "Подумайте, что облегчит ваш быт.",
+        "В спешке легко упустить часть расходов.",
+        "Необычную сумму стоит перепроверить.",
+        "Сначала отложите деньги на необходимое."
+      ],
+      "work": [
+        "Когда цель ясна, дальше легче.",
+        "Общие ожидания экономят время.",
+        "Короткая проверка избавляет от переделок.",
+        "Сегодня ясность важнее скорости.",
+        "Команде полезно знать даже о небольших успехах.",
+        "Свежий взгляд поможет выйти из тупика.",
+        "На одной задаче легче сосредоточиться.",
+        "Чёткое время окончания работы снижает напряжение.",
+        "По ходу дела можно менять план.",
+        "Необязательно всё брать на себя."
+      ],
+      "love": [
+        "Дайте собеседнику возможность высказаться.",
+        "Чтобы узнать друг друга, нужно время.",
+        "Тёплый тон важнее идеальных слов.",
+        "Заметьте, когда лицо собеседника расслабится.",
+        "Пауза мало говорит о чувствах.",
+        "Искренность заметна даже при заминке.",
+        "Главное, чтобы темп подходил вам обоим.",
+        "Прислушайтесь к коротким вопросам собеседника.",
+        "Пара искренних слов значит многое.",
+        "Умение слушать делает разговор глубже."
+      ],
+      "health": [
+        "Ориентируйтесь на свои ощущения.",
+        "Заметьте, как вы себя чувствуете после этого.",
+        "При усталости важнее всего отдых.",
+        "Короткие паузы облегчают день.",
+        "Если нет сил, сократите планы.",
+        "Минутка отдыха меняет ритм дня.",
+        "Обращайте внимание на сигналы тела.",
+        "Не заставляйте себя менять привычки.",
+        "Найдите комфортный для себя темп.",
+        "Запомните, что помогло вам расслабиться."
+      ]
+    }
   },
   "ja": {
     "locked": "ロック中",
@@ -323,41 +1555,217 @@
     "caution": "注意したい時間帯",
     "add": "広告を見て{n}口目を追加",
     "full": "今日の5口がすべて開きました",
-    "tags": [
-      "穏やか · 思いやり",
-      "ユーモア · 好奇心",
-      "素直 · ときめき"
+    "guide": "今日の気の早見表",
+    "tap": "日付をタップして、その日の流れを見てみましょう。",
+    "more": "今日の詳しい運勢を見る",
+    "healthTitle": "体調と休息",
+    "hint": "出会いのヒント",
+    "legend": [
+      ["松", "新たな一歩"],
+      ["若葉", "柔軟な対応"],
+      ["太陽", "自己表現"],
+      ["ろうそく", "静かな集中"],
+      ["山", "安定感"],
+      ["実り", "地道な積み重ね"],
+      ["剣", "決断力"],
+      ["宝石", "細やかな感性"],
+      ["波", "変化と広がり"],
+      ["露", "直感"]
     ],
-    "vibe": [
-      "黙って歩いていても心地よい二人です。",
-      "ちょっとした冗談で距離が縮まります。",
-      "あなたが素直になると相手も心を開きます。"
-    ],
-    "timing": [
-      "お昼に行きつけのカフェで挨拶してみて。",
-      "仕事帰りの集まりで隣の人に話しかけてみて。",
-      "朝の散歩で懐かしい顔に出会えそうです。"
+    "lead": [
+      "一歩を踏み出しやすい日です。",
+      "小さな変化がなじむ日です。",
+      "自分から動く勇気が湧いてきます。",
+      "細かな違いに気づけそうです。",
+      "落ち着きを取り戻せそうです。",
+      "日頃の積み重ねが光ります。",
+      "選びたいものが見えてきます。",
+      "感覚が研ぎ澄まされる日です。",
+      "新しい流れを感じられそうです。",
+      "自分の本音に気づきやすい日です。"
     ],
     "money": [
-      "送料を含めて価格を比べてみて。",
-      "保留中の入金を確認しましょう。",
-      "大きな買い物は夜にもう一度考えてみて。"
+      "ずっと購入を迷っていた品を見直してみましょう。",
+      "最近使っていない定額サービスを探してみましょう。",
+      "見積もりに含まれない費用も聞いてみましょう。",
+      "保留中の入金日を確認してみましょう。",
+      "よく使う品は一回あたりの費用を計算してみましょう。",
+      "割り勘の方法を先に相談してみましょう。",
+      "大きな買い物は一晩考えてみましょう。",
+      "今週買ってよかったものを思い出してみましょう。",
+      "新しい依頼は手元に残る金額を確かめてみましょう。",
+      "急なお誘いに備えて少し予算を残しましょう。"
     ],
     "work": [
-      "会議の前に質問を一つ用意してみて。",
-      "早めに下書きを共有すると手直しが減ります。",
-      "難しい仕事は午前中に済ませましょう。"
+      "会議で一番気になる点を先に聞いてみましょう。",
+      "下書きを同僚に見せてみましょう。",
+      "難しい作業に集中する時間を確保しましょう。",
+      "引き継ぎでは次の手順も伝えましょう。",
+      "後回しにしていた返事を一通送りましょう。",
+      "予定が重なったら優先順位を相談しましょう。",
+      "ひらめきを一文にまとめてみましょう。",
+      "試作品で反応を見てみましょう。",
+      "同僚の助けに具体的な言葉で感謝を伝えましょう。",
+      "仕事を終える前に明日の最初の作業を決めましょう。"
     ],
     "love": [
-      "返事は急かさずに待ってみて。",
-      "二人だけの思い出を話してみて。",
-      "今週会える日を提案してみて。"
+      "二人で笑った思い出を話してみましょう。",
+      "今週一緒に散歩しようと誘ってみましょう。",
+      "返事が遅くても相手の一日を聞いてみましょう。",
+      "小さな気遣いにお礼を伝えましょう。",
+      "気になった言葉をどう感じたか伝えてみましょう。",
+      "好きな曲を一曲紹介してみましょう。",
+      "連絡しやすい時間を聞いてみましょう。",
+      "次に行きたい場所を一つずつ選んでみましょう。",
+      "助言する前に相手の気持ちを聞いてみましょう。",
+      "会いたい人に短い便りを送りましょう。"
+    ],
+    "health": [
+      "画面から目を離して遠くを眺めましょう。",
+      "昼食後に少し歩いてみましょう。",
+      "肩に力が入っていたらそっと緩めましょう。",
+      "寝る前に照明を落としましょう。",
+      "長く座った後は一度立ち上がりましょう。",
+      "手元に水を置いてこまめに飲みましょう。",
+      "食事中はスマホを置いてみましょう。",
+      "予定の合間に休憩を入れましょう。",
+      "楽な姿勢でゆっくり息を吐きましょう。",
+      "日当たりのよい窓辺で一休みしましょう。"
+    ],
+    "end": [
+      "焦らなくて大丈夫です。",
+      "小さな一歩で十分です。",
+      "人のペースに合わせなくても大丈夫です。",
+      "ほっとする感覚がよい目印です。",
+      "予定に少し余白を残すのがコツです。",
+      "迷ったらひと息ついても大丈夫です。",
+      "シンプルな方法が合いそうです。",
+      "完璧を目指さなくても大丈夫です。",
+      "いつもとの違いがヒントになります。",
+      "明日のために余力を残すと安心です。"
+    ],
+    "vibe": [
+      "歩く速度が自然にそろう二人です。",
+      "何気ない冗談で笑い合えそうです。",
+      "沈黙も心地よく感じます。",
+      "好みの違いから会話が弾みます。",
+      "優しい声に緊張がほぐれます。",
+      "趣味の話で時間を忘れそうです。",
+      "意外な共通点が見つかります。",
+      "お互いの話を最後まで聞ける二人です。",
+      "素直な一言で距離が縮まります。",
+      "一緒に予定を立てるだけで心が弾みます。"
+    ],
+    "timing": [
+      "朝のカフェで挨拶してみましょう。",
+      "同僚のランチの誘いに乗ってみましょう。",
+      "帰り道の書店でおすすめを聞いてみましょう。",
+      "午後の展覧会で好きな絵の話をしてみましょう。",
+      "夕方の散歩会に参加してみましょう。",
+      "朝の教室で隣の人に声をかけてみましょう。",
+      "夕暮れ時に友人の紹介で会ってみましょう。",
+      "遅めのランチに近所の食堂を訪ねてみましょう。",
+      "午後の休憩中に懐かしい人に連絡しましょう。",
+      "夜のライブの後に好きな曲を聞いてみましょう。"
+    ],
+    "mood": [
+      "優しさ",
+      "好奇心",
+      "ときめき",
+      "笑い",
+      "穏やかさ",
+      "素直さ",
+      "余裕",
+      "信頼",
+      "情熱",
+      "共感"
+    ],
+    "place": [
+      "カフェ",
+      "森の道",
+      "書店",
+      "公園",
+      "美術館",
+      "工房",
+      "川辺",
+      "市場",
+      "ライブ会場",
+      "路地"
+    ],
+    "moment": [
+      "視線",
+      "散歩",
+      "笑顔",
+      "挨拶",
+      "冗談",
+      "長話",
+      "贈り物",
+      "共通の趣味",
+      "写真",
+      "約束"
     ],
     "reel": [
-      "今日は小さな気遣いが心に残ります。",
-      "好奇心が思いがけない扉を開きます。",
-      "素直な一言で場の空気が変わります。"
-    ]
+      "違う道を歩いてみましょう。",
+      "先にほほ笑みましょう。",
+      "ひらめきを書き留めましょう。",
+      "空を見上げましょう。",
+      "名前を呼んでみましょう。",
+      "好きな色を着ましょう。",
+      "心に浮かぶ曲を聴きましょう。",
+      "深呼吸しましょう。",
+      "願いを一つ口にしましょう。",
+      "新しい味を試しましょう。"
+    ],
+    "closing": {
+      "money": [
+        "お金が動く日がわかると安心です。",
+        "自分の予算を基準にすると安心です。",
+        "少額でも重なると差が出ます。",
+        "数字にすると不安が和らぎます。",
+        "予定外の出費にも余裕を残すと安心です。",
+        "契約の前に条件をゆっくり読みましょう。",
+        "暮らしに役立つかどうかが目安です。",
+        "急ぐと費用を見落としがちです。",
+        "気になる金額は再確認しても大丈夫です。",
+        "生活に必要な分は確保しておきましょう。"
+      ],
+      "work": [
+        "方向が見えると後が楽になります。",
+        "期待する結果を共有すると時間を節約できます。",
+        "少しの確認で手戻りを防げます。",
+        "今日は速さより伝わりやすさが大切です。",
+        "小さな進展も共有すると喜ばれます。",
+        "行き詰まったら仲間の視点を借りましょう。",
+        "一つに絞ると集中できます。",
+        "終わる時間を決めると気が楽になります。",
+        "途中で方針を変えても大丈夫です。",
+        "一人で抱え込む必要はありません。"
+      ],
+      "love": [
+        "相手が話せる余白も大切です。",
+        "お互いを知るには時間がかかります。",
+        "上手な言葉より温かい口調が心に残ります。",
+        "表情が和らぐ瞬間に注目です。",
+        "沈黙だけで気持ちを決めつけないでください。",
+        "少し不器用でも気持ちは伝わります。",
+        "二人が心地よいペースで十分です。",
+        "相手の小さな質問にヒントがあります。",
+        "短くても素直な言葉が心に届きます。",
+        "耳を傾けるほど会話が深まります。"
+      ],
+      "health": [
+        "心地よい範囲で十分です。",
+        "その後の体の感覚に目を向けましょう。",
+        "疲れたら休息が先です。",
+        "短い休憩を挟むと気が楽になります。",
+        "体が重ければ予定を減らしても大丈夫です。",
+        "ひと息で一日のリズムが変わります。",
+        "体のサインを大切にしましょう。",
+        "無理に習慣にしなくても大丈夫です。",
+        "自分に合うペースが大切です。",
+        "楽に感じたことを覚えておくと役立ちます。"
+      ]
+    }
   },
   "zh": {
     "locked": "尚未解锁",
@@ -368,40 +1776,216 @@
     "caution": "需要留心的时段",
     "add": "看广告添加第{n}注",
     "full": "今天的5注已全部解锁",
-    "tags": [
-      "沉稳 · 体贴",
-      "幽默 · 好奇",
-      "坦率 · 心动"
+    "guide": "每日能量图例",
+    "tap": "轻点日期，看看当天的节奏。",
+    "more": "查看今日详细运势",
+    "healthTitle": "身心状态",
+    "hint": "相遇提示",
+    "legend": [
+      ["松树", "开启新篇"],
+      ["嫩芽", "灵活应变"],
+      ["太阳", "自信表达"],
+      ["烛光", "专心投入"],
+      ["高山", "沉稳坚定"],
+      ["稻田", "耐心耕耘"],
+      ["利剑", "果断选择"],
+      ["宝石", "细致眼光"],
+      ["浪花", "探索变化"],
+      ["晨露", "直觉与共情"]
     ],
-    "vibe": [
-      "两个人安静地散步也很自在。",
-      "一句玩笑就能拉近你们的距离。",
-      "你先说出心里话，对方也更愿意敞开心扉。"
-    ],
-    "timing": [
-      "中午在常去的咖啡店主动打个招呼。",
-      "下班聚会时，和身边的人聊聊。",
-      "早上散步时可能会遇见熟悉的面孔。"
+    "lead": [
+      "今天适合迈出第一步。",
+      "一点小变化会让你感觉不错。",
+      "今天更有主动出击的勇气。",
+      "你更容易发现细微的差别。",
+      "今天能慢慢找回自己的节奏。",
+      "平日的积累开始显出效果。",
+      "心里的选择渐渐清晰。",
+      "今天的感受格外敏锐。",
+      "新的节奏正在形成。",
+      "今天更容易听见自己的心声。"
     ],
     "money": [
-      "比价时记得算上运费。",
-      "问问那笔还没到账的款项。",
-      "大额消费不妨等到晚上再考虑。"
+      "不妨再看看犹豫最久的那件商品。",
+      "查查有没有很少用的自动续费服务。",
+      "接受报价前问清额外费用。",
+      "确认一下迟迟未到账的款项何时能收到。",
+      "常用的东西可以算算每次使用的成本。",
+      "共同消费前先商量好怎么分摊。",
+      "大额消费可以留到明天再决定。",
+      "回想这周哪笔消费最让你满意。",
+      "遇到新邀约先问清扣除成本后能剩多少。",
+      "给临时邀约留一点预算。"
     ],
     "work": [
-      "开会前准备一个问题。",
-      "早点分享初稿，能减少返工。",
-      "上午先完成最棘手的任务。"
+      "开会时先问最关心的问题。",
+      "把初稿先给一位同事看看。",
+      "给最难的任务留一段专注的时间。",
+      "交接时把下一步也说清楚。",
+      "回复一条搁置已久的消息。",
+      "日程冲突时和对方商量先后顺序。",
+      "用一句话记下灵感。",
+      "先做个小样看看反响。",
+      "告诉同事哪件事帮到了你，向对方道谢。",
+      "下班前选好明天要做的第一件事。"
     ],
     "love": [
-      "给对方一点时间回复。",
-      "聊聊只有你们知道的回忆。",
-      "主动提议这周见面的日期。"
+      "聊聊两人一起笑过的往事。",
+      "约对方这周一起散步。",
+      "回复来得晚，不妨先问问对方今天过得怎样。",
+      "为一个贴心的小举动道声谢。",
+      "说说那句话让你有什么感受。",
+      "分享一首喜欢的歌。",
+      "问问对方什么时候方便聊天。",
+      "各自选一个下次想去的地方。",
+      "给建议前先听听对方的感受。",
+      "给想念的人发句问候。"
+    ],
+    "health": [
+      "暂时移开视线，看看远处。",
+      "午饭后轻松走一走。",
+      "肩膀紧绷时试着放松一下。",
+      "睡前把灯光调暗一些。",
+      "久坐后起身活动一下。",
+      "把水放在手边，时不时喝一口。",
+      "吃饭时先放下手机。",
+      "在两项安排之间留点休息时间。",
+      "找个舒服的姿势慢慢呼气。",
+      "在洒满阳光的窗边歇一会儿。"
+    ],
+    "end": [
+      "不用急着看到结果。",
+      "一小步就足够了。",
+      "按自己的节奏来就好。",
+      "感到自在就是个好信号。",
+      "留点余地会更从容。",
+      "拿不准时可以先停一停。",
+      "简单的做法也许更适合你。",
+      "不用事事追求完美。",
+      "留意和平时不一样的感受。",
+      "也给明天留点精力。"
+    ],
+    "vibe": [
+      "两个人走着走着就会步调一致。",
+      "一个小玩笑就能让你们一起笑起来。",
+      "即使沉默也很自在。",
+      "不同的喜好反而让你们更有话聊。",
+      "对方温柔的语气让你放松下来。",
+      "聊起爱好就忘了时间。",
+      "意外的共同点让你们更亲近。",
+      "你们都愿意听对方把话说完。",
+      "一句真心话就能拉近距离。",
+      "一起做计划也会让人心动。"
+    ],
+    "timing": [
+      "早晨在常去的咖啡店打个招呼。",
+      "接受同事的午餐邀请。",
+      "下班后去书店请人推荐一本书。",
+      "下午看展时聊聊喜欢的作品。",
+      "参加傍晚的散步活动。",
+      "早课时和身边的人聊聊。",
+      "傍晚让朋友介绍新伙伴。",
+      "晚点吃午饭时试试街坊小店。",
+      "下午休息时联系一位老朋友。",
+      "晚上演出结束后问问对方最喜欢哪首歌。"
+    ],
+    "mood": [
+      "温柔",
+      "好奇",
+      "心动",
+      "幽默",
+      "平静",
+      "坦率",
+      "从容",
+      "信任",
+      "热情",
+      "共鸣"
+    ],
+    "place": [
+      "咖啡店",
+      "林间小路",
+      "书店",
+      "公园",
+      "美术馆",
+      "工作室",
+      "河边",
+      "集市",
+      "音乐厅",
+      "小巷"
+    ],
+    "moment": [
+      "对视",
+      "散步",
+      "微笑",
+      "问候",
+      "玩笑",
+      "长谈",
+      "惊喜",
+      "共同爱好",
+      "合影",
+      "约定"
     ],
     "reel": [
-      "今天，一点体贴就能让人记很久。",
-      "好奇心会为你打开意想不到的门。",
-      "一句真心话就能改变气氛。"
-    ]
+      "走条新路吧。",
+      "先露出微笑吧。",
+      "记下灵感吧。",
+      "抬头看看天空。",
+      "叫一声熟悉的名字。",
+      "穿上喜欢的颜色。",
+      "听听脑海里的那首歌。",
+      "停下来深呼吸。",
+      "许个小愿望。",
+      "尝尝新口味。"
+    ],
+    "closing": {
+      "money": [
+        "知道钱什么时候进出，心里会更有底。",
+        "自己的预算才是最好的参照。",
+        "小额支出积少成多。",
+        "算清数字，心里就踏实了。",
+        "给意外开销留点余地。",
+        "做决定前别忘了细看条款。",
+        "想想什么对生活真正有帮助。",
+        "太着急容易漏算费用。",
+        "拿不准的金额可以再核实一次。",
+        "先留足生活必需的费用。"
+      ],
+      "work": [
+        "方向清楚了，后面就轻松了。",
+        "先对齐预期能省下不少时间。",
+        "多一次确认就少一次返工。",
+        "今天说清楚比赶进度更重要。",
+        "小进展也值得告诉同伴。",
+        "卡住时可以借助同事的视角。",
+        "一次专心做一件事更容易出成果。",
+        "定个收工时间会轻松些。",
+        "中途调整也没关系。",
+        "不用把所有责任扛在自己身上。"
+      ],
+      "love": [
+        "也给对方留点说心里话的空间。",
+        "了解彼此需要时间。",
+        "温柔的语气比漂亮的话更动人。",
+        "留意对方表情放松的瞬间。",
+        "别凭一时的沉默猜测对方的心意。",
+        "有点笨拙也能传达真心。",
+        "两个人都自在的节奏就好。",
+        "对方随口一问也许藏着线索。",
+        "简短的真心话也很有分量。",
+        "用心听，话题自然会更深入。"
+      ],
+      "health": [
+        "做到自己觉得舒服就好。",
+        "留意之后身体的感受。",
+        "累了就把休息放在前面。",
+        "短暂而规律的休息能让一天轻松些。",
+        "如果格外疲惫，不妨减少一些安排。",
+        "片刻休息也能改变一天的节奏。",
+        "别忽略身体发出的信号。",
+        "不必勉强养成新习惯。",
+        "找到身体喜欢的节奏最重要。",
+        "记住哪些细节让你放松，下次也能用得上。"
+      ]
+    }
   }
 }

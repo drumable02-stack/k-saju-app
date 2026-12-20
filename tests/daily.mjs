@@ -2,8 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { onboarding } from "../src/draft.ts";
-import { initial, chart } from "../src/chart.ts";
-import { dailyPlan, dailyOpen, dateKey } from "../src/daily.ts";
+import { initial, chart, daily, icons } from "../src/chart.ts";
+import {
+  dailyPlan,
+  dayText,
+  dayTags,
+  topics,
+  dailyOpen,
+  dateKey,
+} from "../src/daily.ts";
 import { portraitPair, portraitSeed } from "../src/profile.ts";
 import { gated, localDay, partnerStem } from "../src/features.ts";
 
@@ -57,7 +64,12 @@ test("Local midnight rotates the partner inside the preferred pool while the own
     new Set(Array.from({ length: 6 }, (_, i) => pair(day + i).partner)).size,
     6,
   );
-  const plan = (d) => dailyPlan(portraitSeed(birth, c.rows), d);
+  const plan = (d) =>
+    dailyPlan(
+      portraitSeed(birth, c.rows),
+      d,
+      daily(new Date(2026, 0, 2 + d - day)),
+    );
   assert.deepEqual(plan(day), plan(day));
   assert.notEqual(plan(day).phase, plan(day + 1).phase);
 });
@@ -77,12 +89,58 @@ test("Love ignores legacy permanent unlocks, closes at midnight and requires its
   assert.equal(dailyOpen(p.daily, "love", 101), false);
   assert.equal(dailyOpen(p.daily, "insight", 101), false);
 });
-test("All nine daily translations have complete tips and numbered ad prompts", () => {
-  const copy = JSON.parse(readFileSync("src/dailyCopy.json", "utf8"));
-  assert.equal(Object.keys(copy).length, 9);
-  for (const t of Object.values(copy)) {
+const messages = JSON.parse(readFileSync("src/dailyCopy.json", "utf8"));
+test("Every calendar icon has a localized name and meaning, with complete daily pools", () => {
+  assert.deepEqual(Object.keys(messages).sort(), [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ja",
+    "ko",
+    "pt",
+    "ru",
+    "zh",
+  ]);
+  assert.equal(new Set(icons).size, 10);
+  for (const [lang, t] of Object.entries(messages)) {
     assert.ok(t.add.includes("{n}"));
-    for (const k of ["money", "work", "love", "vibe", "reel", "timing", "tags"])
-      assert.equal(new Set(t[k]).size, 3);
+    assert.equal(t.legend.length, icons.length);
+    icons.forEach((icon, i) => {
+      const [name, meaning] = t.legend[i];
+      assert.ok(name.trim() && meaning.trim(), lang + icon);
+    });
+    for (const key of ["lead", ...topics, "end", "mood", "place", "moment"]) {
+      assert.equal(t[key].length, 10);
+      assert.equal(
+        new Set(t[key].map((s) => s.trim()).filter(Boolean)).size,
+        10,
+        lang + key,
+      );
+    }
+  }
+});
+test("Actual day stems yield reproducible, unique readings over 365 days and the full 1000-day cycle", () => {
+  const hash = portraitSeed(birth, chart(birth).rows);
+  const plans = Array.from({ length: 1000 }, (_, i) => {
+    const date = new Date(2027, 10, 16 + i, 12);
+    const args = [hash, localDay(date), daily(date)];
+    const plan = dailyPlan(...args);
+    assert.deepEqual(plan, dailyPlan(...args));
+    return plan;
+  });
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const topic of [...topics, "tags"]) {
+      const lines = plans.map((p) =>
+        topic === "tags" ? dayTags(t, p) : dayText(t, lang, p, topic),
+      );
+      assert.equal(new Set(lines.slice(0, 365)).size, 365, lang + " " + topic);
+      assert.equal(new Set(lines).size, 1000, lang + " " + topic);
+      if (topic !== "tags")
+        assert.ok(
+          lines.every((line) => line.split(/[.!?。！？]/u).length === 4),
+          lang + " " + topic,
+        );
+    }
   }
 });

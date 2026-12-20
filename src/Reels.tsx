@@ -1,3 +1,4 @@
+import { dayText } from "./daily";
 import { dailyCopy, planFor } from "./DayCards";
 import { ClipPreview } from "./ClipPreview";
 import { menuCopy } from "./Options";
@@ -108,7 +109,7 @@ export function Reels({
           intro: ui[37]
             .replace("{type}", type)
             .replace("{name}", () => displayName(p)),
-          trait: plan.date + " · " + today.reel[plan.phase],
+          trait: plan.date + " · " + dayText(today, lang, plan, "reel"),
           title: titles[choice],
           dna: ui[0],
           points,

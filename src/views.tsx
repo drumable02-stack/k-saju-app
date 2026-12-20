@@ -1,4 +1,5 @@
-import { DeepDay, LoveLock, LoveReading } from "./DayCards";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { dailyCopy, DeepDay, LoveLock, LoveReading } from "./DayCards";
 import { dailyOpen, type DailyAccess } from "./daily";
 import { localDay, menuIds, matchScore } from "./features";
 import type { Draws } from "./lottery";
@@ -18,9 +19,9 @@ import { balance, chemistry, compare, report } from "./insight";
 import { library } from "./library";
 import { appName } from "./words";
 import { useRef, useState } from "react";
-import { Image, View, Text, Pressable } from "react-native";
+import { Modal, ScrollView, Image, View, Text, Pressable } from "react-native";
 import { chart, icons, daily, yearStem, type Birth } from "./chart";
-import { Card, Row, Btn, Label, Form, ink, notice } from "./ui";
+import { Card, Row, Btn, Label, Form, champagne, ink, notice } from "./ui";
 import { png } from "./services";
 export type Profile = Birth & {
   open: number[];
@@ -52,6 +53,13 @@ const animals = [
 export function Today({ unlock, ...ctx }: Props & { unlock: () => void }) {
   const { p, w, r, now, lang } = ctx;
   const [offset, set] = useState(0);
+  const [selected, pick] = useState<Date>();
+  const [sheet, show] = useState<"summary" | "deep">();
+  const insets = useSafeAreaInsets();
+  const copy = dailyCopy(lang);
+  const selectedDay = localDay(selected ?? now);
+  const selectedStem = daily(selected ?? now);
+  const close = () => show(undefined);
   const month = new Date(now.getFullYear(), now.getMonth() + offset, 1);
   const id = chart(p).id,
     day = daily(now);
@@ -80,7 +88,14 @@ export function Today({ unlock, ...ctx }: Props & { unlock: () => void }) {
         </Label>
       </View>
       <DeepDay ctx={ctx} unlock={unlock} />
-      <Card>
+      <View
+        style={{
+          gap: 9,
+          borderBottomWidth: 1,
+          borderBottomColor: "#232734",
+          paddingBottom: 13,
+        }}
+      >
         <Row>
           <Btn title="‹" on={() => set(offset - 1)} />
           <Label bold size={18}>
@@ -88,6 +103,9 @@ export function Today({ unlock, ...ctx }: Props & { unlock: () => void }) {
           </Label>
           <Btn title="›" on={() => set(offset + 1)} />
         </Row>
+        <Label color="#A6AEBF" size={14}>
+          {copy.tap}
+        </Label>
         <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
           {Array.from({ length: 7 }, (_, i) => (
             <Text
@@ -111,30 +129,44 @@ export function Today({ unlock, ...ctx }: Props & { unlock: () => void }) {
               const n = i - month.getDay() + 1,
                 d = new Date(month.getFullYear(), month.getMonth(), n),
                 x = daily(d);
+              if (n < 1) return <View key={i} style={{ width: "14.28%" }} />;
+              const active = localDay(d) === selectedDay;
               return (
-                <View
+                <Pressable
                   key={i}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={
+                    fmt(d, { month: "long", day: "numeric" }) +
+                    " · " +
+                    copy.legend[x][0]
+                  }
+                  onPress={() => {
+                    pick(d);
+                    show("summary");
+                  }}
                   style={{
                     width: "14.28%",
                     alignItems: "center",
                     borderRadius: 12,
-                    paddingVertical: 7,
-                    backgroundColor:
-                      n > 0 && energy(x) === 4 ? "#234743" : "transparent",
+                    paddingVertical: 2,
+                    borderWidth: 1,
+                    borderColor: active ? champagne : "transparent",
+                    backgroundColor: active
+                      ? "#372F24"
+                      : energy(x) === 4
+                        ? "#234743"
+                        : "transparent",
                   }}
                 >
-                  {n > 0 && (
-                    <>
-                      <Label
-                        bold={offset === 0 && n === now.getDate()}
-                        color={colors[x >> 1]}
-                      >
-                        {n}
-                      </Label>
-                      <Label size={15}>{icons[x]}</Label>
-                    </>
-                  )}
-                </View>
+                  <Label
+                    bold={active || (offset === 0 && n === now.getDate())}
+                    color={active ? ink : colors[x >> 1]}
+                  >
+                    {n}
+                  </Label>
+                  <Label size={15}>{icons[x]}</Label>
+                </Pressable>
               );
             },
           )}
@@ -142,7 +174,102 @@ export function Today({ unlock, ...ctx }: Props & { unlock: () => void }) {
         <Label color="#67DBB1">
           ▣ {w[35]} · {w[36 + (((id >> 1) + 4) % 5)]}
         </Label>
+      </View>
+      <Card>
+        <Label bold size={19}>
+          {copy.guide}
+        </Label>
+        <View style={{ flexDirection: "row", flexWrap: "wrap", rowGap: 7 }}>
+          {copy.legend.map(([name, meaning], i) => (
+            <View
+              key={name}
+              style={{
+                width: "50%",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 9,
+                paddingRight: 5,
+              }}
+            >
+              <Label size={21}>{icons[i]}</Label>
+              <View style={{ flex: 1 }}>
+                <Label bold size={15}>
+                  {name}
+                </Label>
+                <Label size={13} color="#A6AEBF">
+                  {meaning}
+                </Label>
+              </View>
+            </View>
+          ))}
+        </View>
       </Card>
+      <Modal
+        visible={!!sheet}
+        transparent
+        animationType="slide"
+        onRequestClose={close}
+      >
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "#0009",
+            justifyContent: "flex-end",
+          }}
+        >
+          <Pressable
+            style={{ flex: 1 }}
+            onPress={close}
+            accessibilityLabel={w[57]}
+          />
+          <View
+            style={{
+              maxHeight: "88%",
+              backgroundColor: "#151821",
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+              padding: 22,
+              gap: 14,
+              paddingBottom: Math.max(insets.bottom, 16) + 16,
+            }}
+          >
+            <ScrollView contentContainerStyle={{ gap: 14 }}>
+              {sheet === "summary" ? (
+                <>
+                  <Label color={champagne}>
+                    {fmt(selected ?? now, {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                      weekday: "long",
+                    })}
+                  </Label>
+                  <Label bold size={24}>
+                    {icons[selectedStem]} {copy.legend[selectedStem][0]}
+                  </Label>
+                  <Label>
+                    {copy.legend[selectedStem][1]} ·{" "}
+                    {r[10 + energy(selectedStem)]}
+                  </Label>
+                  <Btn active title={copy.more} on={() => show("deep")} />
+                </>
+              ) : sheet === "deep" ? (
+                <>
+                  <Label color={champagne}>
+                    {fmt(now, {
+                      month: "long",
+                      day: "numeric",
+                      weekday: "long",
+                    })}
+                  </Label>
+                  <DeepDay ctx={ctx} unlock={unlock} />
+                </>
+              ) : null}
+            </ScrollView>
+            <Btn title={w[57]} on={close} />
+          </View>
+        </View>
+      </Modal>
     </>
   );
 }
