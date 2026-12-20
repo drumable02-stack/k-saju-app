@@ -129,22 +129,26 @@ test("출생 연도로 연령대 경계를 판정해요", () => {
   ])
     assert.equal(portraitAge(2026 - age, 2026), group);
 });
-test("연령대별 오행과 성별 순서에 맞는 WebP 50장을 사용해요", () => {
+test("연령대별 오행과 성별 순서에 맞는 WebP 300장을 사용해요", () => {
   const manifest = readFileSync("src/portraits.ts", "utf8");
   const paths = [...manifest.matchAll(/require\("\.\.\/(.*?)"\)/g)].map(
     (m) => m[1],
   );
   let bytes = 0;
+  const unique = new Set();
   for (const age of "tymse")
     for (const element of ["wood", "fire", "earth", "metal", "water"])
-      for (const gender of "fm") {
-        const path = `assets/characters-v2/el-${element}-${gender}-${age}.webp`;
-        assert.equal(paths.shift(), path);
-        assert.equal(readFileSync(path).toString("ascii", 8, 12), "WEBP");
-        bytes += statSync(path).size;
-      }
+      for (const gender of "fm")
+        for (const suffix of ["", "-v2", "-v3", "-v4", "-v5", "-v6"]) {
+          const path = `assets/characters-v2/el-${element}-${gender}-${age}${suffix}.webp`;
+          assert.equal(paths.shift(), path);
+          assert.equal(readFileSync(path).toString("ascii", 8, 12), "WEBP");
+          unique.add(path);
+          bytes += statSync(path).size;
+        }
   assert.deepEqual(paths, ["assets/optimized/sage-reel-bg.webp"]);
-  assert.ok(bytes < 3.5 * 1024 * 1024);
+  assert.equal(unique.size, 300);
+  assert.ok(bytes < 21 * 1024 * 1024);
 });
 test("보완 일간은 본인과 다른 기운, 궁합 모드별 가중치와 월별 흐름", () => {
   for (let id = 0; id < 10; id++) {

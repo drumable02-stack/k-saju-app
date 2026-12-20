@@ -4,19 +4,22 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import {
   portraitIndex,
+  portraitSeed,
+  portraitPair,
   updateProfile,
   lastDay,
   locationFor,
 } from "../src/profile.ts";
-import { initial } from "../src/chart.ts";
+import { chart, initial } from "../src/chart.ts";
 import { detectLanguage, appName, languages, words } from "../src/words.ts";
 
-test("50개 사진의 실제 연령대 키와 남녀 인덱스가 두 일간 모두에 맞아요", () => {
-  const source = readFileSync("src/portraits.ts", "utf8");
-  const portraits = runInNewContext(
-    source.replaceAll("export const", "const") + "\nportraits",
-    { require: (path) => path },
-  );
+const source = readFileSync("src/portraits.ts", "utf8");
+const { portraits, portraitVariants } = runInNewContext(
+  source.replaceAll("export const", "const") +
+    "\n({portraits,portraitVariants})",
+  { require: (path) => path },
+);
+test("기존 50개 기본 사진 호출과 신규 변주 300장의 오행·성별·연령대가 일치해요", () => {
   for (const age of "tymse")
     for (const male of [true, false])
       for (let id = 0; id < 10; id++) {
@@ -24,6 +27,13 @@ test("50개 사진의 실제 연령대 키와 남녀 인덱스가 두 일간 모
         const name = ["wood", "fire", "earth", "metal", "water"][
           Math.floor(id / 2)
         ];
+        const variants = portraitVariants[age][axis][sex];
+        assert.equal(variants.length, 6);
+        for (let v = 0; v < 6; v++)
+          assert.equal(
+            variants[v],
+            `../assets/characters-v2/el-${name}-${male ? "m" : "f"}-${age}${v ? "-v" + (v + 1) : ""}.webp`,
+          );
         assert.equal(
           portraits[age][axis][sex],
           `../assets/characters-v2/el-${name}-${male ? "m" : "f"}-${age}.webp`,
@@ -105,6 +115,82 @@ test("모든 지원 언어에 오행별 제목과 설명이 있어요", async ()
     for (const [title, subtitle] of rows) {
       assert.ok(title.trim() && subtitle.trim());
       assert.doesNotMatch(title + subtitle, /[·|\n]/);
+    }
+  }
+});
+
+const birth = {
+  ...initial,
+  date: "1989-01-13",
+  time: "00:00",
+  name: "민준",
+  male: true,
+};
+const { rows } = chart(birth);
+test("프로필 해시는 이름 표기와 시간 모름을 정규화하고 생년월일시·달력·연주·일주를 반영해요", () => {
+  const seed = portraitSeed(birth, rows);
+  assert.equal(seed, 3579093480);
+  assert.equal(
+    portraitSeed({ ...birth, name: " 민준 ".normalize("NFD") }, rows),
+    seed,
+  );
+  const unknown = { ...birth, unknown: true };
+  assert.equal(
+    portraitSeed(unknown, rows),
+    portraitSeed({ ...unknown, time: "19:53" }, rows),
+  );
+  for (const patch of [
+    { name: "지우" },
+    { date: "1988-01-13" },
+    { date: "1989-02-13" },
+    { date: "1989-01-14" },
+    { time: "00:01" },
+    { time: "01:00" },
+    { unknown: true },
+    { lunar: true },
+  ]) {
+    assert.notEqual(portraitSeed({ ...birth, ...patch }, rows), seed);
+  }
+  assert.notEqual(
+    portraitSeed({ ...birth, lunar: true }, rows),
+    portraitSeed({ ...birth, lunar: true, leap: true }, rows),
+  );
+  for (const index of [0, 2])
+    for (const key of ["id", "branch"]) {
+      const changed = rows.map((row, i) =>
+        i === index ? { ...row, [key]: row[key] + 1 } : row,
+      );
+      assert.notEqual(portraitSeed(birth, changed), seed);
+    }
+});
+test("동일한 생년월일시와 성별인 6000개 프로필에서 두 사람 모두 6가지로 고르게 분산돼요", () => {
+  const own = Array(6).fill(0),
+    other = Array(6).fill(0);
+  const group = portraitVariants.m;
+  for (let i = 0; i < 6000; i++) {
+    const p = { ...birth, name: "민준" + i };
+    const pair = portraitPair(p, rows, "m", 0, false, group);
+    assert.deepEqual(portraitPair({ ...p }, rows, "m", 0, false, group), pair);
+    const a = group[4][1].indexOf(pair.portrait),
+      b = group[0][0].indexOf(pair.partner);
+    assert.ok(a >= 0 && b >= 0);
+    own[a]++;
+    other[b]++;
+  }
+  for (const count of [...own, ...other])
+    assert.ok(count >= 900 && count <= 1100, count);
+});
+test("투샷은 같은 연령대를 쓰고 상대 설정이 바뀌어도 내 사진은 유지되며 같은 사진은 피합니다", () => {
+  for (const age of "tymse") {
+    const group = portraitVariants[age];
+    for (let i = 0; i < 100; i++) {
+      const p = { ...birth, name: "Alex" + i };
+      const a = portraitPair(p, rows, age, 0, false, group);
+      const b = portraitPair(p, rows, age, 8, true, group);
+      assert.ok(group[0][0].includes(a.partner));
+      assert.ok(group[4][1].includes(b.partner));
+      assert.equal(a.portrait, b.portrait);
+      assert.notEqual(b.portrait, b.partner);
     }
   }
 });

@@ -57,3 +57,57 @@ export function updateProfile<
 export function portraitIndex(stem: number, male: boolean) {
   return [stem >> 1, male ? 1 : 0] as const;
 }
+
+// FNV-1a over UTF-16 code units, with a final mix to spread similar names
+// and adjacent birth times across the six slots. Never persist the seed.
+function mix(value: string) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++)
+    h = Math.imul(h ^ value.charCodeAt(i), 0x01000193);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+type Pillar = { id: number; branch: number };
+export function portraitSeed(p: Birth, rows: Pillar[]) {
+  const [year, , day] = rows;
+  return mix(
+    JSON.stringify([
+      p.date,
+      p.unknown ? null : p.time,
+      p.lunar,
+      p.lunar && p.leap,
+      day.id,
+      day.branch,
+      year.id,
+      year.branch,
+      p.name.trim().normalize("NFC"),
+    ]),
+  );
+}
+
+export function portraitPair<T>(
+  p: Birth,
+  rows: Pillar[],
+  age: string,
+  mate: number,
+  pairMale: boolean,
+  group: T[][][],
+) {
+  const seed = portraitSeed(p, rows);
+  const [axis, sex] = portraitIndex(rows[2].id, p.male);
+  const [other, partnerSex] = portraitIndex(mate, pairMale);
+  const own = group[axis][sex],
+    matches = group[other][partnerSex];
+  const portrait = own[seed % own.length];
+  const index =
+    mix(JSON.stringify(["partner", seed, age, axis, other, partnerSex])) %
+    matches.length;
+  // partnerStem normally selects a different element. Guard against same-group pairs too.
+  const partner =
+    matches[index] === portrait
+      ? matches[(index + 1) % matches.length]
+      : matches[index];
+  return { portrait, partner };
+}

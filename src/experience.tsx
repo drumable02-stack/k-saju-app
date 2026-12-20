@@ -3,7 +3,7 @@ import type { Photo } from "./localPhoto";
 import { Glow, serif } from "./Artwork";
 import { profiles } from "./editorial";
 import { useState, useEffect, useRef } from "react";
-import { portraitIndex } from "./profile";
+import { portraitPair } from "./profile";
 import {
   Text,
   useWindowDimensions,
@@ -15,7 +15,7 @@ import {
   Platform,
 } from "react-native";
 import { Btn, Card, Label, Row, champagne, ink, notice } from "./ui";
-import { portraits } from "./portraits";
+import { portraitVariants } from "./portraits";
 import type { Profile } from "./views";
 import { chart, months, daily, stem } from "./chart";
 import { balance } from "./insight";
@@ -54,10 +54,16 @@ export function vocabulary(lang: string) {
 export function visual(props: Context) {
   const { p, lang, pairMale } = props,
     c = chart(p),
-    group = portraits[portraitAge(Number(p.date.slice(0, 4)))],
+    age = portraitAge(Number(p.date.slice(0, 4)), props.now.getFullYear()),
     mate = partnerStem(c.id, c.counts);
-  const [selfAxis, sex] = portraitIndex(c.id, p.male),
-    [otherAxis, partnerSex] = portraitIndex(mate, pairMale);
+  const { portrait, partner } = portraitPair(
+    p,
+    c.rows,
+    age,
+    mate,
+    pairMale,
+    portraitVariants[age],
+  );
   const [strong, weak] = balance(c.counts);
   return {
     ...vocabulary(lang),
@@ -65,8 +71,8 @@ export function visual(props: Context) {
     mate,
     strong: strong[0],
     weak: weak[0],
-    portrait: group[selfAxis][sex],
-    partner: group[otherAxis][partnerSex],
+    portrait,
+    partner,
   };
 }
 export function Bars({
