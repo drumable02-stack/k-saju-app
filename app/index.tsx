@@ -1,3 +1,8 @@
+import {
+  recoverPhoto,
+  pendingKey,
+  type Destination,
+} from "../src/photoRecovery";
 import { onboarding, type Draft } from "../src/draft";
 import { Settings, Lucky, menuCopy, dashboardCopy } from "../src/Options";
 import { dailyOpen, dateKey, type DailyAccess } from "../src/daily";
@@ -7,6 +12,7 @@ import { defaultGame, gameCount, type Game, nextDraw } from "../src/lottery";
 import { Face, faceUnlock } from "../src/Face";
 import { PhotoControls } from "../src/Photo";
 import {
+  faceCopy,
   pendingPhoto,
   usePhoto,
   deletePhoto,
@@ -20,7 +26,7 @@ import {
   invitation,
   type Visit,
 } from "../src/features";
-import { Friend, Community } from "../src/experience";
+import { Friend } from "../src/experience";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -71,23 +77,60 @@ export default function App() {
   const draftCleared = useRef(false);
   const watching = useRef(false);
   const [deleting, remove] = useState("");
+  const started = useRef(false);
   useEffect(() => {
-    AsyncStorage.getItem(storage)
-      .then(async (raw) => {
-        const saved = raw ? JSON.parse(raw) : undefined;
-        if (!saved?.profiles?.length) {
-          restoreBirth(await onboardingDraft.restore().catch(() => undefined));
-          const photo = await pendingPhoto().catch(() => undefined);
-          if (photo) setDraft(photo);
-        }
-        if (raw) {
-          delete saved.language;
-          delete saved.details;
-          set({ ...defaults, ...saved, ...reminderState(saved) });
-        }
-        load(true);
-      })
-      .catch(() => notice("Storage unavailable"));
+    if (!started.current) {
+      started.current = true;
+      AsyncStorage.getItem(storage)
+        .then(async (raw) => {
+          const saved = raw ? JSON.parse(raw) : undefined;
+          if (!saved?.profiles?.length) {
+            restoreBirth(
+              await onboardingDraft.restore().catch(() => undefined),
+            );
+          }
+          try {
+            const pending = await pendingPhoto();
+            if (pending) {
+              const restored = await recoverPhoto(
+                pending,
+                saved?.profiles ?? [],
+                saved?.current ?? "",
+                (key, value) => AsyncStorage.setItem(key, value),
+              );
+              if (restored?.tab !== undefined) {
+                saved.current = restored.key;
+                go(restored.tab);
+                if (restored.edit)
+                  change(
+                    saved.profiles.find((p: Profile) => p.key === restored.key),
+                  );
+              } else if (restored?.draft) {
+                setDraft(restored.draft);
+                add(restored.adding);
+              }
+            }
+          } catch {
+            notice(
+              faceCopy(
+                detectLanguage(
+                  getLocales().map((locale) => locale.languageTag),
+                ),
+              ).ui[40],
+            );
+          } finally {
+            if (Platform.OS === "android")
+              await AsyncStorage.removeItem(pendingKey).catch(() => undefined);
+          }
+          if (raw) {
+            delete saved.language;
+            delete saved.details;
+            set({ ...defaults, ...saved, ...reminderState(saved) });
+          }
+          load(true);
+        })
+        .catch(() => notice("Storage unavailable"));
+    }
     const update = () => {
       if (AppState.currentState === "active" || Platform.OS === "web")
         date(new Date());
@@ -118,7 +161,11 @@ export default function App() {
   const { photo, store } = usePhoto(editing?.key ?? p?.key ?? "", () =>
     notice(w[33]),
   );
-  const controls = { lang, photo, setPhoto: (v?: Photo) => void store(v) };
+  const target: Destination = {
+    kind: editing ? "edit" : tab === 4 ? "face" : "mine",
+    key: editing?.key ?? p?.key ?? "",
+  };
+  const controls = { lang, photo, target, setPhoto: (v?: Photo) => store(v) };
   const { tabs } = menuCopy(lang);
   const region =
     Platform.OS === "web"
@@ -353,6 +400,7 @@ export default function App() {
                     <PhotoControls
                       lang={lang}
                       photo={draft}
+                      target={{ kind: p ? "add" : "onboarding" }}
                       setPhoto={setDraft}
                       skip={skip}
                     />
@@ -489,10 +537,6 @@ export default function App() {
                       offer(false);
                       if (yes) void schedule(defaultTime);
                     }}
-                  />
-                  <Community
-                    ctx={props}
-                    vote={(vote) => save({ visit: { ...visit, vote } })}
                   />
                 </>
               ) : tab === 1 ? (

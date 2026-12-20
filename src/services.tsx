@@ -1,3 +1,4 @@
+import { dailyTrigger } from "./notificationTrigger";
 import { useState, useEffect } from "react";
 
 import type { RefObject } from "react";
@@ -74,16 +75,14 @@ export async function remind(time: string, title: string, body: string) {
     !(await Notifications.requestPermissionsAsync()).granted
   )
     throw Error();
-  const [hour, minute] = time.split(":").map(Number);
+
   await Notifications.scheduleNotificationAsync({
     identifier: "daily",
     content: { title, body },
-    trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DAILY,
-      hour,
-      minute,
-      channelId: "daily",
-    },
+    trigger: dailyTrigger(
+      Notifications.SchedulableTriggerInputTypes.DAILY,
+      time,
+    ),
   });
 }
 export async function png(

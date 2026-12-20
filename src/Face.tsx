@@ -49,7 +49,11 @@ export function Face({
     t = copy.ui;
   const photo = controls.photo?.enabled ? controls.photo : undefined;
   const [lines, toggle] = useState(false);
-  const [analysis, finish] = useState<{ uri: string; result?: Result }>();
+  const [analysis, finish] = useState<{
+    uri: string;
+    result?: Result;
+    code?: keyof typeof copy.camera.errors;
+  }>();
   const card = useRef<View>(null);
   const uri = photo?.uri;
   useEffect(() => {
@@ -62,13 +66,19 @@ export function Face({
       .then((result) => {
         if (active) finish({ uri, result });
       })
-      .catch(() => {
-        if (active) finish({ uri });
+      .catch((error) => {
+        const code = Object.prototype.hasOwnProperty.call(
+          copy.camera.errors,
+          error?.code,
+        )
+          ? error.code
+          : "ERROR";
+        if (active) finish({ uri, code });
       });
     return () => {
       active = false;
     };
-  }, [uri]);
+  }, [uri, copy]);
   const measured = uri && analysis?.uri === uri ? analysis : undefined;
   const data = preview ? demo : measured?.result;
   const failed = !!measured && !data;
@@ -108,10 +118,12 @@ export function Face({
             }}
           >
             <Label bold size={21} color={failed ? "#FFD294" : ink}>
-              {failed ? copy.guide.retry : copy.guide.title}
+              {failed ? copy.camera.retry : copy.guide.title}
             </Label>
             {failed ? (
-              <Label color={ink}>{t[10]}</Label>
+              <Label color={ink}>
+                {copy.camera.errors[measured?.code ?? "ERROR"]}
+              </Label>
             ) : (
               <>
                 {copy.guide.tips.map((tip, i) => (
@@ -296,7 +308,15 @@ export function Face({
       ) : !uri || failed ? null : !detector ? (
         <Label>{t[11]}</Label>
       ) : (
-        <ActivityIndicator color={ink} />
+        <View
+          accessibilityLiveRegion="polite"
+          style={{ alignItems: "center", gap: 14, paddingVertical: 32 }}
+        >
+          <ActivityIndicator color={champagne} size="large" />
+          <Label bold color={ink}>
+            {copy.camera.analyzing}
+          </Label>
+        </View>
       )}
       {!!uri && !failed && <PhotoControls {...controls} />}
     </>

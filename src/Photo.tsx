@@ -1,18 +1,29 @@
+import { Camera } from "expo-camera";
+import { GuidedCamera } from "./GuidedCamera";
+import type { Destination } from "./photoRecovery";
 import { useId, useState } from "react";
-import { View, Image, ActivityIndicator, StyleSheet } from "react-native";
+import {
+  Platform,
+  View,
+  Image,
+  ActivityIndicator,
+  StyleSheet,
+} from "react-native";
 import Svg, { Defs, Rect, Stop, RadialGradient, Line } from "react-native-svg";
 import { Btn, Label, notice, champagne } from "./ui";
-import { choosePhoto, faceCopy, type Photo } from "./localPhoto";
+import { acquirePhoto, faceCopy, type Photo } from "./localPhoto";
 import type { Result } from "./geometry";
 
 export type PhotoProps = {
   lang: string;
+  target: Destination;
   photo?: Photo;
   setPhoto: (v?: Photo) => void;
   skip?: () => void;
 };
 export function PhotoControls({
   lang,
+  target,
   photo,
   setPhoto,
   skip,
@@ -21,12 +32,20 @@ export function PhotoControls({
   const [collapsed, collapse] = useState(false);
   const [pending, wait] = useState(false);
   const { ui: t } = faceCopy(lang);
-  async function choose(camera: boolean) {
+  const [open, show] = useState(false);
+  async function choose(camera: boolean, uri?: string) {
     if (pending) return;
     wait(true);
+    show(false);
     try {
-      const next = await choosePhoto(camera);
-      if (next) setPhoto(next);
+      if (camera && Platform.OS !== "web") {
+        const permission = await Camera.requestCameraPermissionsAsync();
+        if (permission.granted) {
+          show(true);
+          return;
+        }
+      }
+      await acquirePhoto(target, setPhoto, uri);
     } catch {
       notice(t[40]);
     } finally {
@@ -37,6 +56,14 @@ export function PhotoControls({
     return <Btn title={t[1]} on={() => collapse(false)} />;
   return (
     <View style={{ gap: 12 }}>
+      {open && (
+        <GuidedCamera
+          lang={lang}
+          close={() => show(false)}
+          album={() => choose(false)}
+          captured={(uri) => choose(false, uri)}
+        />
+      )}
       {!compact && (
         <>
           <Label bold>{t[1]}</Label>
