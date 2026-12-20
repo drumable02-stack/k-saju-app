@@ -1,11 +1,19 @@
+import { Settings, Lucky, menuCopy } from "../src/Options";
+import { nextDraw } from "../src/lottery";
 import { Face, faceUnlock } from "../src/Face";
 import { PhotoControls } from "../src/Photo";
-import { faceCopy, usePhoto, deletePhoto, type Photo } from "../src/localPhoto";
+import { usePhoto, deletePhoto, type Photo } from "../src/localPhoto";
 import { LineIcon, serif } from "../src/Artwork";
-import { attend, localDay, invitation, type Visit } from "../src/features";
+import {
+  gated,
+  attend,
+  localDay,
+  invitation,
+  type Visit,
+} from "../src/features";
 import { Friend, Community, vocabulary } from "../src/experience";
-import { Link, useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useRef, useEffect, useState } from "react";
 import {
   AppState,
   Platform,
@@ -23,7 +31,6 @@ import {
   detectLanguage,
   appName,
   languages,
-  names,
   words,
   readings,
 } from "../src/words";
@@ -34,7 +41,6 @@ import {
   Label,
   Row,
   Btn,
-  Advanced,
   Gender,
   Picker,
   Toggle,
@@ -46,8 +52,7 @@ import { Today, Mine, Match, type Profile } from "../src/views";
 const defaults = {
   profiles: [] as Profile[],
   current: "",
-  details: false,
-  language: "",
+
   alarm: "",
   pairMale: false,
   visit: undefined as Visit | undefined,
@@ -62,12 +67,15 @@ export default function App() {
   const [now, date] = useState(new Date());
   const [time, edit] = useState("08:00");
   const [busy, wait] = useState(false);
+  const watching = useRef(false);
   const [deleting, remove] = useState("");
   useEffect(() => {
     AsyncStorage.getItem(storage)
       .then((raw) => {
         if (raw) {
           const saved = JSON.parse(raw);
+          delete saved.language;
+          delete saved.details;
           set({ ...defaults, ...saved });
           edit(saved.alarm || "08:00");
         }
@@ -86,9 +94,7 @@ export default function App() {
     Platform.OS === "web" && typeof navigator !== "undefined"
       ? [...(navigator.languages || []), navigator.language].filter(Boolean)
       : getLocales().map((locale) => locale.languageTag);
-  const l = languages.indexOf(
-      detectLanguage(data.language ? [data.language] : tags),
-    ),
+  const l = languages.indexOf(detectLanguage(tags)),
     w = words[l],
     lang = languages[l];
   useEffect(() => {
@@ -104,7 +110,14 @@ export default function App() {
     notice(w[33]),
   );
   const controls = { lang, photo, setPhoto: (v?: Photo) => void store(v) };
-  const ft = faceCopy(lang).ui;
+  const { tabs } = menuCopy(lang);
+  const region =
+    Platform.OS === "web"
+      ? tags[0]
+          ?.split("-")
+          .slice(1)
+          .find((x) => x.length === 2)
+      : (getLocales()[0]?.regionCode ?? undefined);
   const router = useRouter();
   const query = useLocalSearchParams();
   const friend = invitation(query.friend, query.stem);
@@ -129,17 +142,18 @@ export default function App() {
     lang,
     now,
     r: readings[l],
-    details: data.details,
   };
-  const toggle = () => save({ details: !data.details });
+
   async function watch(done: () => void) {
-    if (busy) return;
+    if (busy || watching.current) return;
+    watching.current = true;
     wait(true);
     try {
-      if (await reward()) done();
+      await gated(reward, async () => done());
     } catch {
       notice(w[33]);
     } finally {
+      watching.current = false;
       wait(false);
     }
   }
@@ -164,41 +178,10 @@ export default function App() {
     } catch {
       notice(w[33]);
     } finally {
+      watching.current = false;
       wait(false);
     }
   }
-  const [chooseLanguage, showLanguages] = useState(false);
-  const language = (
-    <Card>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => showLanguages(!chooseLanguage)}
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <Label bold>{w[18]}</Label>
-        <Label color={ink}>
-          {names[l]} {chooseLanguage ? "⌃" : "⌄"}
-        </Label>
-      </Pressable>
-      <Row>
-        {(chooseLanguage ? ["", ...languages] : [""]).map((code, i) => (
-          <Btn
-            key={code}
-            active={code === data.language}
-            title={i ? names[i - 1] : w[19]}
-            on={() => {
-              save({ language: code });
-              showLanguages(false);
-            }}
-          />
-        ))}
-      </Row>
-    </Card>
-  );
   if (!ready) return <ActivityIndicator />;
   const browsing = !!p && !adding && !editing;
   return (
@@ -224,12 +207,12 @@ export default function App() {
           >
             K-SAJU
           </Text>
-          {browsing && (
+          {browsing && tab !== 3 && (
             <>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={tab === 3 ? w[1] : w[3]}
-                onPress={() => go(tab === 3 ? 1 : 3)}
+                accessibilityLabel={w[3]}
+                onPress={() => go(3)}
                 style={{ position: "absolute", left: 9, padding: 11 }}
               >
                 <LineIcon name="menu" />
@@ -247,6 +230,7 @@ export default function App() {
         </View>
         <ScrollView
           key={
+            lang +
             String(adding) +
             editing?.key +
             tab +
@@ -265,7 +249,7 @@ export default function App() {
             gap: 20,
           }}
         >
-          {(!browsing || (tab !== 1 && tab !== 4)) && (
+          {(!browsing || (tab !== 1 && tab !== 4 && tab !== 5)) && (
             <Label bold size={28}>
               {!browsing ? (editing ? w[51] : w[14]) : w[tab]}
             </Label>
@@ -316,57 +300,7 @@ export default function App() {
                   go(0);
                 }}
               />
-              {!editing && language}
-            </>
-          ) : (
-            <>
-              {friend && (
-                <Friend
-                  ctx={props}
-                  friend={friend}
-                  close={() => router.replace("/")}
-                />
-              )}
-              {tab !== 3 && tab !== 1 && tab !== 4 && (
-                <View
-                  style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
-                >
-                  <Pressable style={{ flex: 1 }} onPress={() => go(3)}>
-                    <Label color="#A6AEBF">
-                      {p.name} · {p.date} ›
-                    </Label>
-                  </Pressable>
-                </View>
-              )}
-              {tab === 4 ? (
-                <Face
-                  ctx={props}
-                  controls={controls}
-                  unlock={() => unlock(faceUnlock)}
-                />
-              ) : tab === 0 ? (
-                <>
-                  <Label color={ink} bold>
-                    ✦ {ui[23]} · {visit.streak} {ui[24]}
-                  </Label>
-                  <Btn title={ft[0] + "  ›"} on={() => go(4)} />
-                  <Today {...props} />
-                  <Community
-                    ctx={props}
-                    vote={(vote) => save({ visit: { ...visit, vote } })}
-                  />
-                </>
-              ) : tab === 1 ? (
-                <Mine
-                  {...props}
-                  lock={wait}
-                  unlock={unlock}
-                  controls={controls}
-                  openFace={() => go(4)}
-                />
-              ) : tab === 2 ? (
-                <Match {...props} watch={watch} />
-              ) : (
+              {editing && (
                 <>
                   <Card>
                     {data.profiles.map((x) => (
@@ -374,7 +308,10 @@ export default function App() {
                         <Btn
                           active={p === x}
                           title={x.name + " · " + x.date}
-                          on={() => save({ current: x.key })}
+                          on={() => {
+                            save({ current: x.key });
+                            change(undefined);
+                          }}
                         />
                         <Btn title={w[51]} on={() => change(x)} />
                         <Btn
@@ -393,6 +330,7 @@ export default function App() {
                               profiles,
                               current: p === x ? profiles[0]?.key || "" : p.key,
                             });
+                            change(undefined);
                             remove("");
                           }}
                         />
@@ -401,8 +339,82 @@ export default function App() {
                         )}
                       </Row>
                     ))}
-                    <Btn title={"+ " + w[14]} on={() => add(true)} />
+                    <Btn
+                      title={"+ " + w[14]}
+                      on={() => {
+                        change(undefined);
+                        add(true);
+                      }}
+                    />
                   </Card>
+                  <Card>
+                    <Label size={14} color="#A6AEBF">
+                      {w[59]}
+                    </Label>
+                    <Gender
+                      w={w}
+                      value={data.pairMale}
+                      on={(pairMale) => save({ pairMale })}
+                    />
+                  </Card>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              {friend && tab === 0 && (
+                <Friend
+                  ctx={props}
+                  friend={friend}
+                  close={() => router.replace("/")}
+                />
+              )}
+              {tab === 2 && (
+                <View
+                  style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+                >
+                  <Pressable style={{ flex: 1 }} onPress={() => change(p)}>
+                    <Label color="#A6AEBF">
+                      {p.name} · {p.date} ›
+                    </Label>
+                  </Pressable>
+                </View>
+              )}
+              {tab === 5 ? (
+                <Lucky
+                  p={p}
+                  lang={lang}
+                  now={now}
+                  region={region}
+                  w={w}
+                  onDraw={(game, seed) =>
+                    watch(() =>
+                      set((old) => ({
+                        ...old,
+                        profiles: old.profiles.map((x) =>
+                          x.key === p.key
+                            ? {
+                                ...x,
+                                draws: nextDraw(x.draws ?? {}, game, seed),
+                              }
+                            : x,
+                        ),
+                      })),
+                    )
+                  }
+                />
+              ) : tab === 4 ? (
+                <Face
+                  ctx={props}
+                  controls={controls}
+                  unlock={() => unlock(faceUnlock)}
+                />
+              ) : tab === 0 ? (
+                <>
+                  <Label color={ink} bold>
+                    ✦ {ui[23]} · {visit.streak} {ui[24]}
+                  </Label>
+                  <Today {...props} />
                   <Card>
                     <Toggle
                       title={w[17]}
@@ -415,47 +427,31 @@ export default function App() {
                     {data.alarm && (
                       <Btn title={w[13]} on={() => schedule(time)} />
                     )}
-
-                    <Label size={14} color="#A6AEBF">
-                      {w[59]}
-                    </Label>
-                    <Gender
-                      w={w}
-                      value={data.pairMale}
-                      on={(pairMale) => save({ pairMale })}
-                    />
                   </Card>
-                  {language}
-                  <Card>
-                    <PhotoControls {...controls} />
-                  </Card>
-                  <Card>
-                    <Label size={14} color="#A6AEBF">
-                      {w[20]}
-                    </Label>
-                    <Row>
-                      <Link
-                        href={{ pathname: "/privacy", params: { lang } }}
-                        style={{ color: ink, fontSize: 17 }}
-                      >
-                        {w[21]}
-                      </Link>
-                      <Label color="#A6AEBF" size={12}>
-                        v1.0.0
-                      </Label>
-                    </Row>
-                  </Card>
-                  <Advanced
-                    details={data.details}
-                    toggle={toggle}
-                    key={p.key + p.zone + p.longitude}
-                    w={w}
-                    p={p}
-                    save={(b) =>
-                      save({ profiles: updateProfile(data.profiles, p.key, b) })
-                    }
+                  <Community
+                    ctx={props}
+                    vote={(vote) => save({ visit: { ...visit, vote } })}
                   />
                 </>
+              ) : tab === 1 ? (
+                <Mine
+                  {...props}
+                  lock={wait}
+                  unlock={unlock}
+                  controls={controls}
+                  openFace={() => go(4)}
+                />
+              ) : tab === 2 ? (
+                <Match {...props} watch={watch} />
+              ) : (
+                <Settings
+                  p={p}
+                  lang={lang}
+                  edit={() => change(p)}
+                  privacy={() =>
+                    router.push({ pathname: "/privacy", params: { lang } })
+                  }
+                />
               )}
             </>
           )}
@@ -472,30 +468,41 @@ export default function App() {
                 paddingVertical: 11,
               }}
             >
-              {(["calendar", "chart", "love", "person", "face"] as const).map(
-                (icon, i) => (
-                  <Pressable
-                    key={i}
-                    accessibilityRole="tab"
-                    accessibilityState={{ selected: tab === i }}
-                    style={{ flex: 1, alignItems: "center" }}
-                    onPress={() => go(i)}
+              {(
+                [
+                  ["calendar", 0],
+                  ["chart", 1],
+                  ["face", 4],
+                  ["love", 2],
+                  ["luck", 5],
+                  ["person", 3],
+                ] as const
+              ).map(([icon, i], position) => (
+                <Pressable
+                  key={i}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: tab === i }}
+                  style={{ flex: 1, alignItems: "center" }}
+                  onPress={() => go(i)}
+                >
+                  <LineIcon name={icon} color={tab === i ? ink : "#6D7487"} />
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    maxFontSizeMultiplier={1.1}
+                    style={{
+                      width: "100%",
+                      marginTop: 5,
+                      fontSize: tabs[position].length >= 8 ? 10.5 : 11.5,
+                      fontWeight: "600",
+                      textAlign: "center",
+                      color: tab === i ? ink : "#6D7487",
+                    }}
                   >
-                    <LineIcon name={icon} color={tab === i ? ink : "#6D7487"} />
-                    <Text
-                      style={{
-                        marginTop: 5,
-                        fontSize: 12,
-                        fontWeight: "600",
-                        textAlign: "center",
-                        color: tab === i ? ink : "#6D7487",
-                      }}
-                    >
-                      {i === 4 ? faceCopy(lang).tab : w[i]}
-                    </Text>
-                  </Pressable>
-                ),
-              )}
+                    {tabs[position]}
+                  </Text>
+                </Pressable>
+              ))}
             </View>
             <Banner />
           </>

@@ -1,3 +1,6 @@
+import { ClipPreview } from "./ClipPreview";
+import { menuCopy } from "./Options";
+import { cacheDirectory } from "expo-file-system/legacy";
 import { profiles } from "./editorial";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -56,6 +59,7 @@ export function Reels({
       native.preview(false);
     };
   }, []);
+  const [viewing, view] = useState(false);
   const [clip, setClip] = useState<string>();
   const titles = [ui[15], w[22], w[23], w[24], "2026 · " + ui[16]];
   const hook = ui[36].replace("{e}", labels[weak]);
@@ -113,7 +117,10 @@ export function Reels({
           hook,
         });
       });
-      if (token) setClip(token);
+      if (token) {
+        setClip(token);
+        view(true);
+      }
     } catch {
       notice(w[33]);
     } finally {
@@ -209,22 +216,24 @@ export function Reels({
           </Row>
           {clip ? (
             <>
-              <Label>{ui[39]}</Label>
-              <Row>
-                {["TikTok", "Instagram", "Shorts", ""].map((target) => (
-                  <Btn
-                    key={target}
-                    title={
-                      target === "Shorts" ? "YouTube Shorts" : target || ui[22]
-                    }
-                    on={() =>
-                      native
-                        .share(clip, target, caption)
-                        .catch(() => notice(w[33]))
-                    }
-                  />
-                ))}
-              </Row>
+              <Btn
+                active
+                title={menuCopy(lang).video[0]}
+                on={() => {
+                  native.preview(false);
+                  view(true);
+                }}
+              />
+              {viewing && (
+                <ClipPreview
+                  uri={cacheDirectory + "reels/" + clip}
+                  lang={lang}
+                  w={w}
+                  other={ui[22]}
+                  close={() => view(false)}
+                  share={(target) => native.share(clip, target, caption)}
+                />
+              )}
             </>
           ) : (
             <Btn title={"▷ " + ui[21]} active on={create} />

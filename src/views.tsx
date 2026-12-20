@@ -1,3 +1,4 @@
+import type { Draws } from "./lottery";
 import { Film, PhotoControls, type PhotoProps } from "./Photo";
 import { faceCopy } from "./localPhoto";
 import { profiles } from "./editorial";
@@ -19,14 +20,13 @@ import { Image, View, Text, Pressable } from "react-native";
 import { chart, icons, daily, yearStem, type Birth } from "./chart";
 import { Card, Row, Btn, Label, Form, ink, notice } from "./ui";
 import { png } from "./services";
-export type Profile = Birth & { open: number[]; key: string };
+export type Profile = Birth & { open: number[]; key: string; draws?: Draws };
 type Props = Context & {
   p: Profile;
   w: string[];
   r: string[];
   now: Date;
   lang: string;
-  details: boolean;
 };
 const animals = [
   "🐀",
@@ -150,7 +150,7 @@ export function Mine({
   w,
   r,
   now,
-  details,
+
   unlock,
   lock,
   controls,
@@ -262,19 +262,6 @@ export function Mine({
           <Btn title={w[29]} on={() => exportCard(false)} />
         </Row>
         {p.unknown && <Label>{w[6]}</Label>}
-        {details && (
-          <>
-            {c.rows.map((x, i) => (
-              <Row key={i}>
-                <Label>{w[41 + i]}</Label>
-                <Label bold size={20}>
-                  {x.han}
-                </Label>
-                <Label>{x.gods}</Label>
-              </Row>
-            ))}
-          </>
-        )}
       </Card>
       <Card>
         <Label bold size={21}>

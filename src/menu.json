@@ -1,0 +1,326 @@
+{
+  "ko": {
+    "tabs": [
+      "오늘",
+      "내 사주",
+      "관상",
+      "궁합",
+      "행운",
+      "설정"
+    ],
+    "settings": [
+      "내 사주 정보 수정",
+      "Google 계정 연결",
+      "출시 예정",
+      "추후 커뮤니티·기록 백업 지원",
+      "Google 계정 연결을 준비하고 있어요. 지금은 로그인 없이 이용할 수 있어요.",
+      "개인정보처리방침 · 문의"
+    ],
+    "luck": [
+      "오늘의 행운번호",
+      "사주와 오늘의 기운으로 뽑는 나만의 번호",
+      "광고 시청 후 번호 보기",
+      "광고 한 편 보고 다시 뽑기",
+      "복사",
+      "복사했어요",
+      "공유",
+      "복권 선택",
+      "재미·행운용 참고 번호이며 당첨을 보장하지 않습니다. 실제 복권 구매 및 결과에 대한 책임은 본인에게 있습니다."
+    ],
+    "video": [
+      "영상 미리보기",
+      "다시 보기",
+      "영상 저장",
+      "재생",
+      "일시정지"
+    ]
+  },
+  "en": {
+    "tabs": [
+      "Today",
+      "Saju",
+      "Face",
+      "Match",
+      "Luck",
+      "Settings"
+    ],
+    "settings": [
+      "Edit my birth details",
+      "Connect Google account",
+      "Coming soon",
+      "Community and history backup to come",
+      "Google sign-in is coming soon. No login is needed to get started.",
+      "Privacy & contact"
+    ],
+    "luck": [
+      "Lucky numbers",
+      "A personal pick inspired by your chart and today’s energy",
+      "Watch an ad to reveal",
+      "Watch another ad to draw again",
+      "Copy",
+      "Copied",
+      "Share",
+      "Choose a game",
+      "These numbers are for fun and good luck only. Winning is not guaranteed. You are responsible for any lottery purchases and outcomes."
+    ],
+    "video": [
+      "Video preview",
+      "Replay",
+      "Save video",
+      "Play",
+      "Pause"
+    ]
+  },
+  "es": {
+    "tabs": [
+      "Hoy",
+      "Saju",
+      "Rostro",
+      "Afinidad",
+      "Suerte",
+      "Ajustes"
+    ],
+    "settings": [
+      "Editar mis datos de nacimiento",
+      "Vincular cuenta de Google",
+      "Pronto",
+      "Comunidad y copia del historial próximamente",
+      "Estamos preparando el acceso con Google. Puedes empezar sin iniciar sesión.",
+      "Privacidad y contacto"
+    ],
+    "luck": [
+      "Números de la suerte",
+      "Una combinación inspirada en tu carta y la energía del día",
+      "Ver un anuncio para descubrirlos",
+      "Ver otro anuncio y volver a sortear",
+      "Copiar",
+      "Copiado",
+      "Compartir",
+      "Elegir sorteo",
+      "Estos números son solo para divertirse y tentar a la suerte. No garantizan premios. Las compras de lotería y sus resultados son responsabilidad tuya."
+    ],
+    "video": [
+      "Vista previa",
+      "Repetir",
+      "Guardar vídeo",
+      "Reproducir",
+      "Pausa"
+    ]
+  },
+  "pt": {
+    "tabs": [
+      "Hoje",
+      "Saju",
+      "Rosto",
+      "Afinidade",
+      "Sorte",
+      "Ajustes"
+    ],
+    "settings": [
+      "Editar dados de nascimento",
+      "Conectar conta Google",
+      "Em breve",
+      "Comunidade e backup do histórico em breve",
+      "O acesso pelo Google estará disponível em breve. Pode começar sem fazer login.",
+      "Privacidade e contato"
+    ],
+    "luck": [
+      "Números da sorte",
+      "Uma combinação inspirada no seu mapa e no dia de hoje",
+      "Ver anúncio e revelar números",
+      "Ver outro anúncio e sortear de novo",
+      "Copiar",
+      "Copiado",
+      "Compartilhar",
+      "Escolher loteria",
+      "Estes números são apenas uma sugestão para se divertir. Não há garantia de prêmio. Você é responsável pela compra de bilhetes e pelos resultados."
+    ],
+    "video": [
+      "Prévia do vídeo",
+      "Rever",
+      "Salvar vídeo",
+      "Reproduzir",
+      "Pausar"
+    ]
+  },
+  "fr": {
+    "tabs": [
+      "Auj.",
+      "Saju",
+      "Visage",
+      "Affinité",
+      "Chance",
+      "Réglages"
+    ],
+    "settings": [
+      "Modifier mes infos de naissance",
+      "Associer un compte Google",
+      "Bientôt",
+      "À venir : communauté et sauvegarde de l’historique",
+      "La connexion Google arrive bientôt. Tu peux commencer sans compte.",
+      "Confidentialité et contact"
+    ],
+    "luck": [
+      "Numéros porte-bonheur",
+      "Une sélection inspirée de ton thème et de l’énergie du jour",
+      "Voir une pub pour les découvrir",
+      "Voir une autre pub et refaire le tirage",
+      "Copier",
+      "Copié",
+      "Partager",
+      "Choisir un jeu",
+      "Ces numéros sont proposés pour le plaisir, sans garantie de gain. Tu assumes la responsabilité de tes achats de billets et de leurs résultats."
+    ],
+    "video": [
+      "Aperçu vidéo",
+      "Revoir",
+      "Enregistrer",
+      "Lecture",
+      "Pause"
+    ]
+  },
+  "de": {
+    "tabs": [
+      "Heute",
+      "Saju",
+      "Gesicht",
+      "Partner",
+      "Glück",
+      "Optionen"
+    ],
+    "settings": [
+      "Geburtsdaten bearbeiten",
+      "Google-Konto verbinden",
+      "Bald",
+      "Demnächst Community und Verlaufssicherung",
+      "Die Google-Anmeldung kommt später. Du kannst ohne Anmeldung starten.",
+      "Datenschutz und Kontakt"
+    ],
+    "luck": [
+      "Glückszahlen",
+      "Inspiriert von deinem Saju und der Energie des Tages",
+      "Werbung ansehen und Zahlen zeigen",
+      "Neue Werbung für eine neue Ziehung",
+      "Kopieren",
+      "Kopiert",
+      "Teilen",
+      "Spiel wählen",
+      "Diese Zahlen dienen nur der Unterhaltung und garantieren keinen Gewinn. Du bist für den Kauf von Losen und die Ergebnisse selbst verantwortlich."
+    ],
+    "video": [
+      "Videovorschau",
+      "Wiederholen",
+      "Video speichern",
+      "Abspielen",
+      "Pause"
+    ]
+  },
+  "ru": {
+    "tabs": [
+      "Сегодня",
+      "Саджу",
+      "Лицо",
+      "Пара",
+      "Удача",
+      "Опции"
+    ],
+    "settings": [
+      "Изменить данные рождения",
+      "Связать аккаунт Google",
+      "Скоро",
+      "Скоро появятся сообщество и копия истории",
+      "Вход через Google появится позже. Начать можно без регистрации.",
+      "Конфиденциальность и связь"
+    ],
+    "luck": [
+      "Числа дня",
+      "Подборка по вашей карте и энергии дня",
+      "Посмотреть рекламу и открыть числа",
+      "Ещё одна реклама для нового набора",
+      "Копировать",
+      "Скопировано",
+      "Поделиться",
+      "Выбрать лотерею",
+      "Эти числа предложены для развлечения и не гарантируют выигрыша. Ответственность за покупку билетов и результаты лежит на вас."
+    ],
+    "video": [
+      "Просмотр видео",
+      "Повторить",
+      "Сохранить видео",
+      "Пуск",
+      "Пауза"
+    ]
+  },
+  "ja": {
+    "tabs": [
+      "今日",
+      "四柱推命",
+      "人相",
+      "相性",
+      "幸運",
+      "設定"
+    ],
+    "settings": [
+      "生まれた日時や情報を編集",
+      "Google アカウントを連携",
+      "近日公開",
+      "今後コミュニティと履歴のバックアップに対応",
+      "Google 連携は準備中です。今はログインせずに始められます。",
+      "プライバシーポリシー・お問い合わせ"
+    ],
+    "luck": [
+      "今日のラッキーナンバー",
+      "生まれ持った星と今日の流れから選ぶ数字",
+      "広告を見て数字を表示",
+      "もう一度広告を見て引き直す",
+      "コピー",
+      "コピーしました",
+      "共有",
+      "くじを選択",
+      "娯楽と運試しのための参考数字で、当選を保証するものではありません。宝くじの購入と結果はご自身の責任でお願いします。"
+    ],
+    "video": [
+      "動画プレビュー",
+      "もう一度見る",
+      "動画を保存",
+      "再生",
+      "一時停止"
+    ]
+  },
+  "zh": {
+    "tabs": [
+      "今天",
+      "四柱",
+      "面相",
+      "合盘",
+      "好运",
+      "设置"
+    ],
+    "settings": [
+      "修改出生资料",
+      "关联 Google 账号",
+      "即将推出",
+      "后续将支持社区和记录备份",
+      "Google 账号关联功能正在准备中。现在无需登录即可开始。",
+      "隐私政策与联系"
+    ],
+    "luck": [
+      "今日幸运号码",
+      "结合你的四柱和今日的五行选出一组号码",
+      "观看广告后查看号码",
+      "再看一条广告重新抽取",
+      "复制",
+      "已复制",
+      "分享",
+      "选择彩票",
+      "号码仅供娱乐和好运参考，不保证中奖。实际购买彩票及结果由本人负责。"
+    ],
+    "video": [
+      "视频预览",
+      "重播",
+      "保存视频",
+      "播放",
+      "暂停"
+    ]
+  }
+}

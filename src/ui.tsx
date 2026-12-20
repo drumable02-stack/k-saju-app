@@ -1,4 +1,4 @@
-import { cities, lastDay, locationFor } from "./profile";
+import { lastDay, locationFor } from "./profile";
 import { useRef, useEffect, useState, type ReactNode } from "react";
 import {
   ScrollView,
@@ -485,69 +485,6 @@ export function Form({
       {extra?.(() => confirmBirth(true))}
       <Btn active title={title} on={() => confirmBirth()} />
       {onCancel && <Btn title={w[50]} on={onCancel} />}
-    </Card>
-  );
-}
-export function Advanced({
-  w,
-  p,
-  save,
-  details,
-  toggle,
-}: {
-  details: boolean;
-  toggle: () => void;
-  w: string[];
-  p: Birth;
-  save: (v: Birth) => void;
-}) {
-  const [open, show] = useState(false);
-  const [zone, Z] = useState(p.zone),
-    [longitude, L] = useState(p.longitude);
-  return (
-    <Card>
-      <Pressable accessibilityRole="button" onPress={() => show(!open)}>
-        <Label bold color={ink}>
-          {open ? "−" : "＋"} {w[53]}
-        </Label>
-      </Pressable>
-      {open && (
-        <>
-          <Toggle value={details} on={toggle} title={w[16]} />
-          <Label>
-            {w[12]} · {p.name}
-          </Label>
-          <Row>
-            {cities.map(([z, lon], i) => (
-              <Btn
-                key={i}
-                title={i === 1 ? "Busan" : z.split("/")[1].replaceAll("_", " ")}
-                active={z === zone && Number(longitude) === lon}
-                on={() => {
-                  Z(z);
-                  L(String(lon));
-                }}
-              />
-            ))}
-          </Row>
-          <Field title={w[46]} value={zone} on={Z} />
-          <Field title={w[45]} value={longitude} on={L} />
-          <Btn
-            active
-            title={w[13]}
-            on={() => {
-              try {
-                const b = { ...p, zone: zone.trim(), longitude };
-                chart(b);
-                save(b);
-                show(false);
-              } catch {
-                notice(w[32]);
-              }
-            }}
-          />
-        </>
-      )}
     </Card>
   );
 }

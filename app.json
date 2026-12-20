@@ -19,7 +19,11 @@
         "android.permission.READ_MEDIA_AUDIO",
         "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
         "android.permission.RECORD_AUDIO"
-      ]
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0E1015"
+      }
     },
     "ios": {
       "bundleIdentifier": "com.foreston.saju"
@@ -51,11 +55,25 @@
       ],
       "expo-font",
       "expo-asset",
-      "./plugins/withReels"
+      "./plugins/withReels",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon.png",
+          "imageWidth": 180,
+          "backgroundColor": "#0E1015"
+        }
+      ]
     ],
     "locales": {
       "ko": "./locales/ko.json",
       "en": "./locales/en.json"
+    },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0E1015"
     }
   }
 }

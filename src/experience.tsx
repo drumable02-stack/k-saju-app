@@ -106,7 +106,7 @@ export function Bars({
     </>
   );
 }
-async function shareText(message: string) {
+export async function shareText(message: string) {
   if (Platform.OS === "web") {
     if (navigator.share) await navigator.share({ text: message });
     else window.prompt("K-Saju", message);

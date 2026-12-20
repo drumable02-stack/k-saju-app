@@ -8,6 +8,8 @@ export const serif = Platform.select({
   default: "serif",
 });
 const paths = {
+  luck: "M12 2c5-4 10 2 5 7 7-3 9 6 3 7-2 1-5 0-7-3 3 7-5 11-7 6-1-2 0-4 2-6-7 3-9-6-3-7 2 0 4 1 5 3C8 6 9 3 12 2ZM12 12q4 8 10 10",
+  shield: "M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6",
   face: "M8 2H4a2 2 0 0 0-2 2v4m14-6h4a2 2 0 0 1 2 2v4M2 16v4a2 2 0 0 0 2 2h4m8 0h4a2 2 0 0 0 2-2v-4M8 8v2m8-2v2M8 15q4 4 8 0",
   calendar:
     "M4 5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M7 2v5m10-5v5",
