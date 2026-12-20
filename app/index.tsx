@@ -1,7 +1,9 @@
 import { onboarding, type Draft } from "../src/draft";
-import { Settings, Lucky, menuCopy } from "../src/Options";
+import { Settings, Lucky, menuCopy, dashboardCopy } from "../src/Options";
 import { dailyOpen, dateKey, type DailyAccess } from "../src/daily";
-import { nextDraw } from "../src/lottery";
+import { cycle, defaultTime, reminderState } from "../src/dashboard";
+import { Today } from "../src/Today";
+import { defaultGame, gameCount, type Game, nextDraw } from "../src/lottery";
 import { Face, faceUnlock } from "../src/Face";
 import { PhotoControls } from "../src/Photo";
 import {
@@ -18,7 +20,7 @@ import {
   invitation,
   type Visit,
 } from "../src/features";
-import { Friend, Community, vocabulary } from "../src/experience";
+import { Friend, Community } from "../src/experience";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useRef, useEffect, useState } from "react";
 import {
@@ -43,24 +45,14 @@ import {
 } from "../src/words";
 import { Banner, remind, reward } from "../src/services";
 import { validTime } from "../src/chart";
-import {
-  Card,
-  Label,
-  Row,
-  Btn,
-  Gender,
-  Picker,
-  Toggle,
-  Form,
-  ink,
-  notice,
-} from "../src/ui";
-import { Today, Mine, Match, type Profile } from "../src/views";
+import { Card, Label, Row, Btn, Gender, Form, ink, notice } from "../src/ui";
+import { Mine, Match, type Profile } from "../src/views";
 const defaults = {
   profiles: [] as Profile[],
   current: "",
 
-  alarm: "",
+  ...reminderState(),
+  claimed: undefined as number | undefined,
   pairMale: false,
   visit: undefined as Visit | undefined,
 };
@@ -74,7 +66,7 @@ export default function App() {
   const [editing, change] = useState<Profile>();
   const [adding, add] = useState(false);
   const [now, date] = useState(new Date());
-  const [time, edit] = useState("08:00");
+  const [chosen, select] = useState<Game>();
   const [busy, wait] = useState(false);
   const draftCleared = useRef(false);
   const watching = useRef(false);
@@ -91,13 +83,15 @@ export default function App() {
         if (raw) {
           delete saved.language;
           delete saved.details;
-          set({ ...defaults, ...saved });
-          edit(saved.alarm || "08:00");
+          set({ ...defaults, ...saved, ...reminderState(saved) });
         }
         load(true);
       })
       .catch(() => notice("Storage unavailable"));
-    const update = () => date(new Date());
+    const update = () => {
+      if (AppState.currentState === "active" || Platform.OS === "web")
+        date(new Date());
+    };
     const sub = AppState.addEventListener("change", update);
     const id = setInterval(update, 30000);
     return () => {
@@ -141,13 +135,30 @@ export default function App() {
     const midnight = new Date(now);
     midnight.setHours(24, 0, 0, 0);
     const timer = setTimeout(
-      () => date(new Date()),
+      () => {
+        if (Platform.OS === "web" || AppState.currentState === "active")
+          date(new Date());
+      },
       Math.max(1, midnight.getTime() - Date.now()),
     );
     return () => clearTimeout(timer);
   }, [now]);
   const visit = attend(data.visit, day);
-  const { ui } = vocabulary(lang);
+  const game = chosen ?? defaultGame(lang, region);
+  const t = dashboardCopy(lang);
+  const { free } = cycle(visit, data.claimed);
+  const [prompt, offer] = useState(false);
+  const browsing = !!p && !adding && !editing;
+  useEffect(() => {
+    if (!browsing || tab !== 0) offer(false);
+    if (!ready || !browsing || data.asked || tab !== 0 || Platform.OS === "web")
+      return;
+    const timer = setTimeout(() => {
+      offer(true);
+      set((old) => ({ ...old, asked: true }));
+    }, 1800);
+    return () => clearTimeout(timer);
+  }, [ready, browsing, data.asked, tab]);
   useEffect(() => {
     if (!ready || !p || data.visit?.day === day) return;
     set((old) => ({ ...old, visit: attend(old.visit, day) }));
@@ -193,19 +204,39 @@ export default function App() {
       wait(false);
     }
   }
-  function unlockDaily(kind: keyof DailyAccess) {
-    if (dailyOpen(p.daily, kind, day)) return;
-    watch((earnedDay) =>
+  function unlockDaily(kind: keyof DailyAccess, after?: () => void) {
+    if (dailyOpen(p.daily, kind, day)) return after?.();
+    function grant(earnedDay: number, bonus = false) {
       set((old) => ({
         ...old,
+        claimed: bonus ? earnedDay : old.claimed,
         profiles: old.profiles.map((x) =>
           x.key === p.key
             ? { ...x, daily: { ...x.daily, [kind]: dateKey(earnedDay) } }
             : x,
         ),
-      })),
-    );
+      }));
+      after?.();
+    }
+    if (kind === "insight" && free && localDay(new Date()) === day)
+      return grant(day, true);
+    watch((earnedDay) => grant(earnedDay));
   }
+  function draw(id: Game, after?: () => void) {
+    if (gameCount(p.draws, id, day) >= 5) return after?.();
+    watch((earnedDay) => {
+      set((old) => ({
+        ...old,
+        profiles: old.profiles.map((x) =>
+          x.key === p.key
+            ? { ...x, draws: nextDraw(x.draws ?? {}, id, earnedDay) }
+            : x,
+        ),
+      }));
+      after?.();
+    });
+  }
+  const lucky = { p, w, lang, now, game, select, onDraw: draw };
   function unlock(i: number) {
     if (i === 1) return unlockDaily("love");
     if (p.open.includes(i)) return;
@@ -220,20 +251,19 @@ export default function App() {
   }
   async function schedule(alarm: string) {
     if (alarm && !validTime(alarm)) return notice(w[32]);
+    offer(false);
+    save({ asked: true });
     wait(true);
     try {
-      await remind(alarm, appName(lang), w[0] + " · " + w[1]);
-      save({ alarm });
-      notice(w[34]);
+      await remind(alarm, appName(lang), t.body);
+      save({ alarm, alarmTime: alarm || data.alarmTime });
     } catch {
-      notice(w[33]);
+      notice(t.error);
     } finally {
-      watching.current = false;
       wait(false);
     }
   }
   if (!ready) return <ActivityIndicator />;
-  const browsing = !!p && !adding && !editing;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "#0E1015" }}>
       <View style={{ flex: 1 }} pointerEvents={busy ? "none" : "auto"}>
@@ -294,12 +324,13 @@ export default function App() {
             width: "100%",
             alignSelf: "center",
             paddingHorizontal: 24,
-            paddingTop: browsing && tab === 1 ? 0 : 22,
+            paddingTop:
+              browsing && tab === 0 ? 10 : browsing && tab === 1 ? 0 : 22,
             paddingBottom: 40,
             gap: 20,
           }}
         >
-          {(!browsing || (tab !== 1 && tab !== 4 && tab !== 5)) && (
+          {(!browsing || tab === 2 || tab === 3) && (
             <Label bold size={28}>
               {!browsing ? (editing ? w[51] : w[14]) : w[tab]}
             </Label>
@@ -438,28 +469,7 @@ export default function App() {
                 </View>
               )}
               {tab === 5 ? (
-                <Lucky
-                  p={p}
-                  lang={lang}
-                  now={now}
-                  region={region}
-                  w={w}
-                  onDraw={(game) =>
-                    watch((earnedDay) =>
-                      set((old) => ({
-                        ...old,
-                        profiles: old.profiles.map((x) =>
-                          x.key === p.key
-                            ? {
-                                ...x,
-                                draws: nextDraw(x.draws ?? {}, game, earnedDay),
-                              }
-                            : x,
-                        ),
-                      })),
-                    )
-                  }
-                />
+                <Lucky {...lucky} />
               ) : tab === 4 ? (
                 <Face
                   ctx={props}
@@ -468,23 +478,18 @@ export default function App() {
                 />
               ) : tab === 0 ? (
                 <>
-                  <Label color={ink} bold>
-                    ✦ {ui[23]} · {visit.streak} {ui[24]}
-                  </Label>
-                  <Today {...props} unlock={() => unlockDaily("insight")} />
-                  <Card>
-                    <Toggle
-                      title={w[17]}
-                      value={!!data.alarm}
-                      on={(on) => schedule(on ? time : "")}
-                    />
-                    {data.alarm && (
-                      <Picker w={w} title={w[17]} value={time} on={edit} />
-                    )}
-                    {data.alarm && (
-                      <Btn title={w[13]} on={() => schedule(time)} />
-                    )}
-                  </Card>
+                  <Today
+                    key={day}
+                    ctx={props}
+                    lucky={lucky}
+                    free={free}
+                    unlock={unlockDaily}
+                    prompt={prompt}
+                    respond={(yes) => {
+                      offer(false);
+                      if (yes) void schedule(defaultTime);
+                    }}
+                  />
                   <Community
                     ctx={props}
                     vote={(vote) => save({ visit: { ...visit, vote } })}
@@ -502,6 +507,13 @@ export default function App() {
                 <Match {...props} watch={watch} />
               ) : (
                 <Settings
+                  w={w}
+                  enabled={!!data.alarm}
+                  time={data.alarmTime}
+                  toggle={(on) => schedule(on ? data.alarmTime : "")}
+                  changeTime={(v) =>
+                    data.alarm ? schedule(v) : save({ alarmTime: v })
+                  }
                   p={p}
                   lang={lang}
                   edit={() => change(p)}

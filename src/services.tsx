@@ -63,12 +63,17 @@ export function reward() {
   });
 }
 export async function remind(time: string, title: string, body: string) {
-  if (!time) return Notifications.cancelAllScheduledNotificationsAsync();
-  await Notifications.setNotificationChannelAsync("daily", {
-    name: title,
-    importance: Notifications.AndroidImportance.DEFAULT,
-  });
-  if (!(await Notifications.requestPermissionsAsync()).granted) throw Error();
+  if (!time) return Notifications.cancelScheduledNotificationAsync("daily");
+  if (Platform.OS === "android")
+    await Notifications.setNotificationChannelAsync("daily", {
+      name: title,
+      importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  if (
+    !(await Notifications.getPermissionsAsync()).granted &&
+    !(await Notifications.requestPermissionsAsync()).granted
+  )
+    throw Error();
   const [hour, minute] = time.split(":").map(Number);
   await Notifications.scheduleNotificationAsync({
     identifier: "daily",

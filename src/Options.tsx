@@ -1,16 +1,10 @@
+import dashboard from "./dashboardCopy.json";
 import { useState } from "react";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, Switch } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Btn, Label, notice, champagne, ink } from "./ui";
+import { Picker, Btn, Label, notice, champagne, ink } from "./ui";
 import { LineIcon, serif } from "./Artwork";
-import {
-  defaultGame,
-  dailyGames,
-  gameCount,
-  games,
-  luckySeed,
-  type Game,
-} from "./lottery";
+import { dailyGames, gameCount, games, luckySeed, type Game } from "./lottery";
 import { portraitSeed } from "./profile";
 import { dailyCopy } from "./DayCards";
 import { localDay } from "./features";
@@ -21,12 +15,24 @@ import menu from "./menu.json";
 
 export const menuCopy = (lang: string) => menu[lang as keyof typeof menu];
 
+export const dashboardCopy = (lang: string) =>
+  dashboard[lang as keyof typeof dashboard] ?? dashboard.en;
 export function Settings({
+  w,
+  enabled,
+  time,
+  toggle,
+  changeTime,
   p,
   lang,
   edit,
   privacy,
 }: {
+  w: string[];
+  enabled: boolean;
+  time: string;
+  toggle: (on: boolean) => void;
+  changeTime: (v: string) => void;
   p: Profile;
   lang: string;
   edit: () => void;
@@ -99,6 +105,34 @@ export function Settings({
           </Label>
         </Pressable>
       ))}
+      <View
+        style={{
+          flexDirection: "row",
+          gap: 8,
+          alignItems: "center",
+          paddingVertical: 18,
+        }}
+      >
+        <View style={{ flex: 1 }}>
+          <Label bold size={16}>
+            {dashboardCopy(lang).alarm}
+          </Label>
+        </View>
+        <Picker
+          compact
+          title={dashboardCopy(lang).time}
+          w={w}
+          value={time}
+          on={changeTime}
+        />
+        <Switch
+          accessibilityLabel={dashboardCopy(lang).alarm}
+          value={enabled}
+          onValueChange={toggle}
+          trackColor={{ true: champagne, false: "#353A48" }}
+          thumbColor={ink}
+        />
+      </View>
     </View>
   );
 }
@@ -151,23 +185,17 @@ function Balls({
   );
 }
 
-export function Lucky({
-  p,
-  lang,
-  region,
-  w,
-  now,
-  onDraw,
-}: {
+export type LuckyProps = {
   p: Profile;
   lang: string;
-  region?: string;
+  game: Game;
+  select: (id: Game) => void;
   w: string[];
   now: Date;
-  onDraw: (game: Game) => void;
-}) {
+  onDraw: (game: Game, after?: () => void) => void;
+};
+export function Lucky({ p, lang, game, select, w, now, onDraw }: LuckyProps) {
   const t = menuCopy(lang).luck;
-  const [game, select] = useState(() => defaultGame(lang, region));
   const [open, show] = useState(false);
   const g = games[game],
     c = chart(p);

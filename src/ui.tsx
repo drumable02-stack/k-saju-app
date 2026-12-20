@@ -238,6 +238,7 @@ function Wheel({
   );
 }
 export function Picker({
+  compact = false,
   w,
   title,
   value,
@@ -250,6 +251,7 @@ export function Picker({
   title: string;
   value: string;
   on: (v: string) => void;
+  compact?: boolean;
   date?: boolean;
   lunar?: boolean;
   leap?: boolean;
@@ -268,6 +270,7 @@ export function Picker({
     <>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={compact ? title + " " + value : undefined}
         onPress={() => {
           const [x, y, z] = (value || (date ? "1995-01-01" : "12:00"))
             .split(/[-:]/)
@@ -279,18 +282,20 @@ export function Picker({
         }}
         style={{
           backgroundColor: "#151821",
-          padding: 14,
+          padding: compact ? 10 : 14,
           borderRadius: 14,
           flexDirection: "row",
           alignItems: "center",
           gap: 8,
         }}
       >
-        <View style={{ flex: 1 }}>
-          <Label size={15} color="#A6AEBF">
-            {title}
-          </Label>
-        </View>
+        {!compact && (
+          <View style={{ flex: 1 }}>
+            <Label size={15} color="#A6AEBF">
+              {title}
+            </Label>
+          </View>
+        )}
         <Label bold color={ink}>
           {value || "—"}
         </Label>
