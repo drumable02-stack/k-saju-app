@@ -11,7 +11,13 @@ export type PhotoProps = {
   setPhoto: (v?: Photo) => void;
   skip?: () => void;
 };
-export function PhotoControls({ lang, photo, setPhoto, skip }: PhotoProps) {
+export function PhotoControls({
+  lang,
+  photo,
+  setPhoto,
+  skip,
+  compact,
+}: PhotoProps & { compact?: boolean }) {
   const [collapsed, collapse] = useState(false);
   const [pending, wait] = useState(false);
   const { ui: t } = faceCopy(lang);
@@ -31,21 +37,25 @@ export function PhotoControls({ lang, photo, setPhoto, skip }: PhotoProps) {
     return <Btn title={t[1]} on={() => collapse(false)} />;
   return (
     <View style={{ gap: 12 }}>
-      <Label bold>{t[1]}</Label>
-      <Label size={13} color="#A6AEBF">
-        {t[38]}
-      </Label>
-      {photo && (
-        <Image
-          source={{ uri: photo.uri }}
-          style={{
-            width: 76,
-            height: 94,
-            borderRadius: 12,
-            alignSelf: "center",
-            opacity: photo.enabled ? 1 : 0.45,
-          }}
-        />
+      {!compact && (
+        <>
+          <Label bold>{t[1]}</Label>
+          <Label size={13} color="#A6AEBF">
+            {t[38]}
+          </Label>
+          {photo && (
+            <Image
+              source={{ uri: photo.uri }}
+              style={{
+                width: 76,
+                height: 94,
+                borderRadius: 12,
+                alignSelf: "center",
+                opacity: photo.enabled ? 1 : 0.45,
+              }}
+            />
+          )}
+        </>
       )}
       {pending ? (
         <ActivityIndicator color="#F5F2EA" />

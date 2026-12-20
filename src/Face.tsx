@@ -71,6 +71,7 @@ export function Face({
   }, [uri]);
   const measured = uri && analysis?.uri === uri ? analysis : undefined;
   const data = preview ? demo : measured?.result;
+  const failed = !!measured && !data;
   const unlocked = !preview && !!data && p.open.includes(faceUnlock);
   const report =
     unlocked && data
@@ -92,8 +93,69 @@ export function Face({
         <Text style={{ letterSpacing: 2.4, fontSize: 11, color: champagne }}>
           {t[0]} · K-PHYSIOGNOMY
         </Text>
-        {preview && <Text style={centered}>{t[9]}</Text>}
       </View>
+      {(!uri || failed) && (
+        <>
+          <View
+            accessibilityRole={failed ? "alert" : undefined}
+            style={{
+              gap: 16,
+              padding: 20,
+              borderRadius: 18,
+              backgroundColor: failed ? "#251E17" : "#151821",
+              borderWidth: 1,
+              borderColor: failed ? "#EDBC79" : champagne,
+            }}
+          >
+            <Label bold size={21} color={failed ? "#FFD294" : ink}>
+              {failed ? copy.guide.retry : copy.guide.title}
+            </Label>
+            {failed ? (
+              <Label color={ink}>{t[10]}</Label>
+            ) : (
+              <>
+                {copy.guide.tips.map((tip, i) => (
+                  <View key={tip} style={{ flexDirection: "row", gap: 12 }}>
+                    <Text
+                      style={{
+                        color: champagne,
+                        fontSize: 14,
+                        lineHeight: 24,
+                        fontWeight: "600",
+                      }}
+                    >
+                      0{i + 1}
+                    </Text>
+                    <Text
+                      style={{
+                        flex: 1,
+                        color: ink,
+                        fontSize: 16,
+                        lineHeight: 24,
+                      }}
+                    >
+                      {tip}
+                    </Text>
+                  </View>
+                ))}
+                <View
+                  style={{
+                    borderTopWidth: 1,
+                    borderTopColor: "#303442",
+                    paddingTop: 12,
+                  }}
+                >
+                  <Label size={14} color={champagne}>
+                    {t[38]}
+                  </Label>
+                </View>
+              </>
+            )}
+          </View>
+          <PhotoControls {...controls} compact />
+        </>
+      )}
+      {preview && <Text style={centered}>{t[9]}</Text>}
       {data ? (
         <>
           <View style={{ gap: 14 }}>
@@ -231,16 +293,12 @@ export function Face({
             ))}
           </Card>
         </>
-      ) : !detector ? (
+      ) : !uri || failed ? null : !detector ? (
         <Label>{t[11]}</Label>
-      ) : !uri ? (
-        <Label>{t[39]}</Label>
-      ) : measured ? (
-        <Label>{t[10]}</Label>
       ) : (
         <ActivityIndicator color={ink} />
       )}
-      <PhotoControls {...controls} />
+      {!!uri && !failed && <PhotoControls {...controls} />}
     </>
   );
 }

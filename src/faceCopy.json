@@ -1,5 +1,14 @@
 {
   "ko": {
+    "guide": {
+      "title": "사진 촬영 가이드",
+      "tips": [
+        "밝은 곳에서 찍어 주세요.",
+        "정면을 바라보고 얼굴 전체가\n화면에 들어오게 해 주세요.",
+        "마스크와 선글라스를 벗고\n혼자 나온 사진을 골라 주세요."
+      ],
+      "retry": "얼굴을 찾지 못했어요"
+    },
     "ui": [
       "관상",
       "내 사진 · 선택 사항",
@@ -11,7 +20,7 @@
       "내 사진 사용",
       "가이드라인",
       "시연용 예시 · 사진을 분석한 결과가 아니에요",
-      "밝은 곳에서 얼굴 전체가 보이게 혼자 정면을 보고 다시 찍어 주세요.",
+      "밝은 곳에서 혼자 정면을 보고 다시 찍어 주세요. 얼굴 전체가 잘 보이는 사진을 앨범에서 골라도 좋아요.",
       "Android에서 내 사진으로 분석할 수 있어요.",
       "얼굴 비율과 표정은 촬영에 따라 달라져요. 전통 해석을 재미로 즐겨 주세요.",
       "초년",
@@ -91,6 +100,15 @@
     "legend": "이마부터 눈썹, 코 아래, 턱까지 보이는 윤곽을 세 구간으로 나눠요. 너비·간격은 얼굴 폭, 길이는 얼굴 높이에 대한 비율이에요. 좌우 균형은 사진 속 중심선과의 차이만 보여 줘요."
   },
   "en": {
+    "guide": {
+      "title": "Photo guide",
+      "tips": [
+        "Choose a well-lit spot.",
+        "Look straight at the camera and keep your whole face in the frame.",
+        "Use a solo photo without a mask or sunglasses."
+      ],
+      "retry": "We couldn’t detect a face"
+    },
     "ui": [
       "Face reading",
       "My photo · Optional",
@@ -102,7 +120,7 @@
       "Use my photo",
       "Guide lines",
       "Demo only · No photo was analyzed",
-      "Try again in good light, facing forward with only your whole face in view.",
+      "Try again in good light, facing the camera. You can also choose a solo photo that shows your whole face.",
       "Photo analysis is available on Android.",
       "Pose and light affect estimates. Enjoy this tradition as a prompt for reflection.",
       "Early years",
@@ -182,6 +200,15 @@
     "legend": "We estimate three sections from the visible forehead, brows, nose base and chin. Widths and spacing are relative to face width, lengths to face height. Symmetry describes alignment in this photo only."
   },
   "es": {
+    "guide": {
+      "title": "Consejos para la foto",
+      "tips": [
+        "Busca un lugar con buena luz.",
+        "Mira de frente a la cámara y asegúrate de que se vea toda tu cara.",
+        "Elige una foto en la que solo salgas tú, sin mascarilla ni gafas de sol."
+      ],
+      "retry": "No detectamos tu rostro"
+    },
     "ui": [
       "Lectura del rostro",
       "Mi foto · Opcional",
@@ -193,7 +220,7 @@
       "Usar mi foto",
       "Líneas guía",
       "Demostración · No se analizó la foto",
-      "Prueba con buena luz, de frente y sin otras personas. Que se vea toda la cara.",
+      "Haz otra foto de frente con buena luz o elige una de tu galería en la que solo salgas tú y se vea toda tu cara.",
       "El análisis de fotos está disponible en Android.",
       "La luz y la postura influyen en las medidas. Disfruta de esta tradición como un juego.",
       "Primeros años",
@@ -273,6 +300,15 @@
     "legend": "Dividimos el rostro por la frente visible, las cejas, la base de la nariz y el mentón. Los anchos y las distancias se comparan con el ancho facial, las longitudes con la altura. La simetría solo describe esta foto."
   },
   "pt": {
+    "guide": {
+      "title": "Dicas para a foto",
+      "tips": [
+        "Escolha um lugar bem iluminado.",
+        "Olhe de frente para a câmera e enquadre o rosto inteiro.",
+        "Use uma foto só sua, sem máscara nem óculos de sol."
+      ],
+      "retry": "Não detectamos seu rosto"
+    },
     "ui": [
       "Leitura facial",
       "Minha foto · Opcional",
@@ -284,7 +320,7 @@
       "Usar minha foto",
       "Linhas-guia",
       "Demonstração · A foto não foi analisada",
-      "Tente de frente, com boa luz, sem outras pessoas e com o rosto inteiro visível.",
+      "Tire outra foto de frente com boa iluminação ou escolha uma foto só sua na galeria em que apareça o rosto inteiro.",
       "A análise de fotos está disponível no Android.",
       "Luz e postura afetam as medidas. Explore essa tradição por diversão.",
       "Primeiros anos",
@@ -364,6 +400,15 @@
     "legend": "Usamos a testa visível, as sobrancelhas, a base do nariz e o queixo. Larguras e distâncias são relativas à largura do rosto, comprimentos à altura. A simetria vale só para esta foto."
   },
   "fr": {
+    "guide": {
+      "title": "Conseils pour ta photo",
+      "tips": [
+        "Choisis un endroit bien éclairé.",
+        "Regarde l’objectif de face et cadre tout ton visage.",
+        "Utilise une photo où l’on ne voit que toi, sans masque ni lunettes de soleil."
+      ],
+      "retry": "Visage non détecté"
+    },
     "ui": [
       "Lecture du visage",
       "Ma photo · Facultatif",
@@ -375,7 +420,7 @@
       "Utiliser ma photo",
       "Repères",
       "Démo · La photo n’a pas été analysée",
-      "Réessaie de face, en pleine lumière, sans autre personne et sans couper le visage.",
+      "Reprends une photo de face avec une bonne lumière ou choisis dans ta galerie un portrait où l’on voit tout ton visage.",
       "L’analyse photo est disponible sur Android.",
       "La lumière et la pose influencent les mesures. Cette lecture traditionnelle est ludique.",
       "Jeunesse",
@@ -455,6 +500,15 @@
     "legend": "On repère le front visible, les sourcils, le bas du nez et le menton. Les largeurs et les écarts sont rapportés à la largeur du visage, les longueurs à sa hauteur. La symétrie ne vaut que pour cette photo."
   },
   "de": {
+    "guide": {
+      "title": "Tipps für dein Foto",
+      "tips": [
+        "Achte auf gutes Licht.",
+        "Schau direkt in die Kamera. Dein ganzes Gesicht sollte im Bild sein.",
+        "Wähle ein Foto, auf dem nur du zu sehen bist, ohne Maske oder Sonnenbrille."
+      ],
+      "retry": "Kein Gesicht erkannt"
+    },
     "ui": [
       "Gesichtslesen",
       "Mein Foto · Optional",
@@ -466,7 +520,7 @@
       "Mein Foto nutzen",
       "Hilfslinien",
       "Demo · Kein Foto analysiert",
-      "Versuche es bei gutem Licht, allein und mit dem ganzen Gesicht zur Kamera.",
+      "Versuch es bei gutem Licht noch einmal. Schau direkt in die Kamera oder wähle ein Einzelporträt, das dein ganzes Gesicht zeigt.",
       "Fotoanalyse ist auf Android verfügbar.",
       "Licht und Haltung beeinflussen die Werte. Diese Tradition dient der Unterhaltung.",
       "Jugend",
@@ -546,6 +600,15 @@
     "legend": "Stirn, Brauen, Nasenunterkante und Kinn markieren die Abschnitte. Breiten und Abstände beziehen sich auf die Gesichtsbreite, Längen auf die Höhe. Die Symmetrie gilt nur für dieses Bild."
   },
   "ru": {
+    "guide": {
+      "title": "Как сделать снимок",
+      "tips": [
+        "Выберите место с хорошим освещением.",
+        "Смотрите прямо в камеру. Лицо должно целиком помещаться в кадре.",
+        "Выберите фото без других людей. Снимите маску и солнцезащитные очки."
+      ],
+      "retry": "Не удалось найти лицо"
+    },
     "ui": [
       "Чтение лица",
       "Моё фото · По желанию",
@@ -557,7 +620,7 @@
       "Использовать фото",
       "Линии",
       "Демо · Фото не анализировалось",
-      "Снимитесь при хорошем освещении, без других людей, глядя прямо в камеру. Лицо должно быть видно целиком.",
+      "Сделайте ещё один снимок анфас при хорошем освещении или выберите в галерее портрет, где лицо видно целиком.",
       "Анализ снимков доступен на Android.",
       "Свет и поза влияют на измерения. Это традиционное толкование для развлечения.",
       "Юность",
@@ -637,6 +700,15 @@
     "legend": "Ориентиры — видимый край лба, брови, основание носа и подбородок. Ширина и расстояния даны относительно ширины лица, длина — его высоты. Симметрия относится только к снимку."
   },
   "ja": {
+    "guide": {
+      "title": "撮影のポイント",
+      "tips": [
+        "明るい場所で撮りましょう。",
+        "カメラをまっすぐ見て、顔全体を画面に収めてください。",
+        "マスクやサングラスを外し、一人で写っている写真を使ってください。"
+      ],
+      "retry": "顔を検出できませんでした"
+    },
     "ui": [
       "人相占い",
       "自分の写真・任意",
@@ -648,7 +720,7 @@
       "自分の写真を使う",
       "ガイド線",
       "デモ表示・写真は解析していません",
-      "明るい場所で正面を向き、顔全体が入るように一人で撮り直してください。",
+      "明るい場所で正面を向いて撮り直すか、顔全体がはっきり写っている一人の写真をアルバムから選んでください。",
       "写真の解析はAndroidで利用できます。",
       "光や姿勢で数値は変わります。伝統的な占いとしてお楽しみください。",
       "若い頃",
@@ -728,6 +800,15 @@
     "legend": "写真に写る額の上端、眉、鼻の下、あごを目安に三分割します。幅と間隔は顔の幅、長さは顔の高さに対する割合です。左右のバランスはこの写真だけの目安です。"
   },
   "zh": {
+    "guide": {
+      "title": "拍照小贴士",
+      "tips": [
+        "请在光线充足的地方拍照。",
+        "正对镜头，让整张脸都在画面里。",
+        "请摘下口罩和墨镜，使用单人照。"
+      ],
+      "retry": "未检测到人脸"
+    },
     "ui": [
       "面相解读",
       "我的照片 · 可选",
@@ -739,7 +820,7 @@
       "使用我的照片",
       "辅助线",
       "示例展示 · 未分析照片",
-      "请在光线充足的地方独自正对镜头，拍下完整的面部。",
+      "请在光线充足的地方正对镜头重新拍摄，也可以从相册中选择一张能看清整张脸的单人照。",
       "照片分析功能适用于 Android。",
       "光线和角度都会影响估算结果。传统解读仅供娱乐和自我探索。",
       "早年",
