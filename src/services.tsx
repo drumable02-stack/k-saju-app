@@ -12,8 +12,9 @@ import mobileAds, {
   BannerAdSize,
   RewardedAd,
   RewardedAdEventType,
-  TestIds,
 } from "react-native-google-mobile-ads";
+const BANNER_UNIT_ID = "ca-app-pub-5616694974936244/6358039995";
+const REWARDED_UNIT_ID = "ca-app-pub-5616694974936244/5044958320";
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
@@ -33,14 +34,14 @@ export function Banner() {
   if (!ready) return null;
   return (
     <BannerAd
-      unitId={TestIds.BANNER}
+      unitId={BANNER_UNIT_ID}
       size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
     />
   );
 }
 export function reward() {
   return new Promise<boolean>((resolve, reject) => {
-    const ad = RewardedAd.createForAdRequest(TestIds.REWARDED);
+    const ad = RewardedAd.createForAdRequest(REWARDED_UNIT_ID);
     let earned = false;
     const timeout = setTimeout(() => finish(true), 20000);
     function finish(error = false) {
