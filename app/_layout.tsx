@@ -1,8 +1,9 @@
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 export default function Layout() {
   return (
-    <>
+    <SafeAreaProvider>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -12,6 +13,6 @@ export default function Layout() {
           headerTintColor: "#F5F2EA",
         }}
       />
-    </>
+    </SafeAreaProvider>
   );
 }

@@ -94,6 +94,7 @@ export function portraitPair<T>(
   mate: number,
   pairMale: boolean,
   group: T[][][],
+  day = 0,
 ) {
   const seed = portraitSeed(p, rows);
   const [axis, sex] = portraitIndex(rows[2].id, p.male);
@@ -102,7 +103,8 @@ export function portraitPair<T>(
     matches = group[other][partnerSex];
   const portrait = own[seed % own.length];
   const index =
-    mix(JSON.stringify(["partner", seed, age, axis, other, partnerSex])) %
+    (mix(JSON.stringify(["partner", seed, age, axis, other, partnerSex])) +
+      day) %
     matches.length;
   // partnerStem normally selects a different element. Guard against same-group pairs too.
   const partner =

@@ -1,3 +1,4 @@
+import { dateKey } from "./daily.ts";
 export const games = {
   kr: { name: "로또 6/45", count: 6, max: 45, extra: 0, limit: 0, ball: "" },
   power: {
@@ -29,7 +30,7 @@ export const games = {
   ru: { name: "Гослото 6/45", count: 6, max: 45, extra: 0, limit: 0, ball: "" },
 };
 export type Game = keyof typeof games;
-export type Draws = Partial<Record<Game, { seed: number; round: number }>>;
+export type Draws = Partial<Record<Game, { date: string; count: number }>>;
 export function defaultGame(lang: string, region?: string): Game {
   const countries: Record<string, Game> = {
     KR: "kr",
@@ -54,16 +55,21 @@ export function defaultGame(lang: string, region?: string): Game {
   };
   return countries[region?.toUpperCase() ?? ""] ?? byLanguage[lang] ?? "power";
 }
-// Local calendar day encoded as a UTC day number, independent of DST.
-// Week index starts on Monday; this is an app cycle, not an official draw ID.
 export function luckySeed(
   game: Game,
   date: string,
   chart: { id: number; counts: number[] },
   day: number,
+  hash = 0,
 ) {
-  const week = Math.floor((day + 3) / 7);
-  const input = JSON.stringify([game, date, chart.id, chart.counts, day, week]);
+  const input = JSON.stringify([
+    game,
+    date,
+    chart.id,
+    chart.counts,
+    hash,
+    dateKey(day),
+  ]);
   let seed = 2166136261;
   for (let i = 0; i < input.length; i++)
     seed = Math.imul(seed ^ input.charCodeAt(i), 16777619);
@@ -87,10 +93,29 @@ export function drawNumbers(game: Game, seed: number, round: number) {
   const g = games[game];
   return { main: sample(g.max, g.count), bonus: sample(g.limit, g.extra) };
 }
-export function nextDraw(draws: Draws, game: Game, seed: number) {
-  const prev = draws[game];
-  return {
-    ...draws,
-    [game]: { seed, round: prev?.seed === seed ? prev.round + 1 : 0 },
-  };
+export function gameCount(draws: Draws | undefined, game: Game, day: number) {
+  const entry = draws?.[game];
+  return entry?.date === dateKey(day) && Number.isInteger(entry.count)
+    ? Math.max(1, Math.min(5, entry.count))
+    : 1;
+}
+export function nextDraw(draws: Draws, game: Game, day: number) {
+  const count = gameCount(draws, game, day);
+  if (count >= 5) return draws;
+  return { ...draws, [game]: { date: dateKey(day), count: count + 1 } };
+}
+export function dailyGames(game: Game, seed: number, count: number) {
+  const results: ReturnType<typeof drawNumbers>[] = [];
+  for (let index = 0; index < Math.min(count, 5); index++) {
+    let round = index;
+    let draw = drawNumbers(game, seed, round);
+    while (
+      results.some((old) => JSON.stringify(old) === JSON.stringify(draw))
+    ) {
+      round += 5;
+      draw = drawNumbers(game, seed, round);
+    }
+    results.push(draw);
+  }
+  return results;
 }

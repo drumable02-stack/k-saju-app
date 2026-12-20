@@ -76,6 +76,18 @@ export async function choosePhoto(camera: boolean): Promise<Photo | undefined> {
   const selection = await (camera
     ? Picker.launchCameraAsync(options)
     : Picker.launchImageLibraryAsync(options));
+  return preparePhoto(selection);
+}
+
+export async function pendingPhoto() {
+  if (Platform.OS !== "android") return;
+  const selection = await Picker.getPendingResultAsync();
+  if (!selection || "code" in selection) return;
+  return preparePhoto(selection);
+}
+async function preparePhoto(
+  selection: Picker.ImagePickerResult,
+): Promise<Photo | undefined> {
   if (selection.canceled) return;
   const asset = selection.assets[0];
   let temp = "";

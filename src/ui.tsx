@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { lastDay, locationFor } from "./profile";
 import { useRef, useEffect, useState, type ReactNode } from "react";
 import {
@@ -12,6 +13,7 @@ import {
   Platform,
 } from "react-native";
 import { initial, chart, type Birth } from "./chart";
+import type { Draft } from "./draft";
 export const champagne = "#C8AE7D",
   ink = "#F5F2EA";
 export function Label({
@@ -252,6 +254,7 @@ export function Picker({
   lunar?: boolean;
   leap?: boolean;
 }) {
+  const insets = useSafeAreaInsets();
   const [open, show] = useState(false);
   const [first, setFirst] = useState(0),
     [second, setSecond] = useState(0),
@@ -313,7 +316,7 @@ export function Picker({
               borderTopLeftRadius: 26,
               borderTopRightRadius: 26,
               padding: 22,
-              paddingBottom: 36,
+              paddingBottom: Math.max(insets.bottom, 16) + 16,
               gap: 16,
               width: "100%",
               alignSelf: "center",
@@ -400,6 +403,7 @@ export function Gender({
   );
 }
 export function Form({
+  onDraft,
   w,
   submit,
   title,
@@ -411,7 +415,8 @@ export function Form({
   submit: (b: Birth, skip?: boolean) => void;
   extra?: (skip: () => void) => ReactNode;
   title: string;
-  initialValue?: Birth;
+  initialValue?: Draft;
+  onDraft?: (draft: Draft) => void;
   onCancel?: () => void;
 }) {
   const [b, set] = useState<Partial<Pick<Birth, "male">> & typeof initial>(
@@ -425,6 +430,7 @@ export function Form({
       if (day > max) next.date = next.date.slice(0, 8) + pad(max);
     }
     set(next);
+    onDraft?.(next);
   };
   function confirmBirth(skip = false) {
     if (b.male === undefined) return notice(w[52]);

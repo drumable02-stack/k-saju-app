@@ -1,3 +1,4 @@
+import { dailyCopy, planFor } from "./DayCards";
 import { ClipPreview } from "./ClipPreview";
 import { menuCopy } from "./Options";
 import { cacheDirectory } from "expo-file-system/legacy";
@@ -61,6 +62,8 @@ export function Reels({
   }, []);
   const [viewing, view] = useState(false);
   const [clip, setClip] = useState<string>();
+  const plan = planFor(ctx),
+    today = dailyCopy(lang);
   const titles = [ui[15], w[22], w[23], w[24], "2026 · " + ui[16]];
   const hook = ui[36].replace("{e}", labels[weak]);
   const caption = hook + " #KSaju #FourPillars #EnergyDNA #Korea #Shorts";
@@ -74,13 +77,12 @@ export function Reels({
     try {
       if (!(await native.supported())) throw Error("AVC unavailable");
       const topic = reelTopics[choice];
-      const [background, person, match] = await Promise.all([
+      const [background, person] = await Promise.all([
         path(sage),
         path(portrait),
-        topic === 1 ? path(partner) : null,
       ]);
       const token = await gated(reward, async () => {
-        const [type, trait] = profiles[lang][c.id >> 1];
+        const [type] = profiles[lang][c.id >> 1];
         const points =
           topic < 0
             ? [
@@ -102,11 +104,11 @@ export function Reels({
           bgm,
           sage: background,
           portrait: person,
-          partner: match,
+          partner: topic === 1 ? await path(partner) : null,
           intro: ui[37]
             .replace("{type}", type)
             .replace("{name}", () => displayName(p)),
-          trait,
+          trait: plan.date + " · " + today.reel[plan.phase],
           title: titles[choice],
           dna: ui[0],
           points,
@@ -135,7 +137,7 @@ export function Reels({
         12 · {ui[14]}
       </Label>
       <View style={{ flexDirection: "row", gap: 8 }}>
-        {[sage, portrait, ...(choice === 2 ? [partner] : [])].map((src, i) => (
+        {[sage, portrait].map((src, i) => (
           <Image
             source={src}
             key={i}
@@ -214,6 +216,11 @@ export function Reels({
               </>
             )}
           </Row>
+          {clip && (
+            <Label size={13} color="#C8AE7D">
+              {today.reset}
+            </Label>
+          )}
           {clip ? (
             <>
               <Btn

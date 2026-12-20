@@ -6,6 +6,8 @@ import {
   luckySeed,
   drawNumbers,
   nextDraw,
+  gameCount,
+  dailyGames,
 } from "../src/lottery.ts";
 import { gated } from "../src/features.ts";
 import { readFileSync } from "node:fs";
@@ -77,15 +79,15 @@ test("Only earned rewards advance one selected game, new seed resets its round",
   await watch(false);
   assert.deepEqual(draws, {});
   await watch(true);
-  assert.equal(draws.kr.round, 0);
+  assert.equal(draws.kr.count, 2);
   await assert.rejects(watch(Promise.reject(new Error("offline"))));
-  assert.equal(draws.kr.round, 0);
+  assert.equal(draws.kr.count, 2);
   draws = nextDraw(draws, "jp", 8);
   await watch(true);
-  assert.equal(draws.kr.round, 1);
-  assert.equal(draws.jp.round, 0);
+  assert.equal(draws.kr.count, 3);
+  assert.equal(draws.jp.count, 2);
   assert.notDeepEqual(drawNumbers("kr", 7, 0), drawNumbers("kr", 7, 1));
-  assert.equal(nextDraw(draws, "kr", 9).kr.round, 0);
+  assert.equal(gameCount(draws, "kr", 9), 1);
 });
 test("Device defaults and local disclaimers cover all nine languages", () => {
   for (const [lang, game] of Object.entries({
@@ -109,4 +111,32 @@ test("Device defaults and local disclaimers cover all nine languages", () => {
     menu.ko.luck[8],
     "재미·행운용 참고 번호이며 당첨을 보장하지 않습니다. 실제 복권 구매 및 결과에 대한 책임은 본인에게 있습니다.",
   );
+});
+test("Each daily lottery starts free, appends distinct games, caps at five and resets", () => {
+  for (const game of Object.keys(games)) {
+    let draws = {};
+    const seed = (day) =>
+      luckySeed(
+        game,
+        "1995-01-01",
+        { id: 2, counts: [1, 2, 2, 2, 1] },
+        day,
+        42,
+      );
+    for (let n = 1; n <= 5; n++) {
+      const count = gameCount(JSON.parse(JSON.stringify(draws)), game, 101);
+      assert.equal(count, n);
+      const list = dailyGames(game, seed(101), count);
+      assert.equal(new Set(list.map((x) => JSON.stringify(x))).size, n);
+      assert.deepEqual(list, dailyGames(game, seed(101), 5).slice(0, n));
+      draws = nextDraw(draws, game, 101);
+    }
+    assert.equal(gameCount(draws, game, 101), 5);
+    assert.equal(gameCount(draws, game, 102), 1);
+    assert.equal(nextDraw(draws, game, 102)[game].count, 2);
+    assert.notDeepEqual(
+      dailyGames(game, seed(101), 5),
+      dailyGames(game, seed(102), 5),
+    );
+  }
 });

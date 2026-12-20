@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Film } from "./Photo";
 import type { Photo } from "./localPhoto";
 import { Glow, serif } from "./Artwork";
@@ -24,6 +25,7 @@ import {
   demo,
   displayName,
   friendLink,
+  localDay,
   partnerStem,
   portraitAge,
   relation,
@@ -63,6 +65,7 @@ export function visual(props: Context) {
     mate,
     pairMale,
     portraitVariants[age],
+    localDay(props.now),
   );
   const [strong, weak] = balance(c.counts);
   return {
@@ -122,6 +125,7 @@ export function PortraitCard({
   mode: "self" | "love" | "career";
 }) {
   const ref = useRef<View>(null);
+  const insets = useSafeAreaInsets();
   const [zoom, preview] = useState<number>();
   const { width, height } = useWindowDimensions();
   const { c, ui, mate, settings, roles, portrait, partner } = visual(ctx);
@@ -261,7 +265,8 @@ export function PortraitCard({
             flex: 1,
             backgroundColor: "#0E1015",
             padding: 20,
-            paddingVertical: 54,
+            paddingTop: 54,
+            paddingBottom: Math.max(insets.bottom, 16) + 16,
             gap: 12,
           }}
         >

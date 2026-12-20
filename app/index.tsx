@@ -1,8 +1,15 @@
+import { onboarding, type Draft } from "../src/draft";
 import { Settings, Lucky, menuCopy } from "../src/Options";
+import { dailyOpen, dateKey, type DailyAccess } from "../src/daily";
 import { nextDraw } from "../src/lottery";
 import { Face, faceUnlock } from "../src/Face";
 import { PhotoControls } from "../src/Photo";
-import { usePhoto, deletePhoto, type Photo } from "../src/localPhoto";
+import {
+  pendingPhoto,
+  usePhoto,
+  deletePhoto,
+  type Photo,
+} from "../src/localPhoto";
 import { LineIcon, serif } from "../src/Artwork";
 import {
   gated,
@@ -57,8 +64,10 @@ const defaults = {
   pairMale: false,
   visit: undefined as Visit | undefined,
 };
+const onboardingDraft = onboarding(AsyncStorage);
 const storage = "saju.v1";
 export default function App() {
+  const [birthDraft, restoreBirth] = useState<Draft>();
   const [data, set] = useState(defaults);
   const [ready, load] = useState(false);
   const [tab, go] = useState(0);
@@ -67,13 +76,19 @@ export default function App() {
   const [now, date] = useState(new Date());
   const [time, edit] = useState("08:00");
   const [busy, wait] = useState(false);
+  const draftCleared = useRef(false);
   const watching = useRef(false);
   const [deleting, remove] = useState("");
   useEffect(() => {
     AsyncStorage.getItem(storage)
-      .then((raw) => {
+      .then(async (raw) => {
+        const saved = raw ? JSON.parse(raw) : undefined;
+        if (!saved?.profiles?.length) {
+          restoreBirth(await onboardingDraft.restore().catch(() => undefined));
+          const photo = await pendingPhoto().catch(() => undefined);
+          if (photo) setDraft(photo);
+        }
         if (raw) {
-          const saved = JSON.parse(raw);
           delete saved.language;
           delete saved.details;
           set({ ...defaults, ...saved });
@@ -122,6 +137,15 @@ export default function App() {
   const query = useLocalSearchParams();
   const friend = invitation(query.friend, query.stem);
   const day = localDay(now);
+  useEffect(() => {
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+    const timer = setTimeout(
+      () => date(new Date()),
+      Math.max(1, midnight.getTime() - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [now]);
   const visit = attend(data.visit, day);
   const { ui } = vocabulary(lang);
   useEffect(() => {
@@ -129,10 +153,18 @@ export default function App() {
     set((old) => ({ ...old, visit: attend(old.visit, day) }));
   }, [ready, p, day, data.visit?.day]);
   useEffect(() => {
+    if (!data.profiles.length) draftCleared.current = false;
     if (ready)
-      AsyncStorage.setItem(storage, JSON.stringify(data)).catch(() =>
-        notice(w[33]),
-      );
+      AsyncStorage.setItem(storage, JSON.stringify(data))
+        .then(() => {
+          if (data.profiles.length && !draftCleared.current) {
+            return onboardingDraft.clear().then(() => {
+              draftCleared.current = true;
+              restoreBirth(undefined);
+            });
+          }
+        })
+        .catch(() => notice(w[33]));
   }, [ready, data, w]);
   const props = {
     p,
@@ -144,12 +176,16 @@ export default function App() {
     r: readings[l],
   };
 
-  async function watch(done: () => void) {
+  async function watch(done: (earnedDay: number) => void) {
     if (busy || watching.current) return;
     watching.current = true;
     wait(true);
     try {
-      await gated(reward, async () => done());
+      await gated(reward, async () => {
+        const earnedAt = new Date();
+        date(earnedAt);
+        done(localDay(earnedAt));
+      });
     } catch {
       notice(w[33]);
     } finally {
@@ -157,7 +193,21 @@ export default function App() {
       wait(false);
     }
   }
+  function unlockDaily(kind: keyof DailyAccess) {
+    if (dailyOpen(p.daily, kind, day)) return;
+    watch((earnedDay) =>
+      set((old) => ({
+        ...old,
+        profiles: old.profiles.map((x) =>
+          x.key === p.key
+            ? { ...x, daily: { ...x.daily, [kind]: dateKey(earnedDay) } }
+            : x,
+        ),
+      })),
+    );
+  }
   function unlock(i: number) {
+    if (i === 1) return unlockDaily("love");
     if (p.open.includes(i)) return;
     watch(() =>
       set((old) => ({
@@ -257,7 +307,14 @@ export default function App() {
           {!p || adding || editing ? (
             <>
               <Form
-                initialValue={editing}
+                initialValue={editing ?? (!p ? birthDraft : undefined)}
+                onDraft={
+                  p
+                    ? undefined
+                    : (b) => {
+                        void onboardingDraft.save(b).catch(() => notice(w[33]));
+                      }
+                }
                 extra={(skip) =>
                   editing ? (
                     <PhotoControls {...controls} />
@@ -387,15 +444,15 @@ export default function App() {
                   now={now}
                   region={region}
                   w={w}
-                  onDraw={(game, seed) =>
-                    watch(() =>
+                  onDraw={(game) =>
+                    watch((earnedDay) =>
                       set((old) => ({
                         ...old,
                         profiles: old.profiles.map((x) =>
                           x.key === p.key
                             ? {
                                 ...x,
-                                draws: nextDraw(x.draws ?? {}, game, seed),
+                                draws: nextDraw(x.draws ?? {}, game, earnedDay),
                               }
                             : x,
                         ),
@@ -414,7 +471,7 @@ export default function App() {
                   <Label color={ink} bold>
                     ✦ {ui[23]} · {visit.streak} {ui[24]}
                   </Label>
-                  <Today {...props} />
+                  <Today {...props} unlock={() => unlockDaily("insight")} />
                   <Card>
                     <Toggle
                       title={w[17]}

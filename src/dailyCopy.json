@@ -1,0 +1,407 @@
+{
+  "ko": {
+    "locked": "잠금",
+    "meet": "광고 보고 오늘의 가상 연애상대 보기",
+    "chem": "오늘의 궁합",
+    "reset": "내일 자정 새로 열려요",
+    "deep": "오늘의 운세 심층 풀이",
+    "caution": "조심할 시간",
+    "add": "광고 보고 {n}번째 게임 추가",
+    "full": "오늘의 5게임이 모두 열렸어요",
+    "tags": [
+      "차분함 · 배려",
+      "유쾌함 · 호기심",
+      "솔직함 · 설렘"
+    ],
+    "vibe": [
+      "말없이 걸어도 편한 사이예요.",
+      "가벼운 농담 한마디에 금세 가까워져요.",
+      "먼저 마음을 표현하면 상대도 마음을 열어요."
+    ],
+    "timing": [
+      "점심 무렵 단골 카페에서 인사를 나눠 보세요.",
+      "퇴근길에 들르는 모임에서 옆자리를 눈여겨보세요.",
+      "오전 산책길에 반가운 얼굴을 만날 수 있어요."
+    ],
+    "money": [
+      "결제 전에 배송비까지 비교해 보세요.",
+      "미뤄 둔 정산을 먼저 요청해 보세요.",
+      "큰 지출은 저녁에 한 번 더 살펴보세요."
+    ],
+    "work": [
+      "회의 전에 핵심 질문을 하나 적어 보세요.",
+      "초안을 일찍 공유하면 수정이 줄어요.",
+      "오전에 까다로운 일부터 마쳐 보세요."
+    ],
+    "love": [
+      "대답을 재촉하지 말고 조금 기다려 보세요.",
+      "둘만 아는 추억을 꺼내 보세요.",
+      "이번 주에 만날 날짜를 먼저 제안해 보세요."
+    ],
+    "reel": [
+      "오늘은 작은 배려가 오래 남아요.",
+      "호기심을 따라가면 뜻밖의 길이 열려요.",
+      "솔직한 한마디가 분위기를 바꿔요."
+    ]
+  },
+  "en": {
+    "locked": "Locked",
+    "meet": "Watch an ad to meet today’s virtual date",
+    "chem": "Chemistry",
+    "reset": "Refreshes at midnight",
+    "deep": "Today’s deeper reading",
+    "caution": "Take extra care",
+    "add": "Watch an ad to add game {n}",
+    "full": "All 5 games unlocked today",
+    "tags": [
+      "Calm · Considerate",
+      "Playful · Curious",
+      "Open · Romantic"
+    ],
+    "vibe": [
+      "Even a quiet walk feels easy together.",
+      "A shared joke breaks the ice.",
+      "Opening up first helps your date relax."
+    ],
+    "timing": [
+      "Say hello at your usual lunch spot.",
+      "Join a group after work and meet the person beside you.",
+      "Look out for a familiar face on your morning walk."
+    ],
+    "money": [
+      "Compare prices including delivery.",
+      "Follow up on a pending payment.",
+      "Revisit a big purchase tonight."
+    ],
+    "work": [
+      "Prepare one question before the meeting.",
+      "Share an early draft to avoid rework.",
+      "Tackle the toughest task before lunch."
+    ],
+    "love": [
+      "Give them time to reply.",
+      "Bring up a memory only you two share.",
+      "Suggest a day to meet this week."
+    ],
+    "reel": [
+      "A small kindness stays with someone today.",
+      "Curiosity opens an unexpected door.",
+      "A few honest words change the mood."
+    ]
+  },
+  "es": {
+    "locked": "Bloqueado",
+    "meet": "Mira un anuncio para conocer a tu cita virtual de hoy",
+    "chem": "Química",
+    "reset": "Se renueva a medianoche",
+    "deep": "Tu día en detalle",
+    "caution": "Ve con calma",
+    "add": "Mira un anuncio para añadir la jugada {n}",
+    "full": "Ya tienes las 5 jugadas de hoy",
+    "tags": [
+      "Calma · Atención",
+      "Humor · Curiosidad",
+      "Sinceridad · Ilusión"
+    ],
+    "vibe": [
+      "Hasta el silencio resulta cómodo al pasear juntos.",
+      "Una broma rompe el hielo entre ustedes.",
+      "Si das el primer paso, la otra persona se abre."
+    ],
+    "timing": [
+      "Saluda en tu café habitual a mediodía.",
+      "En una reunión después del trabajo, habla con quien se siente a tu lado.",
+      "Quizá veas una cara conocida en tu paseo matinal."
+    ],
+    "money": [
+      "Compara precios con el envío incluido.",
+      "Pregunta por ese pago pendiente.",
+      "Revisa esa compra grande esta noche."
+    ],
+    "work": [
+      "Lleva una pregunta a la reunión.",
+      "Comparte el borrador pronto para evitar cambios.",
+      "Resuelve lo más difícil antes de comer."
+    ],
+    "love": [
+      "Dale tiempo para responder.",
+      "Recuerda algo que solo ustedes dos conocen.",
+      "Propón un día para verse esta semana."
+    ],
+    "reel": [
+      "Un pequeño gesto deja huella hoy.",
+      "La curiosidad abre una puerta inesperada.",
+      "Unas palabras sinceras cambian el ambiente."
+    ]
+  },
+  "pt": {
+    "locked": "Bloqueado",
+    "meet": "Veja um anúncio para conhecer seu par virtual de hoje",
+    "chem": "Química",
+    "reset": "Renova à meia-noite",
+    "deep": "Seu dia em detalhes",
+    "caution": "Redobre a atenção",
+    "add": "Veja um anúncio para adicionar o jogo {n}",
+    "full": "Os 5 jogos de hoje estão liberados",
+    "tags": [
+      "Calma · Carinho",
+      "Humor · Curiosidade",
+      "Sinceridade · Romance"
+    ],
+    "vibe": [
+      "Até o silêncio é gostoso quando vocês caminham juntos.",
+      "Uma brincadeira quebra o gelo entre vocês.",
+      "Se você se abrir, seu par também vai se soltar."
+    ],
+    "timing": [
+      "Puxe papo no café de sempre na hora do almoço.",
+      "Depois do trabalho, converse com quem sentar ao seu lado no encontro.",
+      "Procure um rosto familiar na caminhada da manhã."
+    ],
+    "money": [
+      "Compare preços com o frete incluído.",
+      "Pergunte sobre aquele pagamento pendente.",
+      "Revise a compra maior à noite."
+    ],
+    "work": [
+      "Prepare uma pergunta para a reunião.",
+      "Mostre o rascunho cedo para evitar retrabalho.",
+      "Resolva o mais difícil antes do almoço."
+    ],
+    "love": [
+      "Dê tempo para a pessoa responder.",
+      "Relembre um momento só de vocês.",
+      "Sugira um dia para se verem esta semana."
+    ],
+    "reel": [
+      "Um gesto de carinho deixa sua marca hoje.",
+      "A curiosidade abre uma porta inesperada.",
+      "Uma frase sincera muda o clima."
+    ]
+  },
+  "fr": {
+    "locked": "Verrouillé",
+    "meet": "Regarde une pub pour découvrir ton rendez-vous virtuel du jour",
+    "chem": "Alchimie",
+    "reset": "Du nouveau à minuit",
+    "deep": "Ta journée en détail",
+    "caution": "Reste vigilant",
+    "add": "Regarde une pub pour ajouter la grille {n}",
+    "full": "Les 5 grilles du jour sont débloquées",
+    "tags": [
+      "Calme · Attention",
+      "Humour · Curiosité",
+      "Franchise · Tendresse"
+    ],
+    "vibe": [
+      "Même le silence est doux quand vous marchez ensemble.",
+      "Une blague suffit à briser la glace.",
+      "Si tu te confies, l’autre se livre aussi."
+    ],
+    "timing": [
+      "Dis bonjour au café du coin à midi.",
+      "Après le travail, parle à la personne assise à côté de toi.",
+      "Une tête connue pourrait croiser ton chemin ce matin."
+    ],
+    "money": [
+      "Compare les prix, livraison comprise.",
+      "Relance la personne qui te doit un paiement.",
+      "Repense à ce gros achat ce soir."
+    ],
+    "work": [
+      "Prépare une question pour la réunion.",
+      "Montre vite ton brouillon pour éviter les retouches.",
+      "Fais le plus dur avant midi."
+    ],
+    "love": [
+      "Laisse à l’autre le temps de répondre.",
+      "Évoque un souvenir rien qu’à vous.",
+      "Propose un jour pour vous voir cette semaine."
+    ],
+    "reel": [
+      "Une petite attention marque les esprits.",
+      "Ta curiosité ouvre une porte inattendue.",
+      "Quelques mots sincères changent l’ambiance."
+    ]
+  },
+  "de": {
+    "locked": "Gesperrt",
+    "meet": "Werbung ansehen und dein virtuelles Date für heute entdecken",
+    "chem": "Eure Chemie",
+    "reset": "Ab Mitternacht wieder neu",
+    "deep": "Dein Tag im Detail",
+    "caution": "Besonders aufpassen",
+    "add": "Werbung ansehen und Tipp {n} hinzufügen",
+    "full": "Alle 5 Tipps für heute sind frei",
+    "tags": [
+      "Ruhe · Rücksicht",
+      "Humor · Neugier",
+      "Offenheit · Romantik"
+    ],
+    "vibe": [
+      "Beim Spaziergang fühlt sich selbst Stille gut an.",
+      "Ein kleiner Witz bricht das Eis.",
+      "Wenn du dich öffnest, fällt es deinem Date auch leichter."
+    ],
+    "timing": [
+      "Sag mittags in deinem Stammcafé Hallo.",
+      "Sprich nach Feierabend die Person neben dir an.",
+      "Beim Morgenspaziergang könntest du ein bekanntes Gesicht sehen."
+    ],
+    "money": [
+      "Vergleiche Preise samt Versandkosten.",
+      "Frag nach der ausstehenden Zahlung.",
+      "Überdenke den großen Kauf heute Abend."
+    ],
+    "work": [
+      "Bereite eine Frage für die Besprechung vor.",
+      "Zeige deinen Entwurf früh, um Nacharbeit zu sparen.",
+      "Erledige das Schwierigste vor dem Mittagessen."
+    ],
+    "love": [
+      "Lass deinem Gegenüber Zeit zum Antworten.",
+      "Erinnere an einen gemeinsamen Moment.",
+      "Schlag einen Tag für ein Treffen diese Woche vor."
+    ],
+    "reel": [
+      "Eine kleine Geste bleibt heute in Erinnerung.",
+      "Neugier öffnet eine unerwartete Tür.",
+      "Ein ehrliches Wort verändert die Stimmung."
+    ]
+  },
+  "ru": {
+    "locked": "Закрыто",
+    "meet": "Посмотреть рекламу и узнать свою виртуальную пару на сегодня",
+    "chem": "Совместимость",
+    "reset": "Обновление в полночь",
+    "deep": "Подробный прогноз на сегодня",
+    "caution": "Время для осторожности",
+    "add": "Посмотреть рекламу и добавить игру № {n}",
+    "full": "Все 5 игр на сегодня открыты",
+    "tags": [
+      "Спокойствие · Забота",
+      "Юмор · Любопытство",
+      "Искренность · Романтика"
+    ],
+    "vibe": [
+      "Вам уютно даже молча гулять вдвоём.",
+      "Одна шутка поможет вам сблизиться.",
+      "Ваша искренность поможет собеседнику раскрыться."
+    ],
+    "timing": [
+      "Поздоровайтесь с кем-нибудь в любимом кафе за обедом.",
+      "После работы на встрече заговорите с соседом по столику.",
+      "На утренней прогулке можно встретить знакомое лицо."
+    ],
+    "money": [
+      "Сравните цены с учётом доставки.",
+      "Напомните о платеже, который задерживается.",
+      "Вечером ещё раз обдумайте крупную покупку."
+    ],
+    "work": [
+      "Подготовьте один вопрос к встрече.",
+      "Покажите черновик пораньше, чтобы было меньше правок.",
+      "Завершите самое трудное до обеда."
+    ],
+    "love": [
+      "Дайте человеку время ответить.",
+      "Вспомните то, что знаете только вы двое.",
+      "Предложите день для встречи на этой неделе."
+    ],
+    "reel": [
+      "Сегодня запомнится небольшой знак внимания.",
+      "Любопытство откроет неожиданный путь.",
+      "Пара искренних слов изменит настроение."
+    ]
+  },
+  "ja": {
+    "locked": "ロック中",
+    "meet": "広告を見て今日のバーチャル恋人に会う",
+    "chem": "今日の相性",
+    "reset": "午前0時に更新されます",
+    "deep": "今日の運勢を深掘り",
+    "caution": "注意したい時間帯",
+    "add": "広告を見て{n}口目を追加",
+    "full": "今日の5口がすべて開きました",
+    "tags": [
+      "穏やか · 思いやり",
+      "ユーモア · 好奇心",
+      "素直 · ときめき"
+    ],
+    "vibe": [
+      "黙って歩いていても心地よい二人です。",
+      "ちょっとした冗談で距離が縮まります。",
+      "あなたが素直になると相手も心を開きます。"
+    ],
+    "timing": [
+      "お昼に行きつけのカフェで挨拶してみて。",
+      "仕事帰りの集まりで隣の人に話しかけてみて。",
+      "朝の散歩で懐かしい顔に出会えそうです。"
+    ],
+    "money": [
+      "送料を含めて価格を比べてみて。",
+      "保留中の入金を確認しましょう。",
+      "大きな買い物は夜にもう一度考えてみて。"
+    ],
+    "work": [
+      "会議の前に質問を一つ用意してみて。",
+      "早めに下書きを共有すると手直しが減ります。",
+      "難しい仕事は午前中に済ませましょう。"
+    ],
+    "love": [
+      "返事は急かさずに待ってみて。",
+      "二人だけの思い出を話してみて。",
+      "今週会える日を提案してみて。"
+    ],
+    "reel": [
+      "今日は小さな気遣いが心に残ります。",
+      "好奇心が思いがけない扉を開きます。",
+      "素直な一言で場の空気が変わります。"
+    ]
+  },
+  "zh": {
+    "locked": "尚未解锁",
+    "meet": "看广告，认识今天的虚拟恋人",
+    "chem": "今日默契度",
+    "reset": "午夜零点更新",
+    "deep": "今日运势详解",
+    "caution": "需要留心的时段",
+    "add": "看广告添加第{n}注",
+    "full": "今天的5注已全部解锁",
+    "tags": [
+      "沉稳 · 体贴",
+      "幽默 · 好奇",
+      "坦率 · 心动"
+    ],
+    "vibe": [
+      "两个人安静地散步也很自在。",
+      "一句玩笑就能拉近你们的距离。",
+      "你先说出心里话，对方也更愿意敞开心扉。"
+    ],
+    "timing": [
+      "中午在常去的咖啡店主动打个招呼。",
+      "下班聚会时，和身边的人聊聊。",
+      "早上散步时可能会遇见熟悉的面孔。"
+    ],
+    "money": [
+      "比价时记得算上运费。",
+      "问问那笔还没到账的款项。",
+      "大额消费不妨等到晚上再考虑。"
+    ],
+    "work": [
+      "开会前准备一个问题。",
+      "早点分享初稿，能减少返工。",
+      "上午先完成最棘手的任务。"
+    ],
+    "love": [
+      "给对方一点时间回复。",
+      "聊聊只有你们知道的回忆。",
+      "主动提议这周见面的日期。"
+    ],
+    "reel": [
+      "今天，一点体贴就能让人记很久。",
+      "好奇心会为你打开意想不到的门。",
+      "一句真心话就能改变气氛。"
+    ]
+  }
+}

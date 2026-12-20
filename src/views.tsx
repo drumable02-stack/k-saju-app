@@ -1,3 +1,6 @@
+import { DeepDay, LoveLock, LoveReading } from "./DayCards";
+import { dailyOpen, type DailyAccess } from "./daily";
+import { localDay, menuIds, matchScore } from "./features";
 import type { Draws } from "./lottery";
 import { Film, PhotoControls, type PhotoProps } from "./Photo";
 import { faceCopy } from "./localPhoto";
@@ -11,7 +14,6 @@ import {
   type Context,
 } from "./experience";
 import { Reels } from "./Reels";
-import { menuIds, matchScore } from "./features";
 import { balance, chemistry, compare, report } from "./insight";
 import { library } from "./library";
 import { appName } from "./words";
@@ -20,7 +22,12 @@ import { Image, View, Text, Pressable } from "react-native";
 import { chart, icons, daily, yearStem, type Birth } from "./chart";
 import { Card, Row, Btn, Label, Form, ink, notice } from "./ui";
 import { png } from "./services";
-export type Profile = Birth & { open: number[]; key: string; draws?: Draws };
+export type Profile = Birth & {
+  open: number[];
+  key: string;
+  daily?: DailyAccess;
+  draws?: Draws;
+};
 type Props = Context & {
   p: Profile;
   w: string[];
@@ -42,7 +49,8 @@ const animals = [
   "🐕",
   "🐖",
 ];
-export function Today({ p, w, r, now, lang }: Props) {
+export function Today({ unlock, ...ctx }: Props & { unlock: () => void }) {
+  const { p, w, r, now, lang } = ctx;
   const [offset, set] = useState(0);
   const month = new Date(now.getFullYear(), now.getMonth() + offset, 1);
   const id = chart(p).id,
@@ -71,6 +79,7 @@ export function Today({ p, w, r, now, lang }: Props) {
           {r[10 + energy(day)]}
         </Label>
       </View>
+      <DeepDay ctx={ctx} unlock={unlock} />
       <Card>
         <Row>
           <Btn title="‹" on={() => set(offset - 1)} />
@@ -173,6 +182,9 @@ export function Mine({
   const ctx = { lang, p, w, r, now, visit, pairMale };
   const { ui, labels } = vocabulary(lang);
   const menu = [w[22], w[23], w[24], ui[8], ui[6], ui[7], ui[9], ui[10]];
+  const day = localDay(now);
+  const isOpen = (i: number) =>
+    i === 1 ? dailyOpen(p.daily, "love", day) : p.open.includes(i);
   const [expanded, expand] = useState<number>();
 
   const exportCard = async (share: boolean) => {
@@ -307,7 +319,7 @@ export function Mine({
                 {order + 3} · {menu[i]}
               </Label>
             </View>
-            {expanded === i && p.open.includes(i) && (
+            {expanded === i && isOpen(i) && (
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={ui[34]}
@@ -320,7 +332,15 @@ export function Mine({
               </Pressable>
             )}
           </View>
-          {!p.open.includes(i) ? (
+          {i === 1 && !isOpen(i) ? (
+            <LoveLock
+              lang={lang}
+              on={() => {
+                expand(i);
+                unlock(i);
+              }}
+            />
+          ) : !isOpen(i) ? (
             <Btn
               title={"▷  " + w[26]}
               on={() => {
@@ -335,6 +355,7 @@ export function Mine({
               )}
               {expanded === i && (
                 <>
+                  {i === 1 && <LoveReading ctx={ctx} />}
                   {(i === 1 || i === 2) && (
                     <PortraitCard
                       ctx={ctx}
@@ -389,7 +410,7 @@ export function Mine({
           )}
         </Card>
       ))}
-      <Reels ctx={ctx} lock={lock} />
+      <Reels key={day} ctx={ctx} lock={lock} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useEvent } from "expo";
 import { VideoView, useVideoPlayer } from "expo-video";
 import {
@@ -26,6 +27,7 @@ export function ClipPreview({
   close: () => void;
   share: (target: string) => Promise<boolean>;
 }) {
+  const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const t = menuCopy(lang).video;
   const player = useVideoPlayer(uri, (video) => {
@@ -60,7 +62,8 @@ export function ClipPreview({
         style={{ backgroundColor: "#0E1015" }}
         contentContainerStyle={{
           paddingHorizontal: 20,
-          paddingVertical: 34,
+          paddingTop: 34,
+          paddingBottom: Math.max(insets.bottom, 16) + 16,
           gap: 14,
           maxWidth: 560,
           width: "100%",

@@ -5,11 +5,14 @@ import { Btn, Label, notice, champagne, ink } from "./ui";
 import { LineIcon, serif } from "./Artwork";
 import {
   defaultGame,
-  drawNumbers,
+  dailyGames,
+  gameCount,
   games,
   luckySeed,
   type Game,
 } from "./lottery";
+import { portraitSeed } from "./profile";
+import { dailyCopy } from "./DayCards";
 import { localDay } from "./features";
 import { chart } from "./chart";
 import { shareText } from "./experience";
@@ -161,27 +164,31 @@ export function Lucky({
   region?: string;
   w: string[];
   now: Date;
-  onDraw: (game: Game, seed: number) => void;
+  onDraw: (game: Game) => void;
 }) {
   const t = menuCopy(lang).luck;
   const [game, select] = useState(() => defaultGame(lang, region));
   const [open, show] = useState(false);
   const g = games[game],
     c = chart(p);
-  const seed = luckySeed(game, p.date, c, localDay(now));
-  const entry = p.draws?.[game];
-  const result =
-    entry?.seed === seed ? drawNumbers(game, seed, entry.round) : null;
-  const text = result
-    ? [
-        g.name,
-        result.main.join(" · "),
-        result.bonus.length ? g.ball + " " + result.bonus.join(" · ") : "",
-        t[8],
+  const day = localDay(now),
+    copy = dailyCopy(lang);
+  const seed = luckySeed(game, p.date, c, day, portraitSeed(p, c.rows));
+  const count = gameCount(p.draws, game, day);
+  const results = dailyGames(game, seed, count);
+  const text = [
+    g.name,
+    ...results.map(({ main, bonus }, i) =>
+      [
+        String(i + 1) + ".",
+        main.join(" · "),
+        bonus.length ? g.ball + " " + bonus.join(" · ") : "",
       ]
-        .filter(Boolean)
-        .join("\n")
-    : "";
+        .join(" ")
+        .trim(),
+    ),
+    t[8],
+  ].join("\n");
   return (
     <>
       <View style={{ gap: 9, paddingTop: 9 }}>
@@ -256,11 +263,14 @@ export function Lucky({
           </View>
         )}
       </View>
+      <Label size={13} color="#A6AEBF">
+        {t[8]}
+      </Label>
       <View
         style={{
-          gap: 15,
+          gap: 12,
           alignItems: "center",
-          paddingVertical: 22,
+          paddingVertical: 4,
           borderBottomColor: "#232734",
           borderBottomWidth: 1,
         }}
@@ -271,33 +281,45 @@ export function Lucky({
             ? "   +   " + g.ball + "  " + g.extra + " × (1–" + g.limit + ")"
             : ""}
         </Label>
-        <Balls count={g.count} values={result?.main} />
-        {!!g.extra && <Balls count={g.extra} bonus values={result?.bonus} />}
+        {results.map(({ main, bonus }, i) => (
+          <View key={i} style={{ width: "100%", alignItems: "center", gap: 7 }}>
+            <Balls count={g.count} values={main} />
+            {!!g.extra && <Balls count={g.extra} bonus values={bonus} />}
+          </View>
+        ))}
+        <Label color={champagne} size={14}>
+          {count} / 5{count < 5 ? "   ·   " + copy.reset : ""}
+        </Label>
       </View>
-      <Btn active title={result ? t[3] : t[2]} on={() => onDraw(game, seed)} />
-      {result && (
-        <View style={{ flexDirection: "row", gap: 12 }}>
-          <View style={{ flex: 1 }}>
-            <Btn
-              title={t[4]}
-              on={() =>
-                Clipboard.setStringAsync(text)
-                  .then((ok) => notice(ok ? t[5] : w[33]))
-                  .catch(() => notice(w[33]))
-              }
-            />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Btn
-              title={t[6]}
-              on={() => shareText(text).catch(() => notice(w[33]))}
-            />
-          </View>
-        </View>
+      {count < 5 ? (
+        <Btn
+          active
+          title={copy.add.replace("{n}", String(count + 1))}
+          on={() => onDraw(game)}
+        />
+      ) : (
+        <Label bold>
+          {copy.full} · {copy.reset}
+        </Label>
       )}
-      <Label size={13} color="#A6AEBF">
-        {t[8]}
-      </Label>
+      <View style={{ flexDirection: "row", gap: 12 }}>
+        <View style={{ flex: 1 }}>
+          <Btn
+            title={t[4]}
+            on={() =>
+              Clipboard.setStringAsync(text)
+                .then((ok) => notice(ok ? t[5] : w[33]))
+                .catch(() => notice(w[33]))
+            }
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Btn
+            title={t[6]}
+            on={() => shareText(text).catch(() => notice(w[33]))}
+          />
+        </View>
+      </View>
     </>
   );
 }
