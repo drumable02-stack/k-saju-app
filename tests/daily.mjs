@@ -183,3 +183,26 @@ test("All nine calendar translations explain five distinct pairs and every legen
     for (const reason of calendar.reasons) assert.ok(reason.trim(), lang);
   }
 });
+
+test("Nine languages cover every birth pillar, animal and element", () => {
+  const guides = JSON.parse(readFileSync("src/pillarCopy.json", "utf8"));
+  assert.deepEqual(Object.keys(guides).sort(), Object.keys(messages).sort());
+  for (const [lang, g] of Object.entries(guides)) {
+    for (const k of ["title", "hint", "support", "nourish"])
+      assert.ok(g[k]?.trim(), lang + k);
+    for (const [entries, n] of [
+      [g.roles, 4],
+      [g.animals, 12],
+      [g.traits, 5],
+    ]) {
+      assert.equal(entries.length, n, lang);
+      assert.equal(
+        new Set(entries.map((x) => (Array.isArray(x) ? x[0] : x))).size,
+        n,
+        lang,
+      );
+      for (const value of entries.flat()) assert.ok(value.trim(), lang);
+    }
+    for (const animal of g.animals) assert.equal(animal.length, 2, lang);
+  }
+});

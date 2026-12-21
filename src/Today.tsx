@@ -1,3 +1,4 @@
+import { Pillars, PillarDetail } from "./Pillars";
 import { useState } from "react";
 import { Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -71,6 +72,8 @@ export function Today({ ctx, free, prompt, respond, lucky, unlock }: Props) {
   const close = () => show(undefined);
   const month = new Date(now.getFullYear(), now.getMonth() + offset, 1);
   const id = c.id;
+  const [active, choose] = useState<number>();
+  const pillars = { rows: c.rows, lang, w, active, choose };
   const [help, setHelp] = useState(false);
   const cal = copy.calendar;
   const support = supportingElement(id);
@@ -350,7 +353,11 @@ export function Today({ ctx, free, prompt, respond, lucky, unlock }: Props) {
                   borderRadius: 14,
                   borderWidth: 1,
                   borderColor: n === today ? champagne : "transparent",
-                  backgroundColor: active ? "#342E24" : "#151821",
+                  backgroundColor: active
+                    ? brown
+                    : favorable(x)
+                      ? green
+                      : "#151821",
                 }}
               >
                 <Label size={11} color={muted}>
@@ -633,6 +640,10 @@ export function Today({ ctx, free, prompt, respond, lucky, unlock }: Props) {
                 );
               })}
             </View>
+          </Card>
+          <Card>
+            <Pillars {...pillars} />
+            <PillarDetail {...pillars} />
           </Card>
         </>
       )}{" "}

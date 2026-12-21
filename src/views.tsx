@@ -1,3 +1,4 @@
+import { Pillars, PillarDetail } from "./Pillars";
 import { LoveLock, LoveReading } from "./DayCards";
 import { dailyOpen, type DailyAccess } from "./daily";
 import { localDay, menuIds, matchScore } from "./features";
@@ -35,20 +36,6 @@ type Props = Context & {
   now: Date;
   lang: string;
 };
-const animals = [
-  "🐀",
-  "🐂",
-  "🐅",
-  "🐇",
-  "🐉",
-  "🐍",
-  "🐎",
-  "🐑",
-  "🐒",
-  "🐓",
-  "🐕",
-  "🐖",
-];
 function Paragraph({ text }: { text: string }) {
   return (
     <Text style={{ fontSize: 17, lineHeight: 28, color: "#D5D8E1" }}>
@@ -86,6 +73,8 @@ export function Mine({
   const { ui, labels } = vocabulary(lang);
   const menu = [w[22], w[23], w[24], ui[8], ui[6], ui[7], ui[9], ui[10]];
   const day = localDay(now);
+  const [active, choose] = useState<number>();
+  const pillars = { rows: c.rows, lang, w, active, choose };
   const isOpen = (i: number) =>
     i === 1 ? dailyOpen(p.daily, "love", day) : p.open.includes(i);
   const [expanded, expand] = useState<number>();
@@ -150,18 +139,9 @@ export function Mine({
           >
             {profiles[lang][c.id >> 1][0]}
           </Text>
-          <Row>
-            {c.rows.map(({ id, branch }, i) => (
-              <View style={{ alignItems: "center" }} key={i}>
-                <Label size={13}>{w[41 + i]}</Label>
-                <Label size={18}>
-                  {icons[id]}
-                  {animals[branch]}
-                </Label>
-              </View>
-            ))}
-          </Row>
+          <Pillars {...pillars} />
         </View>
+        <PillarDetail {...pillars} />
         <Row>
           {[false, true].map((v, i) => (
             <Btn

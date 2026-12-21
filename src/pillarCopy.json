@@ -1,0 +1,410 @@
+{
+  "ko": {
+    "title": "내 사주의 기둥",
+    "hint": "기둥을 눌러 동물과 오행의 뜻을 살펴보세요.",
+    "support": "돕는 기운",
+    "nourish": "키우는 기운",
+    "roles": [
+      "첫인상과 자라온 환경, 삶의 큰 흐름을 보여 줘요.",
+      "일터에서 실력을 발휘하고 사람들과 어울리는 방식을 보여 줘요.",
+      "꾸밈없는 내 성향과 가까운 사람을 대하는 모습을 보여 줘요.",
+      "마음 깊이 바라는 것과 인생 후반의 방향을 보여 줘요."
+    ],
+    "animals": [
+      ["쥐 · 눈치와 재치", "작은 변화에서도 기회를 찾아요."],
+      ["소 · 꾸준함과 신뢰", "약속을 지키며 믿음을 쌓아요."],
+      ["호랑이 · 용기와 도전", "낯선 길에도 먼저 발을 내디뎌요."],
+      ["토끼 · 배려와 감각", "상대의 마음을 살피며 말을 골라요."],
+      ["용 · 큰 꿈과 추진력", "큰 그림을 그리고 사람들을 이끌어요."],
+      ["뱀 · 통찰과 신중함", "충분히 살핀 뒤 움직일 때를 골라요."],
+      ["말 · 자유와 활력", "직접 뛰어들 때 힘이 나요."],
+      ["양 · 온기와 조화", "서로 다른 의견을 부드럽게 이어요."],
+      ["원숭이 · 호기심과 기지", "막힌 곳에서 새로운 방법을 찾아요."],
+      ["닭 · 꼼꼼함과 정리", "작은 차이를 짚어 완성도를 높여요."],
+      ["개 · 의리와 책임감", "어려울 때도 소중한 사람 곁을 지켜요."],
+      ["돼지 · 여유와 너그러움", "좋은 것을 함께 나누며 가까워져요."]
+    ],
+    "traits": [
+      "새 길을 여는 성장과 추진력",
+      "마음을 드러내는 열정과 표현력",
+      "중심을 잡는 안정감과 책임감",
+      "핵심을 짚는 판단력과 결단력",
+      "흐름을 읽는 유연함과 지혜"
+    ]
+  },
+  "en": {
+    "title": "Your birth pillars",
+    "hint": "Tap a pillar to explore its animal and element.",
+    "support": "Supported by",
+    "nourish": "Nourishes",
+    "roles": [
+      "First impressions, your early surroundings and the broad arc of your life.",
+      "How you work, build a career and find your place in a group.",
+      "Who you are at heart and how you connect with those closest to you.",
+      "Your private ambitions and the direction you grow in later in life."
+    ],
+    "animals": [
+      ["Rat · Quick thinking", "You spot openings in small changes."],
+      ["Ox · Steady trust", "You build trust by keeping your word."],
+      ["Tiger · Courage", "You take the first step into unfamiliar territory."],
+      [
+        "Rabbit · Tact",
+        "You sense how others feel and choose your words with care."
+      ],
+      ["Dragon · Vision and drive", "You rally people around a bold idea."],
+      ["Snake · Insight", "You watch closely before choosing your moment."],
+      [
+        "Horse · Independence",
+        "You come alive when you can set your own pace."
+      ],
+      ["Goat · Harmony", "You bring different voices together gently."],
+      [
+        "Monkey · Ingenuity",
+        "You find a new route when the usual one is blocked."
+      ],
+      [
+        "Rooster · Precision",
+        "You notice details that make the whole thing work."
+      ],
+      ["Dog · Loyalty", "You stay beside people through hard times."],
+      ["Pig · Generosity", "You connect by sharing what you enjoy."]
+    ],
+    "traits": [
+      "Growth and the drive to start something new",
+      "Warmth and the courage to express yourself",
+      "Stability and a sense of responsibility",
+      "Clarity and decisive judgment",
+      "Flexibility and intuitive wisdom"
+    ]
+  },
+  "es": {
+    "title": "Los pilares de tu nacimiento",
+    "hint": "Toca un pilar para conocer su animal y su elemento.",
+    "support": "Recibe apoyo de",
+    "nourish": "Nutre a",
+    "roles": [
+      "Tu primera impresión, el entorno de tu infancia y el rumbo general de tu vida.",
+      "Cómo trabajas, creces profesionalmente y te relacionas en grupo.",
+      "Tu forma de ser más íntima y tus vínculos más cercanos.",
+      "Tus deseos más profundos y el rumbo que tomas con los años."
+    ],
+    "animals": [
+      ["Rata · Agilidad mental", "Detectas oportunidades en pequeños cambios."],
+      [
+        "Buey · Constancia",
+        "Te ganas la confianza de los demás cumpliendo tu palabra."
+      ],
+      ["Tigre · Valentía", "Das el primer paso en terreno desconocido."],
+      [
+        "Conejo · Tacto",
+        "Eliges tus palabras pensando en cómo se siente la otra persona."
+      ],
+      [
+        "Dragón · Visión e impulso",
+        "Contagias tu entusiasmo por los grandes proyectos."
+      ],
+      [
+        "Serpiente · Intuición",
+        "Observas antes de elegir el momento de actuar."
+      ],
+      [
+        "Caballo · Libertad",
+        "Te llenas de energía cuando marcas tu propio ritmo."
+      ],
+      ["Cabra · Armonía", "Acercas posturas sin forzar acuerdos."],
+      ["Mono · Ingenio", "Si un camino se cierra, encuentras otro."],
+      [
+        "Gallo · Precisión",
+        "Te fijas en los detalles que marcan la diferencia."
+      ],
+      ["Perro · Lealtad", "Acompañas a los tuyos en los momentos difíciles."],
+      ["Cerdo · Generosidad", "Creas vínculos al compartir lo que disfrutas."]
+    ],
+    "traits": [
+      "Crecimiento e iniciativa",
+      "Calidez y facilidad para expresarte",
+      "Estabilidad y sentido de la responsabilidad",
+      "Claridad y firmeza al decidir",
+      "Flexibilidad y sabiduría intuitiva"
+    ]
+  },
+  "pt": {
+    "title": "Seus pilares de nascimento",
+    "hint": "Toque em um pilar para conhecer o animal e o elemento dele.",
+    "support": "Recebe apoio de",
+    "nourish": "Fortalece",
+    "roles": [
+      "A primeira impressão que você passa, suas raízes e o rumo da sua vida.",
+      "Como você trabalha, cresce na carreira e convive em grupo.",
+      "Seu jeito mais autêntico e seus vínculos mais próximos.",
+      "Seus desejos mais íntimos e os caminhos da maturidade."
+    ],
+    "animals": [
+      ["Rato · Agilidade", "Você percebe oportunidades em pequenas mudanças."],
+      [
+        "Boi · Constância",
+        "Você conquista confiança ao cumprir o que promete."
+      ],
+      ["Tigre · Coragem", "Você dá o primeiro passo em terreno desconhecido."],
+      [
+        "Coelho · Delicadeza",
+        "Você escolhe as palavras pensando no que o outro sente."
+      ],
+      [
+        "Dragão · Visão e iniciativa",
+        "Você mobiliza as pessoas em torno de grandes ideias."
+      ],
+      [
+        "Serpente · Percepção",
+        "Você observa antes de escolher a hora de agir."
+      ],
+      ["Cavalo · Liberdade", "Você ganha energia ao seguir seu próprio ritmo."],
+      ["Cabra · Harmonia", "Você aproxima pessoas com opiniões diferentes."],
+      [
+        "Macaco · Criatividade",
+        "Você encontra outra saída quando o plano falha."
+      ],
+      ["Galo · Precisão", "Você percebe os detalhes que fazem a diferença."],
+      [
+        "Cão · Lealdade",
+        "Você fica ao lado de quem ama nos momentos difíceis."
+      ],
+      ["Porco · Generosidade", "Você cria laços ao compartilhar o que gosta."]
+    ],
+    "traits": [
+      "Crescimento e iniciativa",
+      "Calor humano e expressão",
+      "Estabilidade e responsabilidade",
+      "Clareza e firmeza nas decisões",
+      "Flexibilidade e sabedoria intuitiva"
+    ]
+  },
+  "fr": {
+    "title": "Vos piliers de naissance",
+    "hint": "Touchez un pilier pour découvrir son animal et son élément.",
+    "support": "Soutien reçu",
+    "nourish": "Soutien apporté",
+    "roles": [
+      "La première impression que vous donnez, vos racines et les grandes lignes de votre parcours.",
+      "Votre façon de travailler, de faire carrière et de trouver votre place en groupe.",
+      "Votre nature profonde et vos liens avec vos proches.",
+      "Vos aspirations intimes et la direction que vous prenez avec l’âge."
+    ],
+    "animals": [
+      [
+        "Rat · Vivacité",
+        "Vous repérez les occasions dans les petits changements."
+      ],
+      ["Buffle · Constance", "Vous inspirez confiance en tenant parole."],
+      ["Tigre · Courage", "Vous faites le premier pas en terrain inconnu."],
+      [
+        "Lapin · Tact",
+        "Vous choisissez vos mots selon ce que ressent l’autre."
+      ],
+      [
+        "Dragon · Ambition et élan",
+        "Vous rassemblez autour de grands projets."
+      ],
+      [
+        "Serpent · Perspicacité",
+        "Vous observez avant de choisir le bon moment."
+      ],
+      ["Cheval · Liberté", "Vous trouvez votre élan en allant à votre rythme."],
+      ["Chèvre · Harmonie", "Vous rapprochez les points de vue en douceur."],
+      [
+        "Singe · Ingéniosité",
+        "Vous trouvez une autre voie face à un obstacle."
+      ],
+      ["Coq · Précision", "Vous voyez les détails qui changent tout."],
+      [
+        "Chien · Loyauté",
+        "Vous restez aux côtés de vos proches dans les épreuves."
+      ],
+      [
+        "Cochon · Générosité",
+        "Vous créez des liens en partageant vos plaisirs."
+      ]
+    ],
+    "traits": [
+      "Croissance et esprit d’initiative",
+      "Chaleur et aisance à s’exprimer",
+      "Stabilité et sens des responsabilités",
+      "Clarté et fermeté dans les décisions",
+      "Souplesse et sagesse intuitive"
+    ]
+  },
+  "de": {
+    "title": "Deine Geburtssäulen",
+    "hint": "Tippe auf eine Säule, um ihr Tier und Element zu entdecken.",
+    "support": "Gestärkt durch",
+    "nourish": "Stärkt",
+    "roles": [
+      "Dein erster Eindruck, deine Herkunft und die großen Linien deines Lebens.",
+      "Wie du arbeitest, beruflich wächst und deinen Platz in Gruppen findest.",
+      "Dein wahres Wesen und deine engsten Beziehungen.",
+      "Deine innersten Wünsche und dein Weg in späteren Jahren."
+    ],
+    "animals": [
+      [
+        "Ratte · Geistesgegenwart",
+        "Du entdeckst Chancen in kleinen Veränderungen."
+      ],
+      [
+        "Büffel · Beständigkeit",
+        "Du schaffst Vertrauen, indem du Wort hältst."
+      ],
+      ["Tiger · Mut", "Du wagst den ersten Schritt ins Unbekannte."],
+      [
+        "Hase · Feingefühl",
+        "Du spürst, wie es anderen geht, und wählst deine Worte mit Bedacht."
+      ],
+      [
+        "Drache · Weitblick und Tatkraft",
+        "Du begeisterst andere für große Ideen."
+      ],
+      [
+        "Schlange · Scharfsinn",
+        "Du beobachtest genau und wartest auf den richtigen Moment."
+      ],
+      [
+        "Pferd · Freiheit",
+        "Du blühst auf, wenn du dein Tempo selbst bestimmst."
+      ],
+      ["Ziege · Harmonie", "Du bringst verschiedene Sichtweisen zusammen."],
+      [
+        "Affe · Einfallsreichtum",
+        "Du findest einen Ausweg, wenn es nicht weitergeht."
+      ],
+      ["Hahn · Präzision", "Du erkennst die Details, auf die es ankommt."],
+      ["Hund · Treue", "Du stehst anderen auch in schweren Zeiten bei."],
+      [
+        "Schwein · Großzügigkeit",
+        "Du schaffst Nähe, indem du schöne Dinge teilst."
+      ]
+    ],
+    "traits": [
+      "Wachstum und Eigeninitiative",
+      "Wärme und Ausdruckskraft",
+      "Stabilität und Verantwortung",
+      "Klarheit und Entschlusskraft",
+      "Anpassungsfähigkeit und Weisheit"
+    ]
+  },
+  "ru": {
+    "title": "Столпы рождения",
+    "hint": "Нажмите на столп, чтобы узнать о его животном и стихии.",
+    "support": "Получает поддержку",
+    "nourish": "Даёт поддержку",
+    "roles": [
+      "Первое впечатление о вас, среда детства и общий путь в жизни.",
+      "Ваш стиль работы, профессиональный рост и роль в коллективе.",
+      "Ваш истинный характер и отношения с самыми близкими.",
+      "Сокровенные желания и направление жизни в зрелые годы."
+    ],
+    "animals": [
+      [
+        "Крыса · Находчивость",
+        "Вы замечаете возможности в небольших переменах."
+      ],
+      ["Бык · Постоянство", "Вы держите слово и этим заслуживаете доверие."],
+      ["Тигр · Смелость", "Вы решаетесь сделать первый шаг в неизвестность."],
+      ["Кролик · Такт", "Вы подбираете слова с учётом чувств собеседника."],
+      ["Дракон · Размах и энергия", "Вы увлекаете людей большими идеями."],
+      [
+        "Змея · Проницательность",
+        "Вы наблюдаете и выбираете момент для действий."
+      ],
+      [
+        "Лошадь · Свобода",
+        "Вам придаёт сил возможность двигаться в своём ритме."
+      ],
+      ["Коза · Гармония", "Вы мягко сближаете разные точки зрения."],
+      [
+        "Обезьяна · Смекалка",
+        "Вы находите обходной путь, когда привычный закрыт."
+      ],
+      [
+        "Петух · Точность",
+        "Вы замечаете детали, от которых зависит результат."
+      ],
+      ["Собака · Верность", "Вы остаётесь рядом с близкими в трудную минуту."],
+      [
+        "Свинья · Щедрость",
+        "Вы сближаетесь с людьми, делясь тем, что вас радует."
+      ]
+    ],
+    "traits": [
+      "Рост и инициативность",
+      "Теплота и самовыражение",
+      "Устойчивость и ответственность",
+      "Ясность и решительность",
+      "Гибкость и мудрость"
+    ]
+  },
+  "ja": {
+    "title": "生まれた時の四柱",
+    "hint": "柱をタップすると、動物と五行の意味がわかります。",
+    "support": "支えてくれる気",
+    "nourish": "育てる気",
+    "roles": [
+      "第一印象や育った環境、人生の大きな流れを表します。",
+      "仕事の進め方やキャリア、社会での振る舞いを表します。",
+      "素の自分や、身近な人との関わり方を表します。",
+      "心の奥にある願いと、人生後半の歩みを表します。"
+    ],
+    "animals": [
+      ["ねずみ · 機転", "小さな変化からチャンスを見つけます。"],
+      ["うし · 粘り強さ", "約束を守り、信頼を積み重ねます。"],
+      ["とら · 勇気", "未知の世界にも先に踏み出します。"],
+      ["うさぎ · 気配り", "相手の気持ちをくんで言葉を選びます。"],
+      ["たつ · 構想力と行動力", "大きな夢に仲間を巻き込みます。"],
+      ["へび · 洞察力", "じっくり観察して動く時を見極めます。"],
+      ["うま · 自由", "自分のペースで動くと力が湧きます。"],
+      ["ひつじ · 調和", "違う意見をやさしくまとめます。"],
+      ["さる · ひらめき", "行き詰まると新しい道を探します。"],
+      ["とり · 緻密さ", "仕上がりを左右する細部に気づきます。"],
+      ["いぬ · 誠実さ", "苦しい時も大切な人に寄り添います。"],
+      ["いのしし · おおらかさ", "喜びを分かち合って絆を深めます。"]
+    ],
+    "traits": [
+      "道を切り開く成長力",
+      "温かさと表現力",
+      "安定感と責任感",
+      "明確な判断力と決断力",
+      "しなやかさと知恵"
+    ]
+  },
+  "zh": {
+    "title": "我的生辰四柱",
+    "hint": "轻点任意一柱，了解生肖和五行的含义。",
+    "support": "滋养它的元素",
+    "nourish": "它滋养的元素",
+    "roles": [
+      "代表你给人的第一印象、成长环境和人生的大方向。",
+      "代表你的工作方式、职业发展和在群体中的角色。",
+      "代表真实的你，以及你和亲近的人相处的方式。",
+      "代表内心深处的愿望和人生后半程的方向。"
+    ],
+    "animals": [
+      ["鼠 · 机敏", "你善于从细微变化中发现机会。"],
+      ["牛 · 踏实可靠", "你用一次次守诺赢得信任。"],
+      ["虎 · 勇气", "面对未知，你敢于迈出第一步。"],
+      ["兔 · 体贴", "你会顾及对方的感受，斟酌措辞。"],
+      ["龙 · 远见和行动力", "你能用远大的目标凝聚人心。"],
+      ["蛇 · 洞察力", "你会仔细观察，再选择行动的时机。"],
+      ["马 · 自由和活力", "按自己的节奏前进时，你更有干劲。"],
+      ["羊 · 温和", "你善于在不同意见中找到共同点。"],
+      ["猴 · 机智", "遇到阻碍时，你能想出新办法。"],
+      ["鸡 · 细致", "你能注意到影响成败的小细节。"],
+      ["狗 · 忠诚", "在困难时刻，你会守在亲友身边。"],
+      ["猪 · 宽厚", "你喜欢分享快乐，拉近彼此的距离。"]
+    ],
+    "traits": [
+      "开拓新路的成长力",
+      "热情和表达力",
+      "稳定和责任感",
+      "清晰的判断和果断的行动",
+      "灵活和智慧"
+    ]
+  }
+}
