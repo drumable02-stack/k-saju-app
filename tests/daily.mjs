@@ -5,6 +5,7 @@ import { onboarding } from "../src/draft.ts";
 import { initial, chart, daily, icons } from "../src/chart.ts";
 import {
   dailyPlan,
+  supportingElement,
   dayText,
   dayTags,
   topics,
@@ -142,5 +143,43 @@ test("Actual day stems yield reproducible, unique readings over 365 days and the
           lang + " " + topic,
         );
     }
+  }
+});
+
+test("Each natal stem gets the two days that nourish its element", () => {
+  // Wood → Fire → Earth → Metal → Water → Wood
+  for (const [support, natal] of [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 0],
+  ]) {
+    for (const id of [2 * natal, 2 * natal + 1]) {
+      assert.equal(supportingElement(id), support);
+      for (let x = 0; x < 10; x++) {
+        const energy = ((x >> 1) - (id >> 1) + 5) % 5;
+        assert.equal(x >> 1 === supportingElement(id), energy === 4);
+      }
+    }
+  }
+});
+
+test("All nine calendar translations explain five distinct pairs and every legend key", () => {
+  for (const [lang, { calendar }] of Object.entries(messages)) {
+    for (const key of [
+      "birth",
+      "selected",
+      "favorable",
+      "why",
+      "cycle",
+      "tip",
+      "note",
+    ]) {
+      assert.ok(calendar[key]?.trim(), lang + "." + key);
+    }
+    assert.equal(calendar.reasons.length, 5, lang);
+    assert.equal(new Set(calendar.reasons).size, 5, lang);
+    for (const reason of calendar.reasons) assert.ok(reason.trim(), lang);
   }
 });

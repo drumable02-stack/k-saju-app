@@ -70,3 +70,8 @@ export function dayTags(copy: Copy, plan: ReturnType<typeof dailyPlan>) {
     copy.moment[Math.floor(plan.pair / 10)],
   ].join(" · ");
 }
+
+// Stem pairs run from Wood to Water. The preceding element nourishes the natal one.
+export function supportingElement(id: number) {
+  return ((id >> 1) + 4) % 5;
+}

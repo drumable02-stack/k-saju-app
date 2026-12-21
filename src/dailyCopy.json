@@ -1,5 +1,21 @@
 {
   "ko": {
+    "calendar": {
+      "birth": "태어난 날의 오행을 돕는 기운이 들어오는 날을 추천해요.",
+      "selected": "선택한 날",
+      "favorable": "추천일",
+      "why": "왜 추천일인가요?",
+      "cycle": "10일 주기로 매일 하나씩 돌아가요.",
+      "tip": "작은 계획을 시작하거나 미뤄 둔 일에 가볍게 첫발을 내디뎌 보세요.",
+      "note": "전통 해석은 자기 이해와 재미를 위한 것이에요.",
+      "reasons": [
+        "목생화(木生火) · 나무 기운이 내 불 기운을 키워 줘요.",
+        "화생토(火生土) · 불 기운이 내 흙 기운을 채워 줘요.",
+        "토생금(土生金) · 흙 기운이 내 금속 기운을 키워 줘요.",
+        "금생수(金生水) · 금속 기운이 내 물 기운을 채워 줘요.",
+        "수생목(水生木) · 물 기운이 내 나무 기운을 키워 줘요."
+      ]
+    },
     "locked": "잠금",
     "meet": "광고 보고 오늘의 가상 연애상대 보기",
     "chem": "오늘의 궁합",
@@ -221,6 +237,22 @@
     }
   },
   "en": {
+    "calendar": {
+      "birth": "Your birth date determines your element. We highlight days that support it.",
+      "selected": "Selected day",
+      "favorable": "Favorable",
+      "why": "Why these days?",
+      "cycle": "The ten symbols repeat in order, one per day.",
+      "tip": "Try taking a small first step on a plan you’ve been putting off.",
+      "note": "This traditional reading is for reflection and entertainment.",
+      "reasons": [
+        "Traditional Five Elements: Wood feeds your Fire energy.",
+        "Traditional Five Elements: Fire nourishes your Earth energy.",
+        "Traditional Five Elements: Earth strengthens your Metal energy.",
+        "Traditional Five Elements: Metal nourishes your Water energy.",
+        "Traditional Five Elements: Water nourishes your Wood energy."
+      ]
+    },
     "locked": "Locked",
     "meet": "Watch an ad to meet today’s virtual date",
     "chem": "Chemistry",
@@ -442,6 +474,22 @@
     }
   },
   "es": {
+    "calendar": {
+      "birth": "Destacamos los días cuyo elemento apoya al del día en que naciste.",
+      "selected": "Día elegido",
+      "favorable": "Favorable",
+      "why": "¿Por qué estos días?",
+      "cycle": "Los símbolos se alternan a diario en un ciclo de diez días.",
+      "tip": "Prueba a dar un pequeño paso hacia algo que has ido posponiendo.",
+      "note": "Esta lectura tradicional es para reflexionar y divertirse.",
+      "reasons": [
+        "Según los cinco elementos, la Madera aviva tu energía de Fuego.",
+        "Según los cinco elementos, el Fuego nutre tu energía de Tierra.",
+        "Según los cinco elementos, la Tierra refuerza tu energía de Metal.",
+        "Según los cinco elementos, el Metal nutre tu energía de Agua.",
+        "Según los cinco elementos, el Agua nutre tu energía de Madera."
+      ]
+    },
     "locked": "Bloqueado",
     "meet": "Mira un anuncio para conocer a tu cita virtual de hoy",
     "chem": "Química",
@@ -663,6 +711,22 @@
     }
   },
   "pt": {
+    "calendar": {
+      "birth": "Destacamos os dias cujo elemento fortalece o do dia em que você nasceu.",
+      "selected": "Dia escolhido",
+      "favorable": "Favorável",
+      "why": "Por que estes dias?",
+      "cycle": "Os símbolos se alternam a cada dia num ciclo de dez dias.",
+      "tip": "Experimente dar um pequeno passo num plano que vem adiando.",
+      "note": "Esta leitura tradicional serve para reflexão e diversão.",
+      "reasons": [
+        "Na tradição dos cinco elementos, a Madeira alimenta sua energia de Fogo.",
+        "Na tradição dos cinco elementos, o Fogo nutre sua energia de Terra.",
+        "Na tradição dos cinco elementos, a Terra fortalece sua energia de Metal.",
+        "Na tradição dos cinco elementos, o Metal nutre sua energia de Água.",
+        "Na tradição dos cinco elementos, a Água nutre sua energia de Madeira."
+      ]
+    },
     "locked": "Bloqueado",
     "meet": "Veja um anúncio para conhecer seu par virtual de hoje",
     "chem": "Química",
@@ -884,6 +948,22 @@
     }
   },
   "fr": {
+    "calendar": {
+      "birth": "On indique les jours dont l’élément soutient celui de ton jour de naissance.",
+      "selected": "Jour choisi",
+      "favorable": "Favorable",
+      "why": "Pourquoi ces jours ?",
+      "cycle": "Les dix symboles se suivent à raison d’un par jour, puis le cycle reprend.",
+      "tip": "Fais un petit pas vers un projet que tu remets à plus tard.",
+      "note": "Cette lecture traditionnelle invite à réfléchir sur soi et à se divertir.",
+      "reasons": [
+        "Selon les cinq éléments, le Bois alimente ton énergie Feu.",
+        "Selon les cinq éléments, le Feu nourrit ton énergie Terre.",
+        "Selon les cinq éléments, la Terre renforce ton énergie Métal.",
+        "Selon les cinq éléments, le Métal nourrit ton énergie Eau.",
+        "Selon les cinq éléments, l’Eau nourrit ton énergie Bois."
+      ]
+    },
     "locked": "Verrouillé",
     "meet": "Regarde une pub pour découvrir ton rendez-vous virtuel du jour",
     "chem": "Alchimie",
@@ -1105,6 +1185,22 @@
     }
   },
   "de": {
+    "calendar": {
+      "birth": "Markiert sind Tage, deren Element das Element deines Geburtstags stärkt.",
+      "selected": "Ausgewählter Tag",
+      "favorable": "Günstig",
+      "why": "Warum diese Tage?",
+      "cycle": "Jeden Tag erscheint ein anderes Symbol. Nach zehn Tagen beginnt der Zyklus von vorn.",
+      "tip": "Mach einen kleinen ersten Schritt bei einem Vorhaben, das du aufgeschoben hast.",
+      "note": "Diese traditionelle Deutung dient der Selbstreflexion und Unterhaltung.",
+      "reasons": [
+        "Nach der Fünf-Elemente-Lehre nährt Holz deine Feuerenergie.",
+        "Nach der Fünf-Elemente-Lehre stärkt Feuer deine Erdenergie.",
+        "Nach der Fünf-Elemente-Lehre stärkt Erde deine Metallenergie.",
+        "Nach der Fünf-Elemente-Lehre nährt Metall deine Wasserenergie.",
+        "Nach der Fünf-Elemente-Lehre nährt Wasser deine Holzenergie."
+      ]
+    },
     "locked": "Gesperrt",
     "meet": "Werbung ansehen und dein virtuelles Date für heute entdecken",
     "chem": "Eure Chemie",
@@ -1326,6 +1422,22 @@
     }
   },
   "ru": {
+    "calendar": {
+      "birth": "Мы отмечаем дни, стихия которых поддерживает стихию дня вашего рождения.",
+      "selected": "Выбранный день",
+      "favorable": "Удачный день",
+      "why": "Почему эти дни?",
+      "cycle": "Каждый день символ меняется. Через десять дней цикл повторяется.",
+      "tip": "Попробуйте сделать первый небольшой шаг в деле, которое давно откладывали.",
+      "note": "Эта традиционная трактовка предназначена для самопознания и развлечения.",
+      "reasons": [
+        "По учению о пяти стихиях Дерево питает вашу энергию Огня.",
+        "По учению о пяти стихиях Огонь питает вашу энергию Земли.",
+        "По учению о пяти стихиях Земля укрепляет вашу энергию Металла.",
+        "По учению о пяти стихиях Металл питает вашу энергию Воды.",
+        "По учению о пяти стихиях Вода питает вашу энергию Дерева."
+      ]
+    },
     "locked": "Закрыто",
     "meet": "Посмотреть рекламу и узнать свою виртуальную пару на сегодня",
     "chem": "Совместимость",
@@ -1547,6 +1659,22 @@
     }
   },
   "ja": {
+    "calendar": {
+      "birth": "生まれた日の五行を支える気が巡る日を吉日としています。",
+      "selected": "選んだ日",
+      "favorable": "吉日",
+      "why": "なぜ吉日なの？",
+      "cycle": "毎日ひとつずつ変わり、10日で一巡します。",
+      "tip": "先延ばしにしていたことに、少しだけ取り組んでみましょう。",
+      "note": "伝統的な解釈を、自分を知るきっかけとしてお楽しみください。",
+      "reasons": [
+        "五行の考え方では、木の気があなたの火の気を強めます。",
+        "五行の考え方では、火の気があなたの土の気を育みます。",
+        "五行の考え方では、土の気があなたの金の気を強めます。",
+        "五行の考え方では、金の気があなたの水の気を補います。",
+        "五行の考え方では、水の気があなたの木の気を育みます。"
+      ]
+    },
     "locked": "ロック中",
     "meet": "広告を見て今日のバーチャル恋人に会う",
     "chem": "今日の相性",
@@ -1768,6 +1896,22 @@
     }
   },
   "zh": {
+    "calendar": {
+      "birth": "能滋养你出生日五行的日子，会标为吉日。",
+      "selected": "所选日期",
+      "favorable": "吉日",
+      "why": "为什么是吉日？",
+      "cycle": "每天换一个符号，十天一轮。",
+      "tip": "不妨从小事入手，为搁置已久的计划迈出第一步。",
+      "note": "传统解读仅供自我探索和娱乐。",
+      "reasons": [
+        "五行相生：木生火，木的能量能助旺你的火。",
+        "五行相生：火生土，火的能量能滋养你的土。",
+        "五行相生：土生金，土的能量能增强你的金。",
+        "五行相生：金生水，金的能量能补充你的水。",
+        "五行相生：水生木，水的能量能滋养你的木。"
+      ]
+    },
     "locked": "尚未解锁",
     "meet": "看广告，认识今天的虚拟恋人",
     "chem": "今日默契度",

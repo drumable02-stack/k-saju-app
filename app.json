@@ -3,11 +3,11 @@
     "name": "K-Saju",
     "slug": "k-saju-app",
     "scheme": "sajumoa",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.foreston.saju",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "permissions": [
         "android.permission.CAMERA",
