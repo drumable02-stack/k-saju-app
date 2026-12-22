@@ -206,3 +206,24 @@ test("Nine languages cover every birth pillar, animal and element", () => {
     for (const animal of g.animals) assert.equal(animal.length, 2, lang);
   }
 });
+
+test("Pillars show entered birth values and hide stale times in nine languages", async () => {
+  const { pillarValues } = await import("../src/pillarBirth.ts");
+  const guides = JSON.parse(readFileSync("src/pillarCopy.json", "utf8"));
+  const input = { date: "1989-01-13", time: "00:30", unknown: false };
+  for (const [lang, { unknownTime }] of Object.entries(guides)) {
+    assert.ok(unknownTime?.trim(), lang);
+    const date =
+      lang === "ko" ? ["1989년", "1월", "13일"] : ["1989", "01", "13"];
+    assert.deepEqual(pillarValues(lang, unknownTime, input), [
+      ...date,
+      "00:30",
+    ]);
+    for (const change of [{ unknown: true }, { time: "" }]) {
+      assert.deepEqual(
+        pillarValues(lang, unknownTime, { ...input, ...change }),
+        [...date, unknownTime],
+      );
+    }
+  }
+});

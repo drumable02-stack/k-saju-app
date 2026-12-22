@@ -1,4 +1,5 @@
-import { Pressable, View } from "react-native";
+import { pillarValues, type PillarBirth } from "./pillarBirth";
+import { Pressable, Text, View } from "react-native";
 import { icons, type chart } from "./chart";
 import { supportingElement } from "./daily";
 import { dailyCopy } from "./DayCards";
@@ -7,6 +8,7 @@ import copy from "./pillarCopy.json";
 import { Label, champagne } from "./ui";
 
 type Props = {
+  birth?: PillarBirth;
   rows: ReturnType<typeof chart>["rows"];
   lang: string;
   w: string[];
@@ -18,8 +20,26 @@ const words = (lang: string) => copy[lang as keyof typeof copy] ?? copy.en;
 const name = (lang: string, w: string[], i: number) =>
   lang === "ko" ? ["연주", "월주", "일주", "시주"][i] : w[41 + i];
 
-export function Pillars({ rows, lang, w, active, choose }: Props) {
+function BirthValue({ value }: { value?: string }) {
+  return value ? (
+    <Text
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      style={{
+        color: "#A6AEBF",
+        fontSize: 11,
+        lineHeight: 16,
+        maxWidth: "100%",
+      }}
+    >
+      {value}
+    </Text>
+  ) : null;
+}
+
+export function Pillars({ birth, rows, lang, w, active, choose }: Props) {
   const t = words(lang);
+  const values = pillarValues(lang, t.unknownTime, birth);
   return (
     <View style={{ flexDirection: "row", gap: 6, width: "100%" }}>
       {rows.map(({ id, branch }, i) => {
@@ -31,9 +51,12 @@ export function Pillars({ rows, lang, w, active, choose }: Props) {
             accessibilityRole="button"
             accessibilityLabel={[
               name(lang, w, i),
+              values[i],
               t.animals[branch][0],
               w[36 + e],
-            ].join(", ")}
+            ]
+              .filter(Boolean)
+              .join(", ")}
             accessibilityState={{ expanded: open }}
             onPress={() => choose(open ? undefined : i)}
             style={{
@@ -46,6 +69,7 @@ export function Pillars({ rows, lang, w, active, choose }: Props) {
               borderColor: open ? champagne : "transparent",
             }}
           >
+            <BirthValue value={values[i]} />
             <Label bold size={13}>
               {name(lang, w, i)}
             </Label>
@@ -59,12 +83,32 @@ export function Pillars({ rows, lang, w, active, choose }: Props) {
           </Pressable>
         );
       })}
+      {birth && rows.length === 3 && (
+        <View
+          accessible
+          accessibilityLabel={[name(lang, w, 3), t.unknownTime].join(", ")}
+          style={{
+            flex: 1,
+            alignItems: "center",
+            paddingVertical: 7,
+            borderRadius: 12,
+            backgroundColor: "#202532",
+          }}
+        >
+          <BirthValue value={t.unknownTime} />
+          <Label bold size={13}>
+            {name(lang, w, 3)}
+          </Label>
+          <Label color="#A6AEBF">—</Label>
+        </View>
+      )}
     </View>
   );
 }
 
-export function PillarDetail({ rows, lang, w, active, choose }: Props) {
+export function PillarDetail({ birth, rows, lang, w, active, choose }: Props) {
   const t = words(lang);
+  const values = pillarValues(lang, t.unknownTime, birth);
   if (active === undefined || !rows[active])
     return (
       <Pressable
@@ -99,9 +143,13 @@ export function PillarDetail({ rows, lang, w, active, choose }: Props) {
           alignItems: "center",
         }}
       >
-        <Label color={champagne} bold>
-          {t.title} · {name(lang, w, active)}
-        </Label>
+        <View style={{ flex: 1 }}>
+          <Label color={champagne} bold>
+            {[t.title, name(lang, w, active), values[active]]
+              .filter(Boolean)
+              .join(" · ")}
+          </Label>
+        </View>
         <Label>−</Label>
       </Pressable>
       <Label size={15}>{t.roles[active]}</Label>

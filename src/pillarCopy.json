@@ -1,5 +1,6 @@
 {
   "ko": {
+    "unknownTime": "시간 미상",
     "title": "내 사주의 기둥",
     "hint": "기둥을 눌러 동물과 오행의 뜻을 살펴보세요.",
     "support": "돕는 기운",
@@ -33,6 +34,7 @@
     ]
   },
   "en": {
+    "unknownTime": "Unknown",
     "title": "Your birth pillars",
     "hint": "Tap a pillar to explore its animal and element.",
     "support": "Supported by",
@@ -78,6 +80,7 @@
     ]
   },
   "es": {
+    "unknownTime": "Sin hora",
     "title": "Los pilares de tu nacimiento",
     "hint": "Toca un pilar para conocer su animal y su elemento.",
     "support": "Recibe apoyo de",
@@ -129,6 +132,7 @@
     ]
   },
   "pt": {
+    "unknownTime": "Sem hora",
     "title": "Seus pilares de nascimento",
     "hint": "Toque em um pilar para conhecer o animal e o elemento dele.",
     "support": "Recebe apoio de",
@@ -180,6 +184,7 @@
     ]
   },
   "fr": {
+    "unknownTime": "Inconnue",
     "title": "Vos piliers de naissance",
     "hint": "Touchez un pilier pour découvrir son animal et son élément.",
     "support": "Soutien reçu",
@@ -234,6 +239,7 @@
     ]
   },
   "de": {
+    "unknownTime": "Unbekannt",
     "title": "Deine Geburtssäulen",
     "hint": "Tippe auf eine Säule, um ihr Tier und Element zu entdecken.",
     "support": "Gestärkt durch",
@@ -291,6 +297,7 @@
     ]
   },
   "ru": {
+    "unknownTime": "Неизв.",
     "title": "Столпы рождения",
     "hint": "Нажмите на столп, чтобы узнать о его животном и стихии.",
     "support": "Получает поддержку",
@@ -342,6 +349,7 @@
     ]
   },
   "ja": {
+    "unknownTime": "時刻不明",
     "title": "生まれた時の四柱",
     "hint": "柱をタップすると、動物と五行の意味がわかります。",
     "support": "支えてくれる気",
@@ -375,6 +383,7 @@
     ]
   },
   "zh": {
+    "unknownTime": "时间未知",
     "title": "我的生辰四柱",
     "hint": "轻点任意一柱，了解生肖和五行的含义。",
     "support": "滋养它的元素",

@@ -73,7 +73,7 @@ export function Today({ ctx, free, prompt, respond, lucky, unlock }: Props) {
   const month = new Date(now.getFullYear(), now.getMonth() + offset, 1);
   const id = c.id;
   const [active, choose] = useState<number>();
-  const pillars = { rows: c.rows, lang, w, active, choose };
+  const pillars = { birth: p, rows: c.rows, lang, w, active, choose };
   const [help, setHelp] = useState(false);
   const cal = copy.calendar;
   const support = supportingElement(id);

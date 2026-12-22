@@ -74,7 +74,7 @@ export function Mine({
   const menu = [w[22], w[23], w[24], ui[8], ui[6], ui[7], ui[9], ui[10]];
   const day = localDay(now);
   const [active, choose] = useState<number>();
-  const pillars = { rows: c.rows, lang, w, active, choose };
+  const pillars = { birth: p, rows: c.rows, lang, w, active, choose };
   const isOpen = (i: number) =>
     i === 1 ? dailyOpen(p.daily, "love", day) : p.open.includes(i);
   const [expanded, expand] = useState<number>();
